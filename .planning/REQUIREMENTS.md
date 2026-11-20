@@ -7,7 +7,7 @@ Expand Sekolah Prompt-Fu with KSSR Year 2 (Tahun 2) prompt-learning curricula ac
 
 ### Web Speech Voiceover Audio Engine
 - [x] **VOICE-01**: Client-side Web Speech Synthesis voice service with kid-friendly pitch (1.15–1.2) and cadence (0.85–0.95), prioritizing Bahasa Melayu (`ms-MY`, `ms`, `id-ID`) voice discovery with graceful fallback, followed by English (`en-US`, `en-GB`).
-- [ ] **VOICE-02**: Interactive Peromfu speech-bubble read-aloud button on lesson `<Section>` stages with visual active speaking state, stop/replay capability, and screen-reader status announcements.
+- [x] **VOICE-02**: Interactive Peromfu speech-bubble read-aloud button on lesson `<Section>` stages with visual active speaking state, stop/replay capability, and screen-reader status announcements.
 - [x] **VOICE-03**: Global voice narration toggle and volume/mute controls in `KidsHeader` persisting to `localStorage` alongside existing background music settings.
 
 ### Inner Planets Tahun 2 KSSR Curriculum

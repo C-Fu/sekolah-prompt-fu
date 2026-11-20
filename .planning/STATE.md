@@ -2,18 +2,20 @@
 gsd_state_version: "1.0"
 milestone: v1.6
 milestone_name: Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration
+current_phase: 30
 current_phase_name: defining requirements
+current_plan: 2 of 2
 status: planning
-stopped_at: Completed 30-01-PLAN.md
-last_updated: "2026-11-20T12:22:25.834Z"
+stopped_at: Completed 30-02-PLAN.md
+last_updated: "2026-11-20T12:42:18.533Z"
 last_activity: 2026-11-20
 last_activity_desc: Milestone v1.6 started
-state_head: 4cc1a886db82e5d3eed07474577067323e99eb1f
+state_head: 02696bbd59c4d1770e2615ab626fd907c14daaaa
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 2
-  completed_plans: 1
+  completed_plans: 2
   percent: 0
 ---
 
@@ -53,6 +55,7 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 | Phase 28 P03 | 8m | 2 tasks | 4 files |
 | Phase 29 P01 | 4m | 2 tasks | 1 file |
 | Phase 30 P01 | 15m | 2 tasks | 6 files |
+| Phase 30 P02 | 15m | 3 tasks | 10 files |
 
 ## Deferred Items
 
@@ -66,14 +69,14 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 
 **Resume file:** None
 
-Last session: 2026-11-20T12:22:25.799Z
-Stopped at: Completed 30-01-PLAN.md
+Last session: 2026-11-20T12:42:18.496Z
+Stopped at: Completed 30-02-PLAN.md
 Next action: Run `/gsd-complete-milestone` to archive milestone v1.5.
 
 ## Current Position
 
 Phase: 30 (Web Speech Audio Engine & Read-Aloud UI Integration)
-Current Plan: 1 of 2
+Current Plan: 2 of 2
 Total Plans in Phase: 2
 Status: In Progress (30-01 complete, next: 30-02)
 Last activity: 2026-11-20 — Completed 30-01-PLAN.md
@@ -94,3 +97,7 @@ Last activity: 2026-11-20 — Completed 30-01-PLAN.md
 - [Phase 30]: D-07: Retain active SpeechSynthesisUtterance instances in a module-level Set to prevent premature Chromium GC cuts.
 - [Phase 30]: D-09: Store global voice preference under localStorage key kids-voice-enabled defaulting to true with safe boolean parsing.
 - [Phase 30]: D-10: Coordinate 20% background music volume ducking during speech via SpeechProvider and MusicProvider without mutating persisted volume in localStorage.
+- [Phase 30]: D-04 / D-06: Provide accessible speaker buttons with localized action names across Peromfu speech bubbles, story panels, and stage headers.
+- [Phase 30]: D-05: Render an animated pulsating sound-wave aura around Peromfu avatar during active narration.
+- [Phase 30]: D-07 / D-08: Halt active speech immediately upon section navigation or component unmount to prevent audio collision.
+- [Phase 30]: D-09: Embed pixel-art VoiceButton into KidsHeader desktop navbar and mobile dropdown menu.
