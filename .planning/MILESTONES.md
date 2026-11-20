@@ -1,5 +1,20 @@
 # Milestones
 
+## v1.5 Outer Planets Curriculum Expansion (KSSR Sains, Sejarah, RBT, PSV) (Shipped: 2026-11-20)
+
+**Phases completed:** 6 phases (Phases 24–29), 12 plans, 25 tasks  
+**Code Changes:** 53 files changed, 7,532 insertions(+), 95 deletions(-)
+
+**Key accomplishments:**
+- **Outer Planets Subject Architecture:** Canonical mapping of outer solar system worlds to KSSR subjects: Jupiter = Sains (Science), Saturn = Sejarah (History), Uranus = Reka Bentuk & Teknologi (RBT), and Neptune = Pendidikan Seni Visual (PSV), with backward-compatible normalization.
+- **Geological & Atmospheric Cartography:** Populated 28 authentic geological/atmospheric features across Jupiter, Saturn, Uranus, and Neptune (total 63 features across the solar system) with spherical coordinates and depth/elevation profiles; Features 1–6 mapped to KSSR Standards 1–6, and Feature 7 designated as Capstone Boss with distinctive gold badge styling.
+- **Year 1 Interactive Curriculum Authoring:** Authored 4 complete Year 1 (Tahun 1) interactive pilot lessons across 7 canonical stages with rich prompt widgets (`WordPredictor`, `PromptVsMistake`, `PromptDoctor`, `DragDropPrompt`, `MagicWords`, `LevelComplete`) in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) with zero English residual in Malay files.
+- **Atmospheric Theming & Dynamic Backgrounds:** Bespoke atmospheric sky, dust, clouds, and storms in `PlanetBackground` for Jupiter (Great Red Spot haze), Saturn (Golden Ring haze), Uranus (Cyan Procedural Mist), and Neptune (Deep Azure Winds).
+- **Curriculum Routing & Mission Activation:** Telemetry HUD mission launch buttons wired directly to newly authored levels (10.1, 11.1, 12.1, 13.1), expanding application curriculum from 23 to 27 total levels.
+- **Milestone Release Certification:** 32 test files and 393/393 unit/integration tests passing. Prerendered 100% static export across all 35 routes and 27 static level routes (`out/planets/index.html`).
+
+---
+
 ## v1.4 Planetary Assets, Data, Solar System Explorer Expansion & Allo Typography (Shipped: 2026-11-17)
 
 **Phases completed:** 6 phases (Phases 18–23), 6 plans, 16 tasks  
