@@ -465,12 +465,12 @@ export function PixelVoiceOff() {
 |---|-------|---------|---------------|
 | A1 | Simulating read-along visual pulse for silent fallback mode in Bahasa Melayu provides high kid engagement when OS lacks Malay voice | Architecture Patterns | Low; visual highlighting still satisfies educational instruction clarity without audio errors. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **How should text from complex React children (e.g. bold tags, emojis, markdown) be extracted for speech?**
    - What we know: React children can contain strings, elements, or nested nodes.
    - What's unclear: Synthesizing raw markdown or emoji names (e.g. "smiling face with smiling eyes") can sound awkward.
-   - Recommendation: Implement a lightweight `extractPlainText(node: ReactNode): string` helper that strips emoji symbols and formats text cleanly before passing to `SpeechSynthesisUtterance`.
+   - RESOLVED: Implement a lightweight `extractPlainText(node: ReactNode): string` helper that recursively traverses React children, strips emoji symbols and formatting, and returns clean sanitized text for `SpeechSynthesisUtterance`. Adopted directly in `30-02-PLAN.md` Task 1.
 
 ## Environment Availability
 
