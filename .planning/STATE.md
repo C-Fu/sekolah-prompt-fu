@@ -2,14 +2,18 @@
 gsd_state_version: "1.0"
 milestone: v1.6
 milestone_name: Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration
+current_phase_name: defining requirements
 status: planning
-last_updated: "2026-11-20T08:57:14.626Z"
+stopped_at: Completed 30-01-PLAN.md
+last_updated: "2026-11-20T12:22:25.834Z"
 last_activity: 2026-11-20
+last_activity_desc: Milestone v1.6 started
+state_head: 4cc1a886db82e5d3eed07474577067323e99eb1f
 progress:
-  total_phases: 0
+  total_phases: 5
   completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  total_plans: 2
+  completed_plans: 1
   percent: 0
 ---
 
@@ -48,6 +52,7 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 | Phase 28 P02 | 5m | 3 tasks | 7 files |
 | Phase 28 P03 | 8m | 2 tasks | 4 files |
 | Phase 29 P01 | 4m | 2 tasks | 1 file |
+| Phase 30 P01 | 15m | 2 tasks | 6 files |
 
 ## Deferred Items
 
@@ -61,16 +66,17 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 
 **Resume file:** None
 
-Last session: 2026-11-20T09:36:00+08:00
-Stopped at: Milestone v1.5 completed and certified.
+Last session: 2026-11-20T12:22:25.799Z
+Stopped at: Completed 30-01-PLAN.md
 Next action: Run `/gsd-complete-milestone` to archive milestone v1.5.
 
 ## Current Position
 
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-11-20 — Milestone v1.6 started
+Phase: 30 (Web Speech Audio Engine & Read-Aloud UI Integration)
+Current Plan: 1 of 2
+Total Plans in Phase: 2
+Status: In Progress (30-01 complete, next: 30-02)
+Last activity: 2026-11-20 — Completed 30-01-PLAN.md
 
 
 ## Decisions
@@ -83,3 +89,8 @@ Last activity: 2026-11-20 — Milestone v1.6 started
 - [Phase 28]: Registered levels 10.1, 11.1, 12.1, 13.1, scaling app levels from 23 to 27.
 - [Phase 28]: Wired HUD Feature 1 mission launching to new pilot lessons with ?origin=planets query param.
 - [Phase 29]: Certified 100% static production release across 27 levels with zero TypeScript diagnostics, full closure, and Malay vocabulary guard clean pass.
+- [Phase 30]: D-01: Enforce strict ms-MY/ms voice discovery for Malay locale, refusing id-ID or en fallback and activating isVisualOnly: true for silent reading highlight.
+- [Phase 30]: D-02 / D-03: Calibrate default acoustic parameters to pitch 1.15 and rate 0.88 for kid-friendly pacing.
+- [Phase 30]: D-07: Retain active SpeechSynthesisUtterance instances in a module-level Set to prevent premature Chromium GC cuts.
+- [Phase 30]: D-09: Store global voice preference under localStorage key kids-voice-enabled defaulting to true with safe boolean parsing.
+- [Phase 30]: D-10: Coordinate 20% background music volume ducking during speech via SpeechProvider and MusicProvider without mutating persisted volume in localStorage.
