@@ -362,3 +362,98 @@ describe("Section Stage Header Speaker Control & Slide Transition Cancellation",
     expect(mockSpeechSynthesis.cancel).toHaveBeenCalled();
   });
 });
+
+describe("KidsHeader VoiceButton Toggle Integration", () => {
+  let originalSpeechSynthesis: any;
+  let originalUtterance: any;
+  let mockSpeechSynthesis: any;
+
+  beforeEach(() => {
+    localStorage.clear();
+    mockLocale = "ms";
+
+    mockSpeechSynthesis = {
+      getVoices: vi.fn().mockReturnValue([createMockVoice("Malay Voice", "ms-MY")]),
+      speak: vi.fn(),
+      cancel: vi.fn(),
+      pause: vi.fn(),
+      resume: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    };
+
+    originalSpeechSynthesis = window.speechSynthesis;
+    originalUtterance = (window as any).SpeechSynthesisUtterance;
+
+    Object.defineProperty(window, "speechSynthesis", {
+      value: mockSpeechSynthesis,
+      writable: true,
+      configurable: true,
+    });
+    (window as any).SpeechSynthesisUtterance = MockSpeechSynthesisUtterance as any;
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+    Object.defineProperty(window, "speechSynthesis", {
+      value: originalSpeechSynthesis,
+      writable: true,
+      configurable: true,
+    });
+    (window as any).SpeechSynthesisUtterance = originalUtterance;
+    vi.restoreAllMocks();
+  });
+
+  it("KidsHeader VoiceButton toggle updates kids-voice-enabled in localStorage and disables speech trigger per D-09", async () => {
+    const { KidsHeader } = await import("@/components/kids/layout/kids-header");
+    const { VOICE_ENABLED_KEY } = await import("@/components/kids/providers/speech-context");
+
+    render(
+      <SpeechProvider>
+        <KidsHeader />
+        <PeromfuWithMessage message="Cuba dengar ini." />
+      </SpeechProvider>
+    );
+
+    const voiceToggleBtns = screen.getAllByTestId("voice-toggle-btn");
+    expect(voiceToggleBtns.length).toBeGreaterThan(0);
+    const desktopVoiceBtn = voiceToggleBtns[0];
+
+    // Default is enabled (in ms: "Tutup suara" / Mute voice)
+    expect(desktopVoiceBtn).toHaveAttribute("aria-label", "Tutup suara");
+
+    // Click toggle to disable voice
+    await act(async () => {
+      fireEvent.click(desktopVoiceBtn);
+    });
+
+    expect(desktopVoiceBtn).toHaveAttribute("aria-label", "Buka suara");
+    expect(localStorage.getItem(VOICE_ENABLED_KEY)).toBe("false");
+
+    // When disabled, clicking speech bubble does NOT invoke speak
+    const speechBtn = screen.getByTestId("speech-bubble-speaker-btn");
+    mockSpeechSynthesis.speak.mockClear();
+
+    await act(async () => {
+      fireEvent.click(speechBtn);
+    });
+
+    expect(mockSpeechSynthesis.speak).not.toHaveBeenCalled();
+
+    // Toggle back on
+    await act(async () => {
+      fireEvent.click(desktopVoiceBtn);
+    });
+
+    expect(desktopVoiceBtn).toHaveAttribute("aria-label", "Tutup suara");
+    expect(localStorage.getItem(VOICE_ENABLED_KEY)).toBe("true");
+
+    // Now clicking speech triggers synthesis
+    await act(async () => {
+      fireEvent.click(speechBtn);
+    });
+
+    expect(mockSpeechSynthesis.speak).toHaveBeenCalled();
+  });
+});

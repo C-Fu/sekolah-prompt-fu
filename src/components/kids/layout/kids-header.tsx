@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useEffect, useState, useRef } from "react";
 import { getTotalStars, getCompletedLevelsCount } from "@/lib/kids/progress";
 import { getTotalLevels, getLevelBySlug } from "@/lib/kids/levels";
@@ -10,6 +10,59 @@ import { MusicButton } from "./background-music";
 import { SettingsButton } from "./settings-modal";
 import { LanguageToggle } from "./language-toggle";
 import { useLevelSlug } from "@/components/kids/providers/level-context";
+import { useSpeech } from "@/components/kids/providers/speech-context";
+
+export function PixelVoiceOn() {
+  return (
+    <svg viewBox="0 0 16 16" className="w-5 h-5" style={{ imageRendering: "pixelated" }}>
+      {/* Head profile */}
+      <rect x="2" y="4" width="6" height="8" fill="currentColor" />
+      <rect x="8" y="6" width="2" height="4" fill="currentColor" />
+      {/* Speech waves */}
+      <rect x="11" y="4" width="2" height="2" fill="currentColor" />
+      <rect x="13" y="6" width="2" height="4" fill="currentColor" />
+      <rect x="11" y="10" width="2" height="2" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function PixelVoiceOff() {
+  return (
+    <svg viewBox="0 0 16 16" className="w-5 h-5" style={{ imageRendering: "pixelated" }}>
+      {/* Head profile */}
+      <rect x="2" y="4" width="6" height="8" fill="currentColor" />
+      <rect x="8" y="6" width="2" height="4" fill="currentColor" />
+      {/* Mute cross */}
+      <rect x="11" y="5" width="2" height="2" fill="currentColor" />
+      <rect x="13" y="7" width="2" height="4" fill="currentColor" />
+      <rect x="11" y="9" width="2" height="2" fill="currentColor" />
+      <rect x="13" y="5" width="2" height="2" fill="currentColor" />
+      <rect x="11" y="7" width="2" height="2" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function VoiceButton() {
+  const { voiceEnabled, toggleVoice } = useSpeech();
+  const locale = useLocale();
+
+  const label = voiceEnabled
+    ? (locale === "ms" ? "Tutup suara" : "Mute voice")
+    : (locale === "ms" ? "Buka suara" : "Enable voice");
+
+  return (
+    <button
+      type="button"
+      onClick={toggleVoice}
+      className="pixel-btn pixel-btn-amber px-2 py-1.5 min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700]"
+      aria-label={label}
+      title={label}
+      data-testid="voice-toggle-btn"
+    >
+      {voiceEnabled ? <PixelVoiceOn /> : <PixelVoiceOff />}
+    </button>
+  );
+}
 
 export function KidsHeader() {
   const t = useTranslations("kids");
@@ -102,6 +155,7 @@ export function KidsHeader() {
 
           {/* Nav buttons - desktop: visible BM/EN text alongside familiar icons (D-06, no duplicate Home) */}
           <div className="hidden lg:flex items-center gap-2">
+            <VoiceButton />
             <MusicButton />
             <SettingsButton />
             <Link 
@@ -153,6 +207,7 @@ export function KidsHeader() {
                   
                   <div className="flex items-center justify-center gap-2">
                     <LanguageToggle />
+                    <VoiceButton />
                     <MusicButton />
                     <SettingsButton />
                   </div>

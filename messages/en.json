@@ -71,6 +71,15 @@
       "openMenu": "Open menu",
       "closeMenu": "Close menu"
     },
+    "voice": {
+      "listen": "Listen to instructions",
+      "listenStage": "Listen to stage instructions",
+      "stop": "Stop",
+      "enable": "Enable voice",
+      "mute": "Mute voice",
+      "speakingStatus": "Reading aloud",
+      "stoppedStatus": "Speech stopped"
+    },
     "home": {
       "badge": "Learning for Kids",
       "title": "Learn to Talk to AI!",

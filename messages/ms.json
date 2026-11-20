@@ -71,6 +71,15 @@
       "openMenu": "Buka menu",
       "closeMenu": "Tutup menu"
     },
+    "voice": {
+      "listen": "Dengar arahan",
+      "listenStage": "Dengar arahan peringkat",
+      "stop": "Berhenti",
+      "enable": "Buka suara",
+      "mute": "Tutup suara",
+      "speakingStatus": "Sedang membaca",
+      "stoppedStatus": "Bacaan berhenti"
+    },
     "home": {
       "badge": "Pembelajaran untuk Kanak-kanak",
       "title": "Belajar Bercakap dengan AI!",
