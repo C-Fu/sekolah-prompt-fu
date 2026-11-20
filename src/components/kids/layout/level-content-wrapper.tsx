@@ -4,12 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { Volume2, VolumeX } from "lucide-react";
 import { useMDXComponents } from "@/../mdx-components";
 import {
   useSectionNavigation,
   useSectionRegistry,
   useSetLevelSlug,
 } from "@/components/kids/providers/level-context";
+import { useSpeech } from "@/components/kids/providers/speech-context";
+import { extractTextContent } from "@/lib/kids/speech";
 import { getLevelBySlug } from "@/lib/kids/levels";
 import { getThemeForLevelSlug, PLANET_THEMES } from "@/components/kids/layout/planet-background";
 import { analyticsKids } from "@/lib/analytics";
@@ -72,6 +75,7 @@ function LevelContentInner({
   const returnToHubResolved = t("level.returnToHub", { hub: hubName });
   const returnLabel = returnToHubResolved === "level.returnToHub" ? t(hubLabelKey) : returnToHubResolved;
   const { currentSection, setCurrentSection, totalSections } = useSectionNavigation();
+  const speech = useSpeech();
 
   // Keep the (optional) injected loader in a ref so the selection effect depends only on
   // locale/slug and cannot re-run on every render when a caller passes an inline fn.
@@ -82,6 +86,11 @@ function LevelContentInner({
   const [highestVisitedSection, setHighestVisitedSection] = useState(0);
   const [contentCommitted, setContentCommitted] = useState(false);
   const contentScrollRef = useRef<HTMLDivElement>(null);
+
+  // Enforce strict single-audio rule: slide transition immediately cancels speech (D-07, D-08)
+  useEffect(() => {
+    speech.stop();
+  }, [currentSection, levelSlug, speech.stop]);
 
   // Always reset scroll to top when changing section or level
   useEffect(() => {
@@ -179,18 +188,21 @@ function LevelContentInner({
 
   const goToNext = () => {
     if (!isLastSection && currentComplete) {
+      speech.stop();
       setCurrentSection((prev) => prev + 1);
     }
   };
 
   const goToPrev = () => {
     if (!isFirstSection) {
+      speech.stop();
       setCurrentSection((prev) => prev - 1);
     }
   };
 
   const handleDotClick = (targetSection: number) => {
     if (canNavigateToSection(targetSection)) {
+      speech.stop();
       setCurrentSection(targetSection);
     }
   };
@@ -221,6 +233,21 @@ function LevelContentInner({
   }
 
   const currentSectionTitle = getSectionTitle(locale, levelSlug, currentSection);
+  const cleanStageText = extractTextContent(currentSectionTitle);
+  const isStageNarrating = speech.isSpeaking && speech.currentText === cleanStageText;
+
+  const handleToggleStageSpeech = () => {
+    if (isStageNarrating) {
+      speech.stop();
+    } else {
+      speech.speak(cleanStageText);
+    }
+  };
+
+  const stageSpeechLabel = isStageNarrating
+    ? (locale === "ms" ? "Berhenti" : "Stop")
+    : (locale === "ms" ? "Dengar arahan peringkat" : "Listen to stage instructions");
+
   const stepOrdinal = totalSections > 0
     ? t("navigation.stepOrdinal", { current: currentSection + 1, total: totalSections })
     : "";
@@ -238,9 +265,35 @@ function LevelContentInner({
             data-testid="active-section-context"
             className="w-full max-w-2xl mb-4 px-3 py-2 bg-[#0F172A] border-2 border-[#DAA520] pixel-border-sm flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shadow-md"
           >
-            <span className="font-bold text-[#FFD700] break-words">
-              {currentSectionTitle}
-            </span>
+            <div className="flex items-center gap-2 flex-1 min-w-0">
+              <button
+                type="button"
+                onClick={handleToggleStageSpeech}
+                aria-label={stageSpeechLabel}
+                title={stageSpeechLabel}
+                data-testid="stage-speaker-btn"
+                className={cn(
+                  "p-1.5 min-w-[36px] min-h-[36px] sm:min-w-[44px] sm:min-h-[44px] rounded border flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD700]",
+                  isStageNarrating
+                    ? "bg-red-500 border-red-700 text-white"
+                    : "bg-[#4A3728] hover:bg-[#5D4037] border-[#8B4513] text-[#FFD700]"
+                )}
+              >
+                {isStageNarrating ? (
+                  <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" />
+                ) : (
+                  <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
+                )}
+              </button>
+              <div role="status" aria-live="polite" className="sr-only">
+                {isStageNarrating
+                  ? (locale === "ms" ? "Sedang membaca arahan peringkat" : "Reading stage instructions aloud")
+                  : ""}
+              </div>
+              <span className="font-bold text-[#FFD700] break-words">
+                {currentSectionTitle}
+              </span>
+            </div>
             <span className="font-mono text-[#FEF3C7] shrink-0 ml-auto sm:ml-2">
               {stepOrdinal}
             </span>

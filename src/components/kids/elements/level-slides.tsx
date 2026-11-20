@@ -2,6 +2,7 @@
 
 import {
   useState,
+  useEffect,
   useRef,
   useMemo,
   useLayoutEffect,
@@ -21,6 +22,7 @@ import {
   useSectionRegistry,
   useSectionNavigation,
 } from "@/components/kids/providers/level-context";
+import { cancelSpeech } from "@/lib/kids/speech";
 
 interface SectionProps {
   children: ReactNode;
@@ -110,14 +112,23 @@ export function LevelSlides({ children, levelSlug: _levelSlug }: LevelSlidesProp
   const isFirstSection = currentSection === 0;
   const isLastSection = currentSection === totalSections - 1;
 
+  // Unmount immediately cancels any active speech per D-08
+  useEffect(() => {
+    return () => {
+      cancelSpeech();
+    };
+  }, []);
+
   const goToNext = () => {
     if (!isLastSection) {
+      cancelSpeech();
       setCurrentSection((prev) => prev + 1);
     }
   };
 
   const goToPrev = () => {
     if (!isFirstSection) {
+      cancelSpeech();
       setCurrentSection((prev) => prev - 1);
     }
   };
@@ -159,7 +170,10 @@ export function LevelSlides({ children, levelSlug: _levelSlug }: LevelSlidesProp
             {Array.from({ length: totalSections }).map((_, i) => (
               <button
                 key={i}
-                onClick={() => setCurrentSection(i)}
+                onClick={() => {
+                  cancelSpeech();
+                  setCurrentSection(i);
+                }}
                 className={cn(
                   "w-3 h-3 rounded-full transition-all",
                   i === currentSection

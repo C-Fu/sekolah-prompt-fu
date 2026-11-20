@@ -4,6 +4,9 @@ import { render, screen, fireEvent, act } from "@testing-library/react";
 import { SpeechProvider, useSpeech } from "@/components/kids/providers/speech-context";
 import { PeromfuWithMessage, PeromfuCharacter } from "@/components/kids/elements/character-guide";
 import { Panel } from "@/components/kids/elements/story-scene";
+import { Section, LevelSlides } from "@/components/kids/elements/level-slides";
+import { LevelProvider } from "@/components/kids/providers/level-context";
+import { LevelContentWrapper } from "@/components/kids/layout/level-content-wrapper";
 
 let mockLocale = "ms";
 vi.mock("next-intl", () => ({
@@ -181,5 +184,181 @@ describe("Peromfu Speech-Bubble Read-Aloud & Visual Feedback", () => {
     expect(mockSpeechSynthesis.speak).toHaveBeenCalled();
     expect(button).toHaveAttribute("aria-label", "Berhenti");
     expect(screen.getByTestId("panel-sound-wave")).toBeInTheDocument();
+  });
+});
+
+function MockLessonComponent() {
+  return (
+    <div>
+      <Section>
+        <div>Kandungan Bahagian 1</div>
+      </Section>
+      <Section>
+        <div>Kandungan Bahagian 2</div>
+      </Section>
+    </div>
+  );
+}
+
+describe("Section Stage Header Speaker Control & Slide Transition Cancellation", () => {
+  let originalSpeechSynthesis: any;
+  let originalUtterance: any;
+  let mockSpeechSynthesis: any;
+
+  beforeEach(() => {
+    localStorage.clear();
+    mockLocale = "ms";
+
+    mockSpeechSynthesis = {
+      getVoices: vi.fn().mockReturnValue([createMockVoice("Malay Voice", "ms-MY")]),
+      speak: vi.fn(),
+      cancel: vi.fn(),
+      pause: vi.fn(),
+      resume: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    };
+
+    originalSpeechSynthesis = window.speechSynthesis;
+    originalUtterance = (window as any).SpeechSynthesisUtterance;
+
+    Object.defineProperty(window, "speechSynthesis", {
+      value: mockSpeechSynthesis,
+      writable: true,
+      configurable: true,
+    });
+    (window as any).SpeechSynthesisUtterance = MockSpeechSynthesisUtterance as any;
+  });
+
+  afterEach(() => {
+    localStorage.clear();
+    Object.defineProperty(window, "speechSynthesis", {
+      value: originalSpeechSynthesis,
+      writable: true,
+      configurable: true,
+    });
+    (window as any).SpeechSynthesisUtterance = originalUtterance;
+    vi.restoreAllMocks();
+  });
+
+  it("Section stage header renders accessible read-aloud button and ARIA live region per D-04 and D-06", async () => {
+    const { LevelProvider } = await import("@/components/kids/providers/level-context");
+    const { LevelContentWrapper } = await import("@/components/kids/layout/level-content-wrapper");
+
+    const fakeLoader = vi.fn().mockResolvedValue({
+      Component: MockLessonComponent,
+      effectiveLocale: "ms",
+    });
+
+    render(
+      <LevelProvider>
+        <SpeechProvider>
+          <LevelContentWrapper
+            levelSlug="1-1-meet-peromfu"
+            levelNumber="1.1"
+            loadContent={fakeLoader}
+          />
+        </SpeechProvider>
+      </LevelProvider>
+    );
+
+    // Wait for content ready
+    const speakerBtn = await screen.findByTestId("stage-speaker-btn");
+    expect(speakerBtn).toBeInTheDocument();
+    expect(speakerBtn).toHaveAttribute("aria-label", "Dengar arahan peringkat");
+
+    // Click speaker
+    await act(async () => {
+      fireEvent.click(speakerBtn);
+    });
+
+    expect(mockSpeechSynthesis.speak).toHaveBeenCalled();
+    expect(speakerBtn).toHaveAttribute("aria-label", "Berhenti");
+
+    // ARIA live region
+    const statusRegion = screen.getByRole("status");
+    expect(statusRegion).toBeInTheDocument();
+    expect(statusRegion.textContent).toBe("Sedang membaca arahan peringkat");
+
+    // Stop playback
+    await act(async () => {
+      fireEvent.click(speakerBtn);
+    });
+
+    expect(mockSpeechSynthesis.cancel).toHaveBeenCalled();
+    expect(speakerBtn).toHaveAttribute("aria-label", "Dengar arahan peringkat");
+  });
+
+  it("Section navigation via Next button immediately cancels active speech per D-07 and D-08", async () => {
+    const { LevelProvider } = await import("@/components/kids/providers/level-context");
+    const { LevelContentWrapper } = await import("@/components/kids/layout/level-content-wrapper");
+
+    const fakeLoader = vi.fn().mockResolvedValue({
+      Component: MockLessonComponent,
+      effectiveLocale: "ms",
+    });
+
+    render(
+      <LevelProvider>
+        <SpeechProvider>
+          <LevelContentWrapper
+            levelSlug="1-1-meet-peromfu"
+            levelNumber="1.1"
+            loadContent={fakeLoader}
+          />
+        </SpeechProvider>
+      </LevelProvider>
+    );
+
+    const speakerBtn = await screen.findByTestId("stage-speaker-btn");
+    await act(async () => {
+      fireEvent.click(speakerBtn);
+    });
+    expect(mockSpeechSynthesis.speak).toHaveBeenCalled();
+
+    // Advance to next section
+    const nextBtn = screen.getByRole("button", { name: /Next/i });
+    mockSpeechSynthesis.cancel.mockClear();
+
+    await act(async () => {
+      fireEvent.click(nextBtn);
+    });
+
+    // Cancels prior speech so it does not bleed into the next section
+    expect(mockSpeechSynthesis.cancel).toHaveBeenCalled();
+  });
+
+  it("LevelSlides slide transition and unmount invokes cancelSpeech per D-07 and D-08", async () => {
+    const { LevelProvider } = await import("@/components/kids/providers/level-context");
+    const { LevelSlides, Section: SlideSection } = await import("@/components/kids/elements/level-slides");
+
+    const { unmount } = render(
+      <LevelProvider>
+        <SpeechProvider>
+          <LevelSlides levelSlug="1-1-meet-peromfu">
+            <SlideSection>
+              <div>Slide 1</div>
+            </SlideSection>
+            <SlideSection>
+              <div>Slide 2</div>
+            </SlideSection>
+          </LevelSlides>
+        </SpeechProvider>
+      </LevelProvider>
+    );
+
+    // Advancing slide cancels speech
+    mockSpeechSynthesis.cancel.mockClear();
+    const nextBtn = screen.getByRole("button", { name: /Next/i });
+    await act(async () => {
+      fireEvent.click(nextBtn);
+    });
+    expect(mockSpeechSynthesis.cancel).toHaveBeenCalled();
+
+    // Unmounting cancels speech
+    mockSpeechSynthesis.cancel.mockClear();
+    unmount();
+    expect(mockSpeechSynthesis.cancel).toHaveBeenCalled();
   });
 });
