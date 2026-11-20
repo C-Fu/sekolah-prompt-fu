@@ -19,12 +19,14 @@ function getMusicUrl(): string {
 }
 
 // Shared audio instance and context for cross-component communication
-interface MusicContextType {
+export interface MusicContextType {
   isPlaying: boolean;
   volume: number;
   setIsPlaying: (playing: boolean) => void;
   setVolume: (volume: number) => void;
   audioRef: React.RefObject<HTMLAudioElement | null>;
+  isDucked: boolean;
+  setDucked: (ducked: boolean) => void;
 }
 
 const MusicContext = createContext<MusicContextType | null>(null);
@@ -66,6 +68,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(0.3);
+  const [isDucked, setDucked] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
   // Load saved preferences
@@ -88,7 +91,8 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     if (!audioRef.current) {
       const audio = new Audio(getMusicUrl());
       audio.loop = true;
-      audio.volume = volume;
+      const effectiveVolume = isDucked ? volume * 0.2 : volume;
+      audio.volume = Math.max(0, Math.min(1, effectiveVolume));
       audioRef.current = audio;
     }
     
@@ -100,13 +104,15 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Update volume when it changes
+  // Update volume when it changes or ducking state changes
   useEffect(() => {
     if (audioRef.current) {
-      audioRef.current.volume = volume;
+      const effectiveVolume = isDucked ? volume * 0.2 : volume;
+      audioRef.current.volume = Math.max(0, Math.min(1, effectiveVolume));
     }
+    // CRITICAL per D-10: only persist the user-configured volume to localStorage, never the ducked volume
     localStorage.setItem(MUSIC_VOLUME_KEY, volume.toString());
-  }, [volume]);
+  }, [volume, isDucked]);
 
   // Handle play/pause
   useEffect(() => {
@@ -144,7 +150,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   }, [isPlaying]);
 
   return (
-    <MusicContext.Provider value={{ isPlaying, volume, setIsPlaying, setVolume, audioRef }}>
+    <MusicContext.Provider value={{ isPlaying, volume, setIsPlaying, setVolume, audioRef, isDucked, setDucked }}>
       {children}
     </MusicContext.Provider>
   );

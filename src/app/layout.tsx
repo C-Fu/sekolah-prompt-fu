@@ -6,6 +6,7 @@ import { isRtlLocale } from "@/lib/i18n/config";
 import { getBaseUrl, withBasePath } from "@/lib/seo";
 import { KidsHeader } from "@/components/kids/layout/kids-header";
 import { MusicProvider } from "@/components/kids/layout/background-music";
+import { SpeechProvider } from "@/components/kids/providers/speech-context";
 import { LocaleDirection } from "@/components/kids/layout/locale-direction";
 import { LevelProvider } from "@/components/kids/providers/level-context";
 import { PlanetBackground } from "@/components/kids/layout/planet-background";
@@ -96,16 +97,18 @@ export default async function RootLayout({
         <Providers locale={locale} messages={messages}>
           <LevelProvider>
             <MusicProvider>
-              <LocaleDirection
-                className="fixed inset-0 flex flex-col text-xl light font-sans"
-                style={{ colorScheme: "light" }}
-              >
-                {/* Dynamic Planet Themed Celestial Background */}
-                <PlanetBackground />
+              <SpeechProvider>
+                <LocaleDirection
+                  className="fixed inset-0 flex flex-col text-xl light font-sans"
+                  style={{ colorScheme: "light" }}
+                >
+                  {/* Dynamic Planet Themed Celestial Background */}
+                  <PlanetBackground />
 
-                <KidsHeader />
-                <main className="flex-1 min-h-0 overflow-hidden">{children}</main>
-              </LocaleDirection>
+                  <KidsHeader />
+                  <main className="flex-1 min-h-0 overflow-hidden">{children}</main>
+                </LocaleDirection>
+              </SpeechProvider>
             </MusicProvider>
           </LevelProvider>
         </Providers>
