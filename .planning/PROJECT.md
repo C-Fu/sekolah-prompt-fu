@@ -119,9 +119,11 @@ The application is built 100% static (`output: 'export'`) with client-side persi
 - ✓ Wired HUD mission launchers, registered levels 10.1, 11.1, 12.1, 13.1, scaling levels from 23 to 27 (`ROUT-01`, `ROUT-02`) — v1.5
 - ✓ Milestone v1.5 release certification with 393 tests green and 100% static export (`VERIF-01`, `VERIF-02`) — v1.5
 
+- ✓ Web Speech Synthesis engine with kid-friendly pitch/cadence, strict Malay voice resolution, and GC protection (`VOICE-01`) — v1.6 (Phase 30)
+- ✓ Peromfu speech-bubble read-aloud button, pulsating aura feedback, stage header controls, and slide navigation cancellation (`VOICE-02`) — v1.6 (Phase 30)
+- ✓ Pixel-art voice toggle in KidsHeader with localStorage persistence and 20% background music ducking (`VOICE-03`) — v1.6 (Phase 30)
+
 ### Active
-- [ ] `VOICE-01`: Build client-side Web Speech Synthesis service with kid-friendly pitch/rate, prioritizing Bahasa Melayu (`ms-MY`) with phonetic fallbacks, followed by English (`en-US`).
-- [ ] `VOICE-02`: Add Peromfu speech-bubble read-aloud button on lesson stages, with animated speaking feedback, cancel/replay controls, and master speech toggle in `KidsHeader`.
 - [ ] `CURR-01`: Author 4 Year 2 (Tahun 2) interactive KSSR prompt lessons across 7 canonical stages for Inner Planets (Bulan = BM, Marikh = English, Zuhrah = Matematik, Utarid = Moral) in BM and EN.
 - [ ] `CURR-02`: Author 4 Year 2 (Tahun 2) interactive KSSR prompt lessons across 7 canonical stages for Outer Planets (Musytari = Sains, Zuhal = Sejarah, Uranus = RBT, Neptun = PSV) in BM and EN.
 - [ ] `NAV-01`: Wire Feature 2 on all 8 celestial bodies in `planetary-hud.tsx`, register new levels (6.2, 7.2, 8.2, 9.2, 10.2, 11.2, 12.2, 13.2) in `levels.ts`, expanding total levels from 27 to 35.
