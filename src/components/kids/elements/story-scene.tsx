@@ -1,7 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useLocale } from "next-intl";
+import { Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useSpeech } from "@/components/kids/providers/speech-context";
+import { extractTextContent } from "@/lib/kids/speech";
 import { PixelRobot } from "./pixel-art";
 
 type PeromfuMood = "happy" | "thinking" | "excited" | "confused" | "celebrating";
@@ -95,13 +99,55 @@ interface SinglePanelProps {
 }
 
 export function Panel({ character = "peromfu", mood = "happy", children, highlight }: SinglePanelProps) {
+  const speech = useSpeech();
+  const locale = useLocale();
+
+  const cleanText = useMemo(() => extractTextContent(children), [children]);
+  const isNarrating = speech.isSpeaking && speech.currentText === cleanText;
+
+  const handleToggle = () => {
+    if (isNarrating) {
+      speech.stop();
+    } else {
+      speech.speak(cleanText);
+    }
+  };
+
+  const label = isNarrating
+    ? (locale === "ms" ? "Berhenti" : "Stop")
+    : (locale === "ms" ? "Dengar arahan" : "Listen to instructions");
+
   return (
     <div className="my-6 pixel-panel">
       <div className="p-4">
         <div className="flex items-start gap-4">
           {character === "peromfu" && (
-            <div className="shrink-0">
-              <PixelRobot className="w-12 h-16" mood={mood} />
+            <div className="shrink-0 flex flex-col items-center gap-2">
+              <div className={cn("relative", isNarrating && "animate-pulse ring-4 ring-yellow-400/80 rounded-lg")}>
+                <PixelRobot className="w-12 h-16" mood={mood} />
+                {isNarrating && (
+                  <span
+                    data-testid="panel-sound-wave"
+                    className="absolute -inset-1 rounded-lg border-2 border-yellow-400/60 animate-ping pointer-events-none"
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={handleToggle}
+                aria-label={label}
+                title={label}
+                data-testid="panel-speaker-btn"
+                className={cn(
+                  "min-w-[44px] min-h-[44px] p-2 flex items-center justify-center rounded-lg border-2 transition-colors pixel-border-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                  isNarrating
+                    ? "bg-red-500 border-red-700 text-white hover:bg-red-600"
+                    : "bg-[#FEF3C7] hover:bg-[#FDE68A] border-[#D97706] text-[#8B4513]"
+                )}
+              >
+                {isNarrating ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+              </button>
             </div>
           )}
           <div 
@@ -111,7 +157,33 @@ export function Panel({ character = "peromfu", mood = "happy", children, highlig
             )}
             style={{ clipPath: "polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px)" }}
           >
-            <div className="text-xl leading-relaxed text-[#2C1810]">{children}</div>
+            <div className="flex items-start justify-between gap-3">
+              <div
+                className={cn(
+                  "text-xl leading-relaxed text-[#2C1810] flex-1 transition-colors duration-300",
+                  isNarrating && speech.isVisualOnly && "bg-yellow-200/80 rounded px-1.5 py-0.5 animate-pulse"
+                )}
+              >
+                {children}
+              </div>
+              {character !== "peromfu" && (
+                <button
+                  type="button"
+                  onClick={handleToggle}
+                  aria-label={label}
+                  title={label}
+                  data-testid="panel-speaker-btn"
+                  className={cn(
+                    "shrink-0 min-w-[44px] min-h-[44px] p-2 flex items-center justify-center rounded-lg border-2 transition-colors pixel-border-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
+                    isNarrating
+                      ? "bg-red-500 border-red-700 text-white hover:bg-red-600"
+                      : "bg-[#FEF3C7] hover:bg-[#FDE68A] border-[#D97706] text-[#8B4513]"
+                  )}
+                >
+                  {isNarrating ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

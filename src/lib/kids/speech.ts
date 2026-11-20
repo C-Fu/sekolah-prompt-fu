@@ -1,3 +1,5 @@
+import React from "react";
+
 /**
  * Web Speech Synthesis engine tailored for kids in Sekolah Prompt-Fu.
  *
@@ -7,6 +9,7 @@
  * - Utterance retention in activeUtterances Set to prevent Chromium GC cuts per D-07.
  * - Text length safety guard (< 500 chars) per T-30-01.
  * - Cancel functionality clearing activeUtterances per D-07.
+ * - Safe plain text extraction from React/MDX children per T-30-04.
  */
 
 export const DEFAULT_KIDS_PITCH = 1.15;
@@ -27,6 +30,39 @@ export interface SpeechOptions {
   onStart?: () => void;
   onEnd?: () => void;
   onError?: (err: unknown) => void;
+}
+
+/**
+ * Recursively extracts plain text from React nodes, stripping emoji characters,
+ * markdown syntax, and extraneous whitespace for clean speech synthesis (T-30-04).
+ */
+export function extractTextContent(node: React.ReactNode): string {
+  function traverse(child: React.ReactNode): string {
+    if (child == null || typeof child === "boolean") {
+      return "";
+    }
+    if (typeof child === "string" || typeof child === "number") {
+      return String(child);
+    }
+    if (Array.isArray(child)) {
+      return child.map(traverse).join(" ");
+    }
+    if (React.isValidElement(child)) {
+      const props = child.props as { children?: React.ReactNode };
+      return props.children ? traverse(props.children) : "";
+    }
+    return "";
+  }
+
+  const raw = traverse(node);
+  return raw
+    // Strip emojis (pictographic symbols & variation selectors)
+    .replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "")
+    // Strip markdown formatting characters: * _ # ` ~
+    .replace(/[*_#`~]/g, "")
+    // Normalize whitespace
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /**

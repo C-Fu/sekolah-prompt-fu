@@ -24,6 +24,7 @@ export interface SpeechContextType {
   voiceEnabled: boolean;
   isSpeaking: boolean;
   isVisualOnly: boolean;
+  currentText: string;
   speak: (text: string) => void;
   stop: () => void;
   toggleVoice: () => void;
@@ -33,6 +34,7 @@ const defaultSpeechContext: SpeechContextType = {
   voiceEnabled: true,
   isSpeaking: false,
   isVisualOnly: false,
+  currentText: "",
   speak: () => {},
   stop: () => {},
   toggleVoice: () => {},
@@ -48,6 +50,7 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
   const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [isVisualOnly, setIsVisualOnly] = useState(false);
+  const [currentText, setCurrentText] = useState("");
 
   const visualTimerRef = useRef<NodeJS.Timeout | null>(null);
   const musicContext = useMusicContext();
@@ -78,6 +81,7 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
     cancelSpeech();
     setIsSpeaking(false);
     setIsVisualOnly(false);
+    setCurrentText("");
     musicContextRef.current?.setDucked(false);
   }, []);
 
@@ -99,6 +103,7 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
   const handleSpeechEnd = useCallback(() => {
     setIsSpeaking(false);
     setIsVisualOnly(false);
+    setCurrentText("");
     musicContextRef.current?.setDucked(false);
   }, []);
 
@@ -116,6 +121,8 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
       const sanitized = (text || "").trim();
       if (!sanitized) return;
 
+      setCurrentText(sanitized);
+
       const triggerVisualPulse = () => {
         setIsVisualOnly(true);
         setIsSpeaking(true);
@@ -124,6 +131,7 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
         visualTimerRef.current = setTimeout(() => {
           setIsSpeaking(false);
           setIsVisualOnly(false);
+          setCurrentText("");
           visualTimerRef.current = null;
         }, pulseDuration);
       };
@@ -191,6 +199,7 @@ export function SpeechProvider({ children }: { children: React.ReactNode }) {
         voiceEnabled,
         isSpeaking,
         isVisualOnly,
+        currentText,
         speak,
         stop,
         toggleVoice,
