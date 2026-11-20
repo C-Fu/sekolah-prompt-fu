@@ -21,7 +21,11 @@
 ### Phase 30: Web Speech Audio Engine & Read-Aloud UI Integration
 **Goal:** Implement a client-side Web Speech Synthesis voice engine with kid-friendly pitch/cadence tuning prioritizing Bahasa Melayu (`ms-MY`) with English fallback, an interactive Peromfu speech-bubble speaker button on `<Section>` stages with visual speaking state, and a global voice toggle in `KidsHeader`.
 **Requirements:** `VOICE-01`, `VOICE-02`, `VOICE-03`
-**Plans:** 0 plans
+**Plans:** 2 plans
+
+Plans:
+- [ ] 30-01-PLAN.md — Web speech engine with strict Malay voice matching, GC retention, SpeechProvider, and background music ducking
+- [ ] 30-02-PLAN.md — Interactive Peromfu speech-bubble read-aloud buttons, section stage triggers with transition cancellation, and KidsHeader voice toggle
 
 **Success Criteria:**
 1. Speech synthesis service detects available browser voices and resolves `ms-MY` / `ms` first for Malay locale, with fallback to `id-ID` or neutral voice, and `en-US`/`en-GB` for English locale.
