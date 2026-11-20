@@ -70,17 +70,17 @@ The application is built 100% static (`output: 'export'`) with client-side persi
    - High-fidelity CC BY 4.0 planetary textures for Mercury, Venus surface, Mars, Jupiter, Saturn, and Neptune from `how-big-is-big` with strictly bounded bundle size (< 800 KB).
    - Expanded 3D Solar System view to 9 celestial bodies, tilted Saturn rings, and educational "Akan Datang" placeholders for future KSSR curricula on outer worlds.
 
-## Current Milestone: v1.5 Outer Planets Curriculum Expansion (KSSR Sains, Sejarah, RBT, PSV)
+## Current Milestone: v1.6 Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration
 
-**Goal:** Expand Sekolah Prompt-Fu to the outer solar system by transforming Jupiter, Saturn, Uranus, and Neptune from astronomical observation placeholders into active KSSR learning worlds. Author Year 1 (Tahun 1) interactive pilot lessons with 7 structured stages for each new subject, complete with authentic geological feature mapping, thematic visual environments, bilingual content, and static export certification.
+**Goal:** Expand Sekolah Prompt-Fu with KSSR Year 2 (Tahun 2) prompt-learning curricula across all 8 celestial worlds, integrated with a lightweight, client-side Web Speech voiceover narration system tailored for young readers with Bahasa Melayu as the primary voice, followed by English.
 
 **Target features:**
-- Outer Planets Subject Architecture: Map Jupiter to Sains (Science), Saturn to Sejarah (History), Uranus to Reka Bentuk & Teknologi (RBT), and Neptune to Pendidikan Seni Visual (PSV).
-- Geological Provinces & Cartography: Define 7 authentic geological regions per outer planet in `src/lib/kids/planets.ts` with spherical coordinates, elevation, badges, and learning objectives.
-- Interactive Year 1 Pilot Lessons: Author 4 new interactive lessons in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) across 7 structured stages featuring interactive widgets (`WordPredictor`, `PromptDoctor`, `PromptVsMistake`, `DragDropPrompt`, `MagicWords`, `LevelComplete`).
-- Atmospheric Theming & Dynamic Backgrounds: Add bespoke atmospheric palettes, clouds, storms, and animations for Jupiter (Bintik Merah Gergasi), Saturn (Golden Ring Haze), Uranus (Cyan Procedural Mist), and Neptune (Deep Azure Winds).
-- Curriculum Routing & Mission Activation: Wire mission launchers in `planetary-hud.tsx`, register new levels in `levels.ts` and `level-content.ts`, and update header progress tracking (expanding from 23 to 27 total levels).
-- Quality & Release Certification: 100% static export (`35/35` routes), zero TypeScript/ESLint errors, clean Malay vocabulary check, and 100% green Vitest suites.
+- Web Speech Synthesis Audio Engine: Client-side speech synthesis service with kid-friendly pitch, cadence, and voice resolution prioritizing Bahasa Melayu (`ms-MY`) with sensible phonetic fallbacks, followed by English (`en-US`/`en-GB`).
+- Interactive Read-Aloud UI & Controls: Peromfu speech-bubble speaker button on lesson `<Section>` stages, animated speaking-state feedback, stop/replay controls, and a master voice narration toggle integrated into `KidsHeader`.
+- Inner Planets Tahun 2 Curriculum (4 Lessons): Author authentic Year 2 KSSR interactive prompt lessons across 7 stages in BM and EN for Bulan (BM), Marikh (English), Zuhrah (Matematik), and Utarid (Pendidikan Moral).
+- Outer Planets Tahun 2 Curriculum (4 Lessons): Author authentic Year 2 KSSR interactive prompt lessons across 7 stages in BM and EN for Musytari (Sains), Zuhal (Sejarah), Uranus (RBT), and Neptun (PSV).
+- Planetary Cartography & Navigation: Activate Feature 2 (Tahun 2 landmark) across all 8 celestial bodies in `planetary-hud.tsx`, register new levels (scaling total levels from 27 to 35), and connect origin route tracking.
+- Static Export & Quality Certification: Maintain 100% static export (`out/`), zero TypeScript/ESLint warnings, clean Malay vocabulary guard across all 35 Malay MDX files, and complete test suite coverage.
 
 ## Requirements
 
@@ -112,19 +112,26 @@ The application is built 100% static (`output: 'export'`) with client-side persi
 - ✓ Telemetry HUD enriched with authentic measurements and observation states (`HUD-01`, `HUD-02`) — v1.4
 - ✓ Self-hosted universal Allo typography implemented across all app surfaces with friendly roundness (`ALLO-01`, `ALLO-02`) — v1.4
 - ✓ Milestone v1.4 release certification with 354 tests green and 100% static export (`VERIF-01`, `VERIF-02`) — v1.4
+- ✓ Outer planets mapped to primary KSSR subjects: Jupiter = Sains, Saturn = Sejarah, Uranus = RBT, Neptune = PSV (`SUBJ-01`, `SUBJ-02`) — v1.5
+- ✓ Populated 28 authentic geological/atmospheric features across outer planets with Feature 7 as Capstone Boss (`GEO-01`, `GEO-02`) — v1.5
+- ✓ Authored 4 Year 1 (Tahun 1) interactive pilot lessons in BM and EN across 7 stages with prompt widgets (`LESSON-01` to `LESSON-05`) — v1.5
+- ✓ Bespoke atmospheric sky, dust, clouds, and storms in PlanetBackground for outer planets (`THEME-01`, `THEME-02`) — v1.5
+- ✓ Wired HUD mission launchers, registered levels 10.1, 11.1, 12.1, 13.1, scaling levels from 23 to 27 (`ROUT-01`, `ROUT-02`) — v1.5
+- ✓ Milestone v1.5 release certification with 393 tests green and 100% static export (`VERIF-01`, `VERIF-02`) — v1.5
 
 ### Active
-- [ ] `OUTER-SUBJ`: Map outer planets to primary KSSR subjects (Jupiter = Sains, Saturn = Sejarah, Uranus = RBT, Neptune = Pendidikan Seni Visual) and configure `SubjectId` and metadata.
-- [ ] `OUTER-GEO`: Define 7 authentic geological / atmospheric regions per outer world (28 total regions) with spherical coordinates, elevation, badges, and learning objectives.
-- [ ] `OUTER-LESSONS`: Author 4 Year 1 (Tahun 1) interactive pilot lessons in both BM and English (`src/content/kids/ms/` and `src/content/kids/en/`) across 7 structured `<Section>` stages with rich interactive widgets.
-- [ ] `OUTER-THEME`: Implement bespoke atmospheric and celestial themes in `PlanetBackground` for Jupiter, Saturn, Uranus, and Neptune with distinct accent colors and ambient animations.
-- [ ] `OUTER-ROUTING`: Wire mission launcher buttons in `planetary-hud.tsx`, register new levels (10.1, 11.1, 12.1, 13.1) in `levels.ts`, `level-content.ts`, and `section-titles.ts`, expanding total levels from 23 to 27.
-- [ ] `OUTER-VERIFY`: Certify full test suites, import closure (all 27 lessons), Malay vocabulary checks, and 100% static production build export (`out/`).
+- [ ] `VOICE-01`: Build client-side Web Speech Synthesis service with kid-friendly pitch/rate, prioritizing Bahasa Melayu (`ms-MY`) with phonetic fallbacks, followed by English (`en-US`).
+- [ ] `VOICE-02`: Add Peromfu speech-bubble read-aloud button on lesson stages, with animated speaking feedback, cancel/replay controls, and master speech toggle in `KidsHeader`.
+- [ ] `CURR-01`: Author 4 Year 2 (Tahun 2) interactive KSSR prompt lessons across 7 canonical stages for Inner Planets (Bulan = BM, Marikh = English, Zuhrah = Matematik, Utarid = Moral) in BM and EN.
+- [ ] `CURR-02`: Author 4 Year 2 (Tahun 2) interactive KSSR prompt lessons across 7 canonical stages for Outer Planets (Musytari = Sains, Zuhal = Sejarah, Uranus = RBT, Neptun = PSV) in BM and EN.
+- [ ] `NAV-01`: Wire Feature 2 on all 8 celestial bodies in `planetary-hud.tsx`, register new levels (6.2, 7.2, 8.2, 9.2, 10.2, 11.2, 12.2, 13.2) in `levels.ts`, expanding total levels from 27 to 35.
+- [ ] `VERIF-01`: Certify 100% static production release across 35 levels, 0 TypeScript/ESLint diagnostics, clean Malay vocabulary guard on 35 MDX files, and complete test suite coverage.
 
 ### Deferred / Backlog
 - `CLAR-04`: Usability testing sessions with target age group (7–12) and educators.
 - `A11Y-05`: In-app dynamic text-size preference control beyond standard browser zoom.
-- Additional KSSR subject curriculum levels for Tahun 2–6 on all 8 celestial worlds.
+- Additional KSSR subject curriculum levels for Tahun 3–6 on all 8 celestial worlds.
+- Feature 7 Capstone Boss ("Cabaran Unggul") interactive challenge arenas.
 
 ### Out of Scope
 - Real-time online multiplayer or backend user accounts.
