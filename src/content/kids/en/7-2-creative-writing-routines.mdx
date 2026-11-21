@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to Mars, the English Language Planet! I am Peromfu, your Year 2 classmate. We have descended into the mighty Valles Marineris, the deepest canyon system in the Solar System. Today, we will guide the AI to write structured daily routine stories using Time Sequence Connectors!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+When we ask the AI to write a story about our day, the AI needs clear time connectors like First, Next, Then, and Finally. Without these words, events get mixed up and our robot friend might eat breakfast after going to sleep!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose the Sequence Connector ⏰
+
+Peromfu wants the AI to begin an astronaut morning routine story. Which word indicates the starting step?
+
+<WordPredictor
+  title="Help Peromfu Order the Routine!"
+  instruction="Complete this story prompt with the correct beginning time connector:"
+  sentence="____, astronaut Maya checks her spacesuit oxygen gauge before opening the airlock."
+  options={["First", "Yesterday", "Never", "Suddenly"]}
+  correctAnswer="First"
+  explanation="'First' is the primary sequence connector indicating the beginning of an orderly routine. Words like 'Yesterday' or 'Never' do not show chronological sequence!"
+  aiThinking="The connector 'First' tells me to start the story timeline right here at step one!"
+  successMessage="Spot on! The AI understands this is the first action of the day!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Assemble the Chronological Story Chain 🔗
+
+Let's assemble a complete step-by-step routine for exploring Valles Marineris:
+
+<DragDropPrompt
+  title="Assemble the Step-by-Step Prompt"
+  instruction="Order the chronological steps from morning wake-up to the canyon mission:"
+  pieces={[
+    "First, wake up and eat a healthy space breakfast.",
+    "Next, put on the heavy thermal spacesuit.",
+    "Then, board the canyon explorer rover.",
+    "Finally, collect shiny mineral rocks at Valles Marineris."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Awesome! Chronological prompt chaining guides the AI to tell a structured, orderly story!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Daily Routine Magic Words 🚀
+
+Help Peromfu customize a fun daily family routine on Mars:
+
+<MagicWords
+  title="Customize the Routine Prompt"
+  sentence="In the morning, our family loves to ___ and then ___ before we ___."
+  blanks={[
+    { hint: "🌅 morning activity", answers: ["water the greenhouse plants", "exercise in low gravity", "bake warm oatmeal cookies", "read space books"] },
+    { hint: "🛠️ daytime project", answers: ["repair the solar panels", "paint Martian rocks", "fly small sensor drones", "clean the rover cabin"] },
+    { hint: "🌌 evening routine", answers: ["stargaze through the canyon telescope", "share cozy family stories", "sing sweet space songs", "plan tomorrow's exploration"] }
+  ]}
+  successMessage="Splendid! You created a delightful and orderly family routine prompt!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Fix the Jumbled Story 🩺
+
+A classmate wrote a disorganized prompt: *"Tell what I do on Mars"*. Let's heal it by adding chronological steps, specific characters, setting details, and clear formats!
+
+<PromptDoctor
+  title="Heal the Routine Prompt"
+  brokenPrompt="Tell what I do on Mars"
+  problems={[
+    { issue: "No Sequence", symptom: "Events happen randomly without chronological order", fix: "Write a 3-step morning routine using First, Next, and Finally" },
+    { issue: "Missing Character and Setting", symptom: "Who is doing what, and where?", fix: "Write a 3-step routine for cadet Leo exploring the cliffs of Valles Marineris using First, Next, and Finally" },
+    { issue: "No Format Constraint", symptom: "The AI writes a rambling essay without structure", fix: "Act as a storyteller. Write a short 3-paragraph story of cadet Leo's morning at Valles Marineris using First, Next, and Finally in simple Year 2 sentences." }
+  ]}
+  healedPrompt="Act as a storyteller. Write a short 3-paragraph story of cadet Leo's morning at Valles Marineris using First, Next, and Finally in simple Year 2 sentences."
+  successMessage="Outstanding! You transformed a vague prompt into a clear, chronological storytelling masterwork!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss: Storytelling Champion! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Spectacular work, space explorer! You conquered the challenges of Valles Marineris on Mars by mastering chronological sequence connectors and structured story prompts!
+</Panel>
+
+<LevelComplete
+  levelSlug="7-2-creative-writing-routines"
+  stars={3}
+  message="You mastered daily routines and chronological prompts on Mars!"
+/>
+</Section>

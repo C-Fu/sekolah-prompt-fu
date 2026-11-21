@@ -6,6 +6,7 @@ const SUBJECT_SLUGS = [
   "6-1-bm-kucing-peromfu",
   "6-2-tatabahasa-kata-adjektif",
   "7-1-english-colorful-toys",
+  "7-2-creative-writing-routines",
   "8-1-matematik-tambah-bintang",
   "9-1-moral-sahabat-prihatin",
   "10-1-sains-benda-hidup",

@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Marikh, Planet English! Saya Peromfu, rakan sekelas anda di Tahun 2. Kita telah turun ke gaung gergasi Lembah Marineris, sistem ngarai terdalam di seluruh Sistem Suria. Hari ini kita akan belajar membimbing AI menulis cerita rutin harian yang teratur menggunakan kata penghubung urutan masa!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Apabila kita meminta AI menulis cerita tentang aktiviti harian kita, AI memerlukan kata urutan masa seperti First, Next, Then, dan Finally. Tanpa kata urutan ini, jalan cerita akan bercelaru dan robot mungkin makan sarapan selepas tidur lena!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Kata Urutan Masa ⏰
+
+Peromfu mahu AI memulakan cerita rutin pagi seorang angkasawan. Perkataan manakah yang menunjukkan langkah pertama?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Kata Urutan!"
+  instruction="Lengkapkan arahan prompt cerita ini dengan kata urutan permulaan yang tepat:"
+  sentence="____, astronaut Maya checks her spacesuit oxygen gauge before opening the airlock."
+  options={["First", "Yesterday", "Never", "Suddenly"]}
+  correctAnswer="First"
+  explanation="'First' ialah kata penghubung urutan utama yang menunjukkan permulaan sesuatu rutin teratur. Perkataan seperti 'Yesterday' atau 'Never' tidak menunjukkan langkah urutan masa!"
+  aiThinking="Kata penghubung 'First' memberitahu saya untuk memulakan garis masa cerita pada langkah pertama!"
+  successMessage="Tepat sekali! AI kini faham bahawa ini ialah tindakan pertama pada waktu pagi!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Susun Rantaian Cerita Mengikut Urutan 🔗
+
+Mari kita susun langkah-langkah rutin pagi meneroka gaung Lembah Marineris daripada bangun tidur sehingga misi bermula:
+
+<DragDropPrompt
+  title="Susun Prompt Langkah Demi Langkah"
+  instruction="Susun langkah kronologi daripada bangun pagi sehingga misi penerokaan gaung:"
+  pieces={[
+    "First, wake up and eat a healthy space breakfast.",
+    "Next, put on the heavy thermal spacesuit.",
+    "Then, board the canyon explorer rover.",
+    "Finally, collect shiny mineral rocks at Valles Marineris."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Rantaian prompt kronologi membimbing AI menceritakan kisah yang tersusun rapi!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Kata Ajaib Rutin Keluarga 🚀
+
+Bantu Peromfu memilih aktiviti harian yang menyeronokkan bersama keluarga di stesen Marikh:
+
+<MagicWords
+  title="Sesuaikan Prompt Rutin Harian"
+  sentence="In the morning, our family loves to ___ and then ___ before we ___."
+  blanks={[
+    { hint: "🌅 aktiviti pagi", answers: ["water the greenhouse plants", "exercise in low gravity", "bake warm oatmeal cookies", "read space books"] },
+    { hint: "🛠️ projek siang", answers: ["repair the solar panels", "paint Martian rocks", "fly small sensor drones", "clean the rover cabin"] },
+    { hint: "🌌 rutin malam", answers: ["stargaze through the canyon telescope", "share cozy family stories", "sing sweet space songs", "plan tomorrow's exploration"] }
+  ]}
+  successMessage="Syabas! Anda menghasilkan prompt rutin keluarga yang sangat ceria dan teratur!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Cerita Bercelaru 🩺
+
+Peromfu melihat rakan menulis arahan yang tidak tersusun: *"Tell what I do on Mars"*. Mari kita rawat arahan ini dengan menambahkan langkah urutan, watak, latar tempat, dan format penceritaan!
+
+<PromptDoctor
+  title="Rawat Prompt Rutin Penceritaan"
+  brokenPrompt="Tell what I do on Mars"
+  problems={[
+    { issue: "Tiada Urutan Masa", symptom: "Peristiwa berlaku secara rawak tanpa susunan kronologi", fix: "Write a 3-step morning routine using First, Next, and Finally" },
+    { issue: "Tiada Watak dan Latar Tempat", symptom: "Siapakah yang melakukan aktiviti ini dan di mana?", fix: "Write a 3-step routine for cadet Leo exploring the cliffs of Valles Marineris using First, Next, and Finally" },
+    { issue: "Tiada Had Format Cerita", symptom: "AI menghasilkan karangan yang meleret tanpa perenggan", fix: "Act as a storyteller. Write a short 3-paragraph story of cadet Leo's morning at Valles Marineris using First, Next, and Finally in simple Year 2 sentences." }
+  ]}
+  healedPrompt="Act as a storyteller. Write a short 3-paragraph story of cadet Leo's morning at Valles Marineris using First, Next, and Finally in simple Year 2 sentences."
+  successMessage="Luar biasa! Anda berjaya merawat prompt menjadi panduan penceritaan kronologi yang sangat jelas!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh Penceritaan Masa! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Syabas, penjelajah angkasa! Anda telah menakluki cabaran di Lembah Marineris dengan menguasai kata penghubung urutan masa dan rantaian prompt cerita harian!
+</Panel>
+
+<LevelComplete
+  levelSlug="7-2-creative-writing-routines"
+  stars={3}
+  message="Tahniah! Anda menguasai rutin harian dan prompt cerita kronologi di Marikh!"
+/>
+</Section>
