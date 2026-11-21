@@ -18,6 +18,7 @@ const SUBJECT_SLUGS = [
   "12-1-rbt-bentuk-asas",
   "12-2-rbt-alatan-cantuman",
   "13-1-psv-warna-imaginasi",
+  "13-2-psv-warna-sekunder-jalinan",
 ];
 
 const LOCALES = ["en", "ms"];

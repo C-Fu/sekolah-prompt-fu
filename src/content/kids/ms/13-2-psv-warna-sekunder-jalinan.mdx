@@ -1,0 +1,92 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Neptun, planet pendidikan seni visual kita! Saya Peromfu, rakan sekelas anda di Tahun 2. Kita sedang menyelam ke Mata Penyihir, pusaran ribut bintik gelap kecil di lautan biru yang dikelilingi awan putih berkilauan. Hari ini kita akan membimbing kecerdasan buatan mencipta karya seni yang memukau menggunakan campuran warna sekunder dan perincian jalinan sentuh!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Pendidikan Seni Visual Tahun 2 mengajar kita tentang warna sekunder dan jalinan permukaan! Warna sekunder terhasil daripada campuran dua warna asas: kuning bercampur biru menjadi hijau, merah bercampur kuning menjadi jingga, dan merah bercampur biru menjadi ungu. Selain warna, jalinan sentuh memberikan rasa permukaan seperti kasar, berduri, atau licin apabila disentuh. Apabila membimbing AI, kita perlu menggabungkan warna sekunder dan deskripsi jalinan agar gambar yang dihasilkan kelihatan hidup dan bertekstur!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Campuran Warna Sekunder 🎨
+
+Peromfu mahu membimbing AI melukis hidupan lumut angkasa yang subur di tebing Mata Penyihir. Apakah campuran dua warna asas yang menghasilkan warna sekunder hijau alam?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Campuran Warna!"
+  instruction="Lengkapkan arahan seni ini dengan formula warna sekunder yang tepat:"
+  sentence="Bantu pelukis cilik: Campurkan warna asas kuning dan warna asas ____ dalam kuantiti seimbang untuk menghasilkan warna sekunder hijau yang segar."
+  options={["biru laut yang tenang", "hitam pekat malam", "putih bersalji", "kelabu gelap"]}
+  correctAnswer="biru laut yang tenang"
+  explanation="Campuran warna asas kuning dan biru dalam sukatan seimbang menghasilkan warna sekunder hijau yang melambangkan kesegaran alam semula jadi!"
+  aiThinking="Pilihan 'biru laut yang tenang' melengkapkan formula warna sekunder iaitu kuning ditambah biru menjadi hijau mengikut teori seni visual!"
+  successMessage="Tepat sekali! AI kini memahami cara menghasilkan warna sekunder hijau daripada warna asas!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Prompt Visual Deskriptif vs Kesilapan 🖌️
+
+Bandingkan dua arahan di bawah. Arahan manakah yang membimbing AI melukis makhluk lautan Neptun dengan gabungan warna sekunder dan jalinan sentuh yang terperinci?
+
+<PromptVsMistake
+  question="Arahan manakah yang memberikan perincian warna sekunder dan tekstur jalinan yang hidup kepada AI?"
+  good="Lukis seekor hidupan laut misteri dengan warna sekunder jingga cerah pada bahagian badan, memiliki jalinan sentuh cengkerang berduri kasar di bahagian belakang, dan sirip beralun yang licin berkilauan."
+  bad="Lukis gambar raksasa laut comel warna-warni sesuka hati."
+  explanation="Arahan pertama menetapkan warna sekunder (jingga), jalinan sentuh kasar berduri pada cengkerang, serta kontras dengan sirip licin, menghasilkan gambaran yang sangat jelas bagi AI!"
+  peromfuMessage="Sentiasa gabungkan warna sekunder dan jenis jalinan sentuh untuk menghasilkan lukisan AI yang kaya dengan tekstur!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Susun Formula Seni Visual & Jalinan 🧩
+
+Mari bantu Peromfu menyusun formula deskripsi seni visual: **[Peranan Pelukis Visual] + [Palet Warna Sekunder] + [Deskripsi Jalinan Sentuh & Tampak] + [Komposisi Seni]**.
+
+<DragDropPrompt
+  title="Susun Formula Prompt Seni Visual"
+  instruction="Susun blok perkataan mengikut urutan terbaik untuk membimbing AI:"
+  pieces={[
+    "Sebagai artis ilustrasi seni visual Tahun 2,",
+    "gambarkan pemandangan terumbu karang angkasa menggunakan palet warna sekunder ungu dan jingga,",
+    "dengan membezakan jalinan sentuh batu karang yang berbonggol kasar dengan jalinan tampak pasir halus yang rata."
+  ]}
+  correctOrder={[0, 1, 2]}
+  successMessage="Cemerlang! Formula deskripsi seni visual anda menggabungkan warna sekunder dan kepelbagaian jalinan dengan sangat indah!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Arahan Seni Lukis 🩺
+
+Peromfu melihat arahan lukisan yang sangat umum: *"Lukis buah-buahan tempatan"*. Mari kita rawat arahan ini dengan memasukkan warna sekunder dan perincian jalinan sentuh!
+
+<PromptDoctor
+  title="Rawat Prompt Lukisan Buah Tempatan"
+  brokenPrompt="Lukis buah-buahan tempatan"
+  problems={[
+    { issue: "Tiada Subjek & Warna Khusus", symptom: "Apakah buah yang dilukis dan apa warnanya?", fix: "Lukis sebiji buah nanas ranum dan sebiji buah mangga manis." },
+    { issue: "Tiada Warna Sekunder", symptom: "Apakah warna sekunder yang mewarnai buah tersebut?", fix: "Lukis sebiji buah nanas dengan warna sekunder jingga keemasan dan daun hijau, bersebelahan buah mangga ranum." },
+    { issue: "Tiada Deskripsi Jalinan Sentuh", symptom: "Bagaimanakah tekstur permukaan kulit buah digambarkan?", fix: "Lukis sebiji buah nanas berwarna sekunder jingga keemasan dengan jalinan sentuh kulit berduri dan berpetak kasar, di sebelah buah mangga yang mempunyai jalinan kulit licin dan berkilat dalam sebuah bakul anyaman." }
+  ]}
+  healedPrompt="Lukis sebiji buah nanas berwarna sekunder jingga keemasan dengan jalinan sentuh kulit berduri dan berpetak kasar, di sebelah buah mangga yang mempunyai jalinan kulit licin dan berkilat dalam sebuah bakul anyaman."
+  successMessage="Syabas! Anda berjaya merawat prompt seni menjadi arahan visual yang kaya dengan warna sekunder dan kontras jalinan sentuh kasar serta licin!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh Seni Neptun! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Karya seni yang luar biasa! Anda telah menakluki Mata Penyihir di Neptun dengan menguasai bancuhan warna sekunder, kontras jalinan sentuh permukaan, dan mencipta prompt deskripsi visual yang mempesonakan!
+</Panel>
+
+<LevelComplete
+  levelSlug="13-2-psv-warna-sekunder-jalinan"
+  stars={3}
+  message="Tahniah! Anda menguasai warna sekunder dan jalinan sentuh di Planet Neptun!"
+/>
+</Section>
