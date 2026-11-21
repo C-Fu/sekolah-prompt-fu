@@ -13,8 +13,8 @@ Expand Sekolah Prompt-Fu with KSSR Year 2 (Tahun 2) prompt-learning curricula ac
 ### Inner Planets Tahun 2 KSSR Curriculum
 - [x] **CURR-IN-01**: User can play Tahun 2 interactive prompt lesson for Bulan (BM: Kata Nama Am, Kata Nama Khas & Frasa Tepat / Specific Detail Prompting) across 7 canonical stages with rich widgets (`WordPredictor`, `PromptDoctor`, `DragDropPrompt`, `LevelComplete`).
 - [x] **CURR-IN-02**: User can play Tahun 2 interactive prompt lesson for Marikh (English: Descriptive Adjectives & Sensory Prompts / Vivid World-Building) across 7 canonical stages with rich widgets.
-- [ ] **CURR-IN-03**: User can play Tahun 2 interactive prompt lesson for Zuhrah (Matematik: Operasi Tambah, Tolak & Masalah Berayat / Mathematical Word Problem Prompts) across 7 canonical stages with rich widgets.
-- [ ] **CURR-IN-04**: User can play Tahun 2 interactive prompt lesson for Utarid (Pendidikan Moral: Tanggungjawab Diri & Hormat-Menghormati / Empathetic Persona Prompts) across 7 canonical stages with rich widgets.
+- [x] **CURR-IN-03**: User can play Tahun 2 interactive prompt lesson for Zuhrah (Matematik: Operasi Tambah, Tolak & Masalah Berayat / Mathematical Word Problem Prompts) across 7 canonical stages with rich widgets.
+- [x] **CURR-IN-04**: User can play Tahun 2 interactive prompt lesson for Utarid (Pendidikan Moral: Tanggungjawab Diri & Hormat-Menghormati / Empathetic Persona Prompts) across 7 canonical stages with rich widgets.
 
 ### Outer Planets Tahun 2 KSSR Curriculum
 - [ ] **CURR-OUT-01**: User can play Tahun 2 interactive prompt lesson for Musytari (Sains: Campuran, Bahan & Sifat Fizikal / Scientific Property Comparison Prompts) across 7 canonical stages with rich widgets.

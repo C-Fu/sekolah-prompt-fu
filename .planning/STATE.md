@@ -5,18 +5,18 @@ milestone_name: Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration
 current_phase: 31
 current_phase_name: Inner Planets Tahun 2 KSSR Curriculum Authoring
 current_plan: 2
-status: in_progress
-stopped_at: Completed 31-01-PLAN.md
-last_updated: "2026-11-21T02:10:41.143Z"
-last_activity: 2026-11-20
-last_activity_desc: Phase 30 complete, transitioned to Phase 31
-state_head: 5231d0ece515f54f59865b7f10f14838ee967644
+status: complete
+stopped_at: Completed 31-02-PLAN.md
+last_updated: "2026-11-21T02:21:00.000Z"
+last_activity: 2026-11-21
+last_activity_desc: Phase 31 complete, all 4 inner planetary Year 2 lessons certified
+state_head: ab97c03a19a7a59e1ec86a624f52f259038f2e35
 progress:
   total_phases: 5
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
-  percent: 20
+  completed_plans: 4
+  percent: 40
 ---
 
 # Project State
@@ -57,6 +57,7 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 | Phase 30 P01 | 15m | 2 tasks | 6 files |
 | Phase 30 P02 | 15m | 3 tasks | 10 files |
 | Phase 31 P01 | 4m | 2 tasks | 5 files |
+| Phase 31 P02 | 5m | 3 tasks | 5 files |
 
 ## Deferred Items
 
@@ -70,17 +71,17 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 
 **Resume file:** None
 
-Last session: 2026-11-21T02:10:41.092Z
-Stopped at: Completed 31-01-PLAN.md
-Next action: Run `/gsd-complete-milestone` to archive milestone v1.5.
+Last session: 2026-11-21T02:21:00.000Z
+Stopped at: Completed 31-02-PLAN.md
+Next action: Proceed to Phase 32 (Outer Planets Tahun 2 KSSR Curriculum Authoring).
 
 ## Current Position
 
 Phase: 31 — Inner Planets Tahun 2 KSSR Curriculum Authoring
 Current Plan: 2
 Total Plans in Phase: 2
-Status: In progress (Plan 1 completed, ready for Plan 2)
-Last activity: 2026-11-21 — Completed 31-01 (Bulan and Marikh Tahun 2 lessons)
+Status: Complete (All 2 plans completed)
+Last activity: 2026-11-21 — Completed 31-02 (Zuhrah and Utarid Tahun 2 lessons and full stage verification)
 
 
 ## Decisions
@@ -104,4 +105,6 @@ Last activity: 2026-11-21 — Completed 31-01 (Bulan and Marikh Tahun 2 lessons)
 - [Phase 30]: D-09: Embed pixel-art VoiceButton into KidsHeader desktop navbar and mobile dropdown menu.
 - [Phase 31]: Ground Bulan Tahun 2 BM lesson in The Imbrium Basin and Montes Apenninus focusing on Kata Adjektif and Kembangan Ayat
 - [Phase 31]: Ground Marikh Tahun 2 English lesson in Valles Marineris focusing on Daily Routines and Chronological Connectors
+- [Phase 31]: Ground Zuhrah Tahun 2 Matematik lesson in Atalanta Planitia focusing on Darab Asas, Bahagi Perkongsian Sama Rata, and Ringgit Malaysia up to RM100 with mathematical constraint prompting
+- [Phase 31]: Ground Utarid Tahun 2 Pendidikan Moral lesson in Rembrandt Basin focusing on Keharmonian Keluarga, Tanggungjawab Diri, and Menghormati Warga Emas with empathetic persona and polite constraints
 - [Phase 31]: Maintain clean dialogue in Panel components for smooth Web Speech synthesis
