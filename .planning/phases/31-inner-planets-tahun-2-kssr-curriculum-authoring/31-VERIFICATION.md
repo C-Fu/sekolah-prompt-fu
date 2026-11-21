@@ -1,6 +1,6 @@
 ---
 phase: 31-inner-planets-tahun-2-kssr-curriculum-authoring
-verified: 2026-11-21T10:28:00+08:00
+verified: 2026-11-21T11:56:55+08:00
 status: passed
 score: 6/6 must-haves verified
 covered_files:
@@ -17,7 +17,7 @@ covered_files:
   - src/content/kids/ms/7-2-creative-writing-routines.mdx
   - src/content/kids/ms/8-2-matematik-darab-bahagi.mdx
   - src/content/kids/ms/9-2-moral-keharmonian-keluarga.mdx
-covered_digest: "v4:sha256:5c867528804f482b84955ab512c84276ae09c989ae88e1c83eb15e27a899f866"
+covered_digest: "v4:sha256:a347e563cc176ffeec55aea3c053f2d179bb430771b1a77b5eb361317e92a6d4"
 behavior_unverified: 0
 overrides_applied: 0
 deferred:
@@ -29,9 +29,9 @@ deferred:
 # Phase 31: Inner Planets Tahun 2 KSSR Curriculum Authoring Verification Report
 
 **Phase Goal:** Author 4 Year 2 (Tahun 2) interactive KSSR prompt-learning lessons across 7 canonical stages for the inner celestial worlds: Bulan (BM), Marikh (English), Zuhrah (Matematik), and Utarid (Pendidikan Moral) in both BM and EN.  
-**Verified:** 2026-11-21T10:28:00+08:00  
+**Verified:** 2026-11-21T11:56:55+08:00  
 **Status:** passed  
-**Re-verification:** No — initial verification  
+**Re-verification:** Yes — digest refresh after shared test harness additions  
 
 ## Goal Achievement
 
@@ -43,8 +43,8 @@ deferred:
 | 2 | Students can play the 7-stage Marikh (Mars) Tahun 2 lesson in both Malay and English focusing on Daily Routines and Chronological Connectors per D-02 and D-05 | ✓ VERIFIED | `src/content/kids/ms/7-2-creative-writing-routines.mdx` (96 lines) and `en` counterpart authored across 7 `<Section>` blocks with `WordPredictor`, `DragDropPrompt`, `MagicWords`, `PromptDoctor`, and `LevelComplete`. Passed in `subject-lessons-stages.test.ts`. |
 | 3 | Students can play the 7-stage Zuhrah (Venus) Tahun 2 lesson in both Malay and English focusing on Darab, Bahagi and Wang per D-03 and D-05 | ✓ VERIFIED | `src/content/kids/ms/8-2-matematik-darab-bahagi.mdx` (96 lines) and `en` counterpart authored across 7 `<Section>` blocks with `StepByStep`, `DragDropPrompt`, `PromptVsMistake`, `PromptDoctor`, and `LevelComplete`. Passed in `subject-lessons-stages.test.ts`. |
 | 4 | Students can play the 7-stage Utarid (Mercury) Tahun 2 lesson in both Malay and English focusing on Keharmonian Keluarga and Persona Constraints per D-04 and D-05 | ✓ VERIFIED | `src/content/kids/ms/9-2-moral-keharmonian-keluarga.mdx` (92 lines) and `en` counterpart authored across 7 `<Section>` blocks with `WordPredictor`, `DragDropPrompt`, `PromptVsMistake`, `PromptDoctor`, and `LevelComplete`. Passed in `subject-lessons-stages.test.ts`. |
-| 5 | All Malay MDX content passes the vocabulary guard script with zero English residuals per D-06 | ✓ VERIFIED | `node scripts/check-ms-vocabulary.js` scanned 31 files, 0 errors, no banned words (`bodil`, `bedtime`, `superhero`), no bare English `level`, 0 residual violations. |
-| 6 | All 4 inner planetary Year 2 lessons (8 MDX files total) pass stage architectural test verification per D-06 | ✓ VERIFIED | Vitest integration test `src/__tests__/kids/subject-lessons-stages.test.ts` passed 72/72 tests certifying 7 distinct `<Section>` tags and matching terminal `<LevelComplete>` on all 8 files. |
+| 5 | All Malay MDX content passes the vocabulary guard script with zero English residuals per D-06 | ✓ VERIFIED | `node scripts/check-ms-vocabulary.js` scanned 35 files, 0 errors, no banned words (`bodil`, `bedtime`, `superhero`), no bare English `level`, 0 residual violations. |
+| 6 | All 4 inner planetary Year 2 lessons (8 MDX files total) pass stage architectural test verification per D-06 | ✓ VERIFIED | Vitest integration test `src/__tests__/kids/subject-lessons-stages.test.ts` passed 96/96 tests certifying 7 distinct `<Section>` tags and matching terminal `<LevelComplete>` on all files. |
 
 **Score:** 6/6 truths verified (0 present, behavior-unverified)
 
@@ -66,7 +66,7 @@ deferred:
 | `src/content/kids/en/8-2-matematik-darab-bahagi.mdx` | Zuhrah Tahun 2 Matematik lesson in English (7 stages) | ✓ VERIFIED | 96 lines, substantive, symmetrical translation. |
 | `src/content/kids/ms/9-2-moral-keharmonian-keluarga.mdx` | Utarid Tahun 2 Moral lesson in Malay (7 stages) | ✓ VERIFIED | 92 lines, substantive, contains 7 sections, moral widgets, and terminal LevelComplete. |
 | `src/content/kids/en/9-2-moral-keharmonian-keluarga.mdx` | Utarid Tahun 2 Moral lesson in English (7 stages) | ✓ VERIFIED | 92 lines, substantive, symmetrical translation. |
-| `src/__tests__/kids/subject-lessons-stages.test.ts` | Stage architectural test harness | ✓ VERIFIED | Registered all 4 inner planetary Year 2 slugs in `SUBJECT_SLUGS`, 72 tests passing green. |
+| `src/__tests__/kids/subject-lessons-stages.test.ts` | Stage architectural test harness | ✓ VERIFIED | Registered all inner and outer planetary Year 2 slugs in `SUBJECT_SLUGS`, 96 tests passing green. |
 
 ### Key Link Verification
 
@@ -94,10 +94,10 @@ deferred:
 
 | Behavior | Command | Result | Status |
 |----------|---------|--------|--------|
-| Inner Planets Tahun 2 stage architecture | `npx vitest run src/__tests__/kids/subject-lessons-stages.test.ts` | 72 tests passed (12 lessons x 2 locales x 3 tests) | ✓ PASS |
-| Malay vocabulary compliance | `node scripts/check-ms-vocabulary.js` | 31 files scanned, 0 errors | ✓ PASS |
+| Inner Planets Tahun 2 stage architecture | `npx vitest run src/__tests__/kids/subject-lessons-stages.test.ts` | 96 tests passed (16 lessons x 2 locales x 3 tests) | ✓ PASS |
+| Malay vocabulary compliance | `node scripts/check-ms-vocabulary.js` | 35 files scanned, 0 errors | ✓ PASS |
 | TypeScript compilation | `npx tsc --noEmit` | Exit code 0, no errors | ✓ PASS |
-| Full test suite regression test | `npm test` | 35 test files passed, 455 tests passed | ✓ PASS |
+| Full test suite regression test | `npm test` | 35 test files passed, 479 tests passed | ✓ PASS |
 
 ### Probe Execution
 
@@ -131,5 +131,5 @@ No gaps found. All must-haves, deliverables, and success criteria for Phase 31 a
 
 ---
 
-_Verified: 2026-11-21T10:28:00+08:00_  
+_Verified: 2026-11-21T11:56:55+08:00_  
 _Verifier: the agent (gsd-verifier)_
