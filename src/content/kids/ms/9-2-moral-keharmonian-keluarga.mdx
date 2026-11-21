@@ -1,0 +1,92 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Utarid, Planet Pendidikan Moral! Saya Peromfu, rakan sekelas anda di Tahun 2. Kita kini berada di Lembah Rembrandt, sebuah lembangan kawah gergasi yang dikelilingi rekahan permatang yang megah. Hari ini kita akan belajar membimbing kecerdasan buatan mengamalkan keharmonian keluarga, tanggungjawab diri, dan rasa hormat kepada warga emas!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Kata-kata yang kita gunakan menentukan perasaan orang di sekeliling kita. Apabila kita menetapkan Peranan Empati, nada suara santun, dan kekangan negatif seperti jangan gunakan perkataan kasar, AI akan menghasilkan nasihat yang mengeratkan kasih sayang keluarga!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Nada Santun Bersama Warga Emas 👵👴
+
+Peromfu mahu membimbing AI menulis pesanan bertanya khabar kepada datuk dan nenek yang tinggal di kampung. Perkataan manakah yang paling sesuai menerangkan nada ucapan cucu yang berbudi pekerti?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Nada Beradab!"
+  instruction="Lengkapkan arahan prompt ini dengan nada ucapan yang tepat:"
+  sentence="Bertindak sebagai cucu yang berbudi pekerti. Tulis pesanan ringkas dengan nada yang ____ untuk bertanya khabar serta mendoakan kesihatan datuk dan nenek."
+  options={["sopan", "kasar", "marah", "menjerit"]}
+  correctAnswer="sopan"
+  explanation="'Sopan' ialah sifat terpuji yang menunjukkan rasa hormat dan kasih sayang yang mendalam kepada warga emas. Kata-kata kasar atau marah akan menyinggung perasaan datuk dan nenek!"
+  aiThinking="Kekangan nada 'sopan' membimbing saya memilih ucapan yang penuh kasih sayang dan santun kepada orang tua!"
+  successMessage="Tepat sekali! Menetapkan nada sopan memastikan pesanan kita menyejukkan hati datuk dan nenek!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Susun Prompt Bantuan Keluarga 🏠
+
+Mari kita susun arahan lengkap untuk menawarkan bantuan di rumah: **[Sapaan Lembut] + [Tawaran Membantu Ibu Bapa] + [Ucapan Penghargaan]**.
+
+<DragDropPrompt
+  title="Susun Prompt Bantuan Rumah Tangga"
+  instruction="Susun bahagian arahan mengikut urutan yang paling beradab untuk panduan AI:"
+  pieces={[
+    "Hampiri ibu bapa dengan senyuman dan sapaan mesra,",
+    "tawarkan bantuan mengemas meja makan selepas waktu makan malam,",
+    "dan ucapkan: 'Terima kasih ibu dan ayah kerana memasak hidangan yang lazat ini!'"
+  ]}
+  correctOrder={[0, 1, 2]}
+  successMessage="Hebat! Susunan sapaan, tawaran bantuan dan ucapan terima kasih mencerminkan anak yang bertanggungjawab dan mengenang jasa!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Prompt vs Kesilapan — Selesaikan Perselisihan Faham 🤝
+
+Dua beradik sedang berselisih faham kerana mahu membaca buku cerita angkasa yang sama pada waktu yang sama. Arahan manakah yang membimbing AI menyelesaikan masalah ini dengan semangat tolak ansur?
+
+<PromptVsMistake
+  question="Arahan manakah yang membimbing AI meleraikan perselisihan faham secara sabar dan bertolak ansur?"
+  good="Bimbing dua beradik ini menyelesaikan perselisihan faham secara tolak ansur, berkongsi membaca bersama atau bergilir-gilir secara adil, dan jangan sesekali menggunakan perkataan kasar atau menjerit."
+  bad="Suruh mereka bertengkar dan menjerit sekuat hati untuk menentukan siapa yang berhak mengambil buku itu dahulu."
+  explanation="Arahan pertama menerapkan nilai tolak ansur, perkongsian adil, serta menetapkan kekangan negatif yang tegas: 'jangan sesekali menggunakan perkataan kasar atau menjerit'. Ini memelihara keharmonian adik-beradik!"
+  peromfuMessage="Sikap tolak ansur dan sabar ialah kunci kebahagiaan serta keharmonian dalam keluarga kita!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Arahan Kasar Menjadi Kerjasama Mesra 🩺
+
+Peromfu melihat arahan yang berbaur paksaan: *"Suruh adik kemas bilik sekarang"*. Mari kita rawat arahan ini dengan peranan penyayang, ajakan bersama, dan kekangan nada positif!
+
+<PromptDoctor
+  title="Rawat Prompt Bimbingan Adik"
+  brokenPrompt="Suruh adik kemas bilik sekarang"
+  problems={[
+    { issue: "Tiada Nada Santun", symptom: "Arahan berbentuk herdikan yang menimbulkan rasa takut", fix: "Tulis pesanan yang mesra dan lemah lembut kepada adik" },
+    { issue: "Tiada Semangat Kerjasama", symptom: "Hanya menyuruh tanpa menawarkan bantuan bersama", fix: "Tulis pesanan mesra dan ajak adik mengemas bilik tidur bersama-sama" },
+    { issue: "Tiada Kekangan Positif", symptom: "Boleh mencetuskan pertengkaran jika adik enggan", fix: "Bertindak sebagai abang atau kakak yang penyayang. Ajak adik mengemas bilik tidur bersama-sama dengan nada ceria, dan jangan gunakan sebarang perkataan yang menyakitkan hati." }
+  ]}
+  healedPrompt="Bertindak sebagai abang atau kakak yang penyayang. Ajak adik mengemas bilik tidur bersama-sama dengan nada ceria, dan jangan gunakan sebarang perkataan yang menyakitkan hati."
+  successMessage="Luar biasa! Anda berjaya merawat arahan paksaan menjadi bimbingan adik-beradik yang penuh kasih sayang dan muafakat!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Duta Keharmonian Keluarga! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Syabas wira cilik budiman! Anda telah menakluki Lembah Rembrandt di Utarid dengan menguasai peranan empati, tanggungjawab diri, nilai tolak ansur, dan penghormatan tulus kepada keluarga serta warga emas!
+</Panel>
+
+<LevelComplete
+  levelSlug="9-2-moral-keharmonian-keluarga"
+  stars={3}
+  message="Tahniah! Anda menguasai keharmonian keluarga dan adab santun di Utarid!"
+/>
+</Section>

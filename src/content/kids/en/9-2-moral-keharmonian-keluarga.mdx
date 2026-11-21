@@ -1,0 +1,92 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to Mercury, the Moral Education Planet! I am Peromfu, your Year 2 classmate. We are now standing at Rembrandt Basin, a giant impact basin surrounded by magnificent wrinkle ridges. Today, we will guide artificial intelligence to foster family harmony, personal responsibility, and deep respect for our elders!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? The words we choose shape how our family members feel. When we set an Empathetic Persona, a polite respectful tone, and negative constraints like do not use rude language, the AI gives thoughtful advice that brings families closer together!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose a Respectful Tone for Elders 👵👴
+
+Peromfu wants to guide the AI to write a loving message checking in on grandparents living in the village. Which word best describes the tone a polite grandchild should use?
+
+<WordPredictor
+  title="Help Peromfu Choose a Respectful Tone!"
+  instruction="Complete this prompt instruction with the correct respectful tone:"
+  sentence="Act as a caring and polite grandchild. Write a short message with a ____ tone to ask how grandparents are doing and wish them good health."
+  options={["respectful", "rude", "angry", "shouting"]}
+  correctAnswer="respectful"
+  explanation="'Respectful' is a noble virtue showing appreciation and affection for our elders. Rude or angry words would hurt their feelings!"
+  aiThinking="The constraint 'respectful' guides me to craft warm, polite, and considerate greetings for grandparents!"
+  successMessage="Spot on! Setting a respectful tone ensures our message warms our grandparents' hearts!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Assemble the Family Assistance Prompt 🏠
+
+Let's assemble a complete, courteous prompt for helping out at home: **[Gentle Greeting] + [Offer to Help Parents] + [Expression of Gratitude]**.
+
+<DragDropPrompt
+  title="Build the Household Help Prompt"
+  instruction="Arrange the prompt blocks in the most respectful order to guide the AI:"
+  pieces={[
+    "Approach parents with a warm smile and a polite greeting,",
+    "offer to help clear the dining table after dinner,",
+    "and say: 'Thank you mum and dad for cooking this wonderful meal!'"
+  ]}
+  correctOrder={[0, 1, 2]}
+  successMessage="Superb! Arranging greetings, helpful deeds, and gratitude reflects a responsible, appreciative child!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Prompt vs Mistake — Peaceful Conflict Resolution 🤝
+
+Two siblings are arguing because they both want to read the same space book at the exact same time. Which prompt guides the AI to resolve this disagreement with patience and compromise?
+
+<PromptVsMistake
+  question="Which prompt guides the AI to solve sibling disagreements with patience and peaceful cooperation?"
+  good="Guide the two siblings to solve their disagreement through patience and mutual compromise, sharing the book or taking fair turns, and never using harsh words or shouting."
+  bad="Tell them to fight and scream as loud as possible to decide who gets the book first."
+  explanation="The first prompt embeds patience, fair sharing, and a clear negative constraint: 'never using harsh words or shouting'. This protects family harmony!"
+  peromfuMessage="Patience and compromise are the secrets to lasting happiness and love in our families!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Transform Demands into Loving Cooperation 🩺
+
+Peromfu noticed a harsh, demanding prompt: *"Tell sibling to clean room now"*. Let's heal it by adding an affectionate sibling persona, a collaborative offer, and positive speech constraints!
+
+<PromptDoctor
+  title="Heal the Sibling Guidance Prompt"
+  brokenPrompt="Tell sibling to clean room now"
+  problems={[
+    { issue: "Rude and Demanding Tone", symptom: "Barking orders that cause anxiety and resentment", fix: "Write a warm, friendly request to the younger sibling" },
+    { issue: "No Teamwork Offered", symptom: "Demanding chores without offering to help together", fix: "Write a friendly request and invite the sibling to tidy the bedroom together" },
+    { issue: "Missing Positive Constraint", symptom: "Risk of shouting if the sibling refuses", fix: "Act as a loving older brother or sister. Invite your younger sibling to tidy the bedroom together in a cheerful tone, and do not use any hurtful words." }
+  ]}
+  healedPrompt="Act as a loving older brother or sister. Invite your younger sibling to tidy the bedroom together in a cheerful tone, and do not use any hurtful words."
+  successMessage="Outstanding! You healed a bossy command into an inspiring message of teamwork and sibling care!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss: Family Harmony Champion! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Magnificent achievement, noble cadet! You conquered Rembrandt Basin on Mercury by mastering empathetic personas, personal responsibility, peaceful compromise, and heartfelt respect for family and elders!
+</Panel>
+
+<LevelComplete
+  levelSlug="9-2-moral-keharmonian-keluarga"
+  stars={3}
+  message="You mastered family harmony and polite persona constraints on Mercury!"
+/>
+</Section>

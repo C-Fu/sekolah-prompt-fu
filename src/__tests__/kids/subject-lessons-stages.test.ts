@@ -10,6 +10,7 @@ const SUBJECT_SLUGS = [
   "8-1-matematik-tambah-bintang",
   "8-2-matematik-darab-bahagi",
   "9-1-moral-sahabat-prihatin",
+  "9-2-moral-keharmonian-keluarga",
   "10-1-sains-benda-hidup",
   "11-1-sejarah-garis-masa",
   "12-1-rbt-bentuk-asas",
