@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Moon, the Bahasa Melayu Planet! I am Peromfu, your Year 2 classmate. We have touched down in the Imbrium Basin, surrounded by the towering Montes Apenninus mountains. Today, we will learn how to use Adjectives (Kata Adjektif) to make our AI drawing prompts clear and vivid.
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? If we only tell the AI "Draw a dome", the AI does not know its shape or color! But when we add Adjectives (Kata Adjektif) describing shape, color, characteristics, and sensory details, the AI can draw the exact picture from our imagination!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose the Specific Adjective 🎨
+
+Peromfu wants the AI to illustrate the lunar observatory dome in the Imbrium Basin. Which adjective best describes its shape?
+
+<WordPredictor
+  title="Help Peromfu Pick the Adjective!"
+  instruction="Complete this prompt with the accurate shape adjective:"
+  sentence="Draw a lunar base observatory dome that is ____ in shape and shining brightly."
+  options={["round", "eat", "yesterday", "running"]}
+  correctAnswer="round"
+  explanation="'Round' is an adjective of shape that describes the observatory dome. Verbs like 'eat' or 'running' do not describe the shape of an object!"
+  aiThinking="The adjective 'round' helps me illustrate the exact geometric shape of the observatory dome!"
+  successMessage="Spot on! The AI can now visualize a perfect round dome on the lunar surface!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build an Expanded Sentence Prompt 📝
+
+Let's help Peromfu assemble a detailed prompt following the formula: **[Character or Object] + [Descriptive Adjective] + [Action] + [Setting]**.
+
+<DragDropPrompt
+  title="Assemble the Detailed Prompt"
+  instruction="Arrange the word blocks to build an expanded descriptive prompt:"
+  pieces={[
+    "A cute robot cat",
+    "with sparkling white fur",
+    "is observing the bright stars",
+    "from the Imbrium Basin dome window."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Awesome! The combination of descriptive adjectives and lunar setting creates a crystal-clear prompt!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Add Sensory Details ✨
+
+Let's add adjectives for color, appearance, and mood so the AI picture feels truly alive!
+
+<MagicWords
+  title="Enrich the Landscape Details"
+  sentence="Please illustrate a lunar crater that is ___ with a layer of ___ dust under the ___ sky."
+  blanks={[
+    { hint: "🌕 crater nature", answers: ["vast and wide", "peaceful and quiet", "serene and calm", "magnificent"] },
+    { hint: "✨ dust texture", answers: ["shining silver", "fine sparkling", "golden white", "soft velvety"] },
+    { hint: "🌌 sky mood", answers: ["deep black", "star-filled", "twinkling dark", "sparkling starry"] }
+  ]}
+  successMessage="Splendid! Sensory adjectives make the lunar scenery rich and immersive!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal the Vague Prompt 🩺
+
+Peromfu spotted a prompt that is too brief: *"Draw space rover"*. Let's heal this prompt with adjectives of color, size, and speed!
+
+<PromptDoctor
+  title="Heal the Space Rover Prompt"
+  brokenPrompt="Draw space rover"
+  problems={[
+    { issue: "Too Brief", symptom: "What type and size is this rover?", fix: "Draw a small and nimble space exploration rover" },
+    { issue: "Missing Color and Features", symptom: "What color is the rover body?", fix: "Draw a small space rover painted bright red with large rubber wheels" },
+    { issue: "Missing Setting and Action", symptom: "Where is the rover driving?", fix: "Draw a small bright red space rover driving swiftly across golden sand craters in the Imbrium Basin" }
+  ]}
+  healedPrompt="Draw a small bright red space rover driving swiftly across golden sand craters in the Imbrium Basin"
+  successMessage="Great job! You healed the prompt into a rich and descriptive masterpiece!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss: Adjective Champion! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Fantastic job, young explorer! You conquered the Year 2 Bahasa Melayu challenges at the Imbrium Basin by mastering color, shape, and sensory adjectives along with expanded sentence prompts!
+</Panel>
+
+<LevelComplete
+  levelSlug="6-2-tatabahasa-kata-adjektif"
+  stars={3}
+  message="Congratulations! You mastered adjectives and expanded sentence prompts on the Moon!"
+/>
+</Section>

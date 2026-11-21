@@ -4,6 +4,7 @@ import path from "path";
 
 const SUBJECT_SLUGS = [
   "6-1-bm-kucing-peromfu",
+  "6-2-tatabahasa-kata-adjektif",
   "7-1-english-colorful-toys",
   "8-1-matematik-tambah-bintang",
   "9-1-moral-sahabat-prihatin",
