@@ -35,7 +35,7 @@ Plans:
 ### Phase 31: Inner Planets Tahun 2 KSSR Curriculum Authoring
 **Goal:** Author 4 Year 2 (Tahun 2) interactive KSSR prompt-learning lessons across 7 canonical stages for the inner celestial worlds: Bulan (BM), Marikh (English), Zuhrah (Matematik), and Utarid (Pendidikan Moral) in both BM and EN.
 **Requirements:** `CURR-IN-01`, `CURR-IN-02`, `CURR-IN-03`, `CURR-IN-04`, `CURR-OUT-05`
-**Plans:** 2/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [x] 31-01-PLAN.md — Bulan (BM) and Marikh (English) Tahun 2 lessons across 7 canonical stages
