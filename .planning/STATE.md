@@ -4,18 +4,18 @@ milestone: v1.6
 milestone_name: Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration
 current_phase: 31
 current_phase_name: Inner Planets Tahun 2 KSSR Curriculum Authoring
-current_plan: Not started
-status: planning
-stopped_at: Phase 30 complete, ready to plan Phase 31
-last_updated: "2026-11-20T15:08:26.820Z"
+current_plan: 2
+status: in_progress
+stopped_at: Completed 31-01-PLAN.md
+last_updated: "2026-11-21T02:10:41.143Z"
 last_activity: 2026-11-20
 last_activity_desc: Phase 30 complete, transitioned to Phase 31
-state_head: b47181b443ffed358dbb440e45d664f0a4d5ef20
+state_head: 5231d0ece515f54f59865b7f10f14838ee967644
 progress:
   total_phases: 5
   completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
+  total_plans: 4
+  completed_plans: 3
   percent: 20
 ---
 
@@ -56,6 +56,7 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 | Phase 29 P01 | 4m | 2 tasks | 1 file |
 | Phase 30 P01 | 15m | 2 tasks | 6 files |
 | Phase 30 P02 | 15m | 3 tasks | 10 files |
+| Phase 31 P01 | 4m | 2 tasks | 5 files |
 
 ## Deferred Items
 
@@ -69,17 +70,17 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 
 **Resume file:** None
 
-Last session: 2026-11-20T12:42:18.496Z
-Stopped at: Phase 30 complete, ready to plan Phase 31
+Last session: 2026-11-21T02:10:41.092Z
+Stopped at: Completed 31-01-PLAN.md
 Next action: Run `/gsd-complete-milestone` to archive milestone v1.5.
 
 ## Current Position
 
 Phase: 31 — Inner Planets Tahun 2 KSSR Curriculum Authoring
-Current Plan: Not started
+Current Plan: 2
 Total Plans in Phase: 2
-Status: Ready to plan
-Last activity: 2026-11-20 — Phase 30 complete, transitioned to Phase 31
+Status: In progress (Plan 1 completed, ready for Plan 2)
+Last activity: 2026-11-21 — Completed 31-01 (Bulan and Marikh Tahun 2 lessons)
 
 
 ## Decisions
@@ -101,3 +102,6 @@ Last activity: 2026-11-20 — Phase 30 complete, transitioned to Phase 31
 - [Phase 30]: D-05: Render an animated pulsating sound-wave aura around Peromfu avatar during active narration.
 - [Phase 30]: D-07 / D-08: Halt active speech immediately upon section navigation or component unmount to prevent audio collision.
 - [Phase 30]: D-09: Embed pixel-art VoiceButton into KidsHeader desktop navbar and mobile dropdown menu.
+- [Phase 31]: Ground Bulan Tahun 2 BM lesson in The Imbrium Basin and Montes Apenninus focusing on Kata Adjektif and Kembangan Ayat
+- [Phase 31]: Ground Marikh Tahun 2 English lesson in Valles Marineris focusing on Daily Routines and Chronological Connectors
+- [Phase 31]: Maintain clean dialogue in Panel components for smooth Web Speech synthesis

@@ -11,8 +11,8 @@ Expand Sekolah Prompt-Fu with KSSR Year 2 (Tahun 2) prompt-learning curricula ac
 - [x] **VOICE-03**: Global voice narration toggle and volume/mute controls in `KidsHeader` persisting to `localStorage` alongside existing background music settings.
 
 ### Inner Planets Tahun 2 KSSR Curriculum
-- [ ] **CURR-IN-01**: User can play Tahun 2 interactive prompt lesson for Bulan (BM: Kata Nama Am, Kata Nama Khas & Frasa Tepat / Specific Detail Prompting) across 7 canonical stages with rich widgets (`WordPredictor`, `PromptDoctor`, `DragDropPrompt`, `LevelComplete`).
-- [ ] **CURR-IN-02**: User can play Tahun 2 interactive prompt lesson for Marikh (English: Descriptive Adjectives & Sensory Prompts / Vivid World-Building) across 7 canonical stages with rich widgets.
+- [x] **CURR-IN-01**: User can play Tahun 2 interactive prompt lesson for Bulan (BM: Kata Nama Am, Kata Nama Khas & Frasa Tepat / Specific Detail Prompting) across 7 canonical stages with rich widgets (`WordPredictor`, `PromptDoctor`, `DragDropPrompt`, `LevelComplete`).
+- [x] **CURR-IN-02**: User can play Tahun 2 interactive prompt lesson for Marikh (English: Descriptive Adjectives & Sensory Prompts / Vivid World-Building) across 7 canonical stages with rich widgets.
 - [ ] **CURR-IN-03**: User can play Tahun 2 interactive prompt lesson for Zuhrah (Matematik: Operasi Tambah, Tolak & Masalah Berayat / Mathematical Word Problem Prompts) across 7 canonical stages with rich widgets.
 - [ ] **CURR-IN-04**: User can play Tahun 2 interactive prompt lesson for Utarid (Pendidikan Moral: Tanggungjawab Diri & Hormat-Menghormati / Empathetic Persona Prompts) across 7 canonical stages with rich widgets.
 
@@ -21,7 +21,7 @@ Expand Sekolah Prompt-Fu with KSSR Year 2 (Tahun 2) prompt-learning curricula ac
 - [ ] **CURR-OUT-02**: User can play Tahun 2 interactive prompt lesson for Zuhal (Sejarah: Sekolah Saya & Lambang Kemegahan / Historical Fact Verification Prompts) across 7 canonical stages with rich widgets.
 - [ ] **CURR-OUT-03**: User can play Tahun 2 interactive prompt lesson for Uranus (RBT: Reka Bentuk Fungsi & Penyelesaian Masalah / Functional Invention Prompts) across 7 canonical stages with rich widgets.
 - [ ] **CURR-OUT-04**: User can play Tahun 2 interactive prompt lesson for Neptun (PSV: Corak, Rekaan & Harmoni Visual / Pattern & Texture Generation Prompts) across 7 canonical stages with rich widgets.
-- [ ] **CURR-OUT-05**: All 8 new lessons are symmetrically authored in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) with zero silent fallbacks and strict compliance with `scripts/check-malay-vocab.js`.
+- [x] **CURR-OUT-05**: All 8 new lessons are symmetrically authored in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) with zero silent fallbacks and strict compliance with `scripts/check-malay-vocab.js`.
 
 ### Planetary HUD & Navigation Integration
 - [ ] **NAV-01**: Feature 2 (Tahun 2 geological landmark) across all 8 celestial bodies in `planetary-hud.tsx` is wired with active mission launch buttons leading directly to the newly authored lessons with `?origin=planets` tracking.
