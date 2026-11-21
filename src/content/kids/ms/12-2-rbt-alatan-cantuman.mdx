@@ -1,0 +1,92 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Uranus, planet reka bentuk dan teknologi! Saya Peromfu, rakan sekelas anda di Tahun 2. Kita berada di Kubah Cahaya Utara yang dilitupi kabus metana sejuk beku. Untuk membina stesen pemantau cuaca kutub yang kukuh, kita perlu memilih alatan tangan yang tepat dan kaedah cantuman yang selamat menggunakan arahan langkah demi langkah kepada AI!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? RBT Tahun 2 mengajar kita tentang alatan tangan asas seperti pemutar skru mata rata, pemutar skru philips mata palang, playar muncung tirus, dan pembaris keluli! Setiap alatan tangan direka khusus untuk jenis bahan dan pengikat tertentu seperti skru, bolt dan nat, atau glu panas. Apabila kita meminta AI membimbing pemasangan model, kita mesti menetapkan alatan yang sepadan dan peraturan keselamatan bengkel yang ketat!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Alatan Tangan yang Tepat 🔧
+
+Peromfu mahu mengetatkan skru yang mempunyai alur berbentuk palang (+) pada bingkai modul angkasa. Apakah alatan tangan yang paling sesuai digunakan?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Alatan Tangan!"
+  instruction="Lengkapkan arahan teknikal ini dengan alatan tangan yang betul:"
+  sentence="Bantu juruteknik cilik: Gunakan alatan ____ untuk memutar dan mengetatkan skru beralur palang secara selamat tanpa merosakkan kepala skru."
+  options={["pemutar skru philips mata palang", "gunting pemotong kertas", "pembaris keluli nipis", "tukul besi berat"]}
+  correctAnswer="pemutar skru philips mata palang"
+  explanation="Pemutar skru philips mata palang direka khas dengan mata bersilang (+) untuk memutar skru berkepala palang dengan kemas dan selamat!"
+  aiThinking="Pilihan 'pemutar skru philips mata palang' memadankan mata alatan dengan bentuk kepala skru mengikut prinsip teknologi RBT!"
+  successMessage="Tepat sekali! AI kini memahami padanan alatan tangan yang betul untuk mengetatkan skru palang!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Prompt Pemasangan vs Kesilapan 🛠️
+
+Bandingkan dua arahan di bawah. Arahan manakah yang memberikan panduan pemasangan komponen yang selamat dan teratur kepada AI?
+
+<PromptVsMistake
+  question="Arahan manakah yang membimbing AI dengan kaedah cantuman dan langkah keselamatan bengkel yang jelas?"
+  good="Huraikan langkah memasang roda pada gandar model kereta menggunakan bolt dan nat. Nyatakan alatan tangan yang betul untuk memegang nat dan sertakan peraturan keselamatan memakai gogal pelindung."
+  bad="Pasang sajalah roda itu cepat-cepat guna apa-apa alatan yang ada atas meja."
+  explanation="Arahan pertama sangat terperinci kerana menyatakan kaedah cantuman (bolt dan nat), alatan tangan yang betul, dan langkah keselamatan bengkel yang wajib dipatuhi!"
+  peromfuMessage="Sentiasa sertakan jenis alatan tangan dan langkah keselamatan bengkel dalam setiap arahan teknikal!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Susun Formula Cantuman Berurutan 🧩
+
+Mari bantu Peromfu menyusun formula cantuman komponen: **[Peranan Pereka Model RBT] + [Senarai Bahan & Pengikat] + [Langkah Cantuman Berurutan] + [Kekangan Keselamatan]**.
+
+<DragDropPrompt
+  title="Susun Formula Prompt Cantuman Komponen"
+  instruction="Susun blok perkataan mengikut urutan terbaik untuk membimbing AI:"
+  pieces={[
+    "Bertindak sebagai jurubina model RBT Tahun 2,",
+    "huraikan langkah mencantumkan dua kepingan papan lapis menggunakan skru dan pemutar skru yang betul mengikut turutan kemas,",
+    "dengan peringatan keselamatan bengkel untuk mengelap alatan dan menyimpannya di rak selepas digunakan."
+  ]}
+  correctOrder={[0, 1, 2]}
+  successMessage="Hebat! Susunan formula arahan pemasangan anda menghasilkan panduan teknikal yang kemas dan selamat!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Arahan Membina Model 🩺
+
+Peromfu melihat arahan membina struktur yang tidak lengkap: *"Pasang kit model bangunan"*. Mari kita rawat arahan ini dengan menyenaraikan bahan cantuman, alatan, dan langkah keselamatan!
+
+<PromptDoctor
+  title="Rawat Prompt Cantuman Kit Model"
+  brokenPrompt="Pasang kit model bangunan"
+  problems={[
+    { issue: "Tiada Bahan & Jenis Cantuman", symptom: "Apakah komponen dan bahan pengikat yang digunakan?", fix: "Bina kit model rumah burung menggunakan kepingan kayu dan pengikat skru kecil." },
+    { issue: "Tiada Alatan Tangan Khusus", symptom: "Apakah alatan yang diperlukan untuk memasang pengikat?", fix: "Bina kit model rumah burung menggunakan kepingan kayu, skru kecil, dan pemutar skru yang sepadan dengan saiz skru." },
+    { issue: "Tiada Langkah & Keselamatan", symptom: "Bagaimanakah urutan kerja dan langkah keselamatan dipatuhi?", fix: "Bina kit model rumah burung menggunakan kepingan kayu. Cantumkan dinding menggunakan skru dan pemutar skru mata philips secara langkah demi langkah, sambil memakai gogal dan mengelakkan jari daripada terkena mata pemutar skru yang tajam." }
+  ]}
+  healedPrompt="Bina kit model rumah burung menggunakan kepingan kayu. Cantumkan dinding menggunakan skru dan pemutar skru mata philips secara langkah demi langkah, sambil memakai gogal dan mengelakkan jari daripada terkena mata pemutar skru yang tajam."
+  successMessage="Syabas! Anda berjaya merawat arahan reka bentuk menjadi panduan pemasangan yang lengkap dengan komponen, alatan, dan langkah keselamatan!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh RBT Uranus! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah pereka cilik! Anda telah menakluki Kubah Cahaya Utara di Uranus dan menguasai kemahiran memilih alatan tangan, kaedah cantuman bahan yang kukuh, serta membina prompt teknikal yang berdisiplin tinggi!
+</Panel>
+
+<LevelComplete
+  levelSlug="12-2-rbt-alatan-cantuman"
+  stars={3}
+  message="Tahniah! Anda menguasai alatan tangan dan kaedah cantuman di Planet Uranus!"
+/>
+</Section>

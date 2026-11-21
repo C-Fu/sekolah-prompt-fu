@@ -1,0 +1,92 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to Uranus, our design and technology planet! I am Peromfu, your Year 2 classmate. We are standing at the Northern Bright Cap, covered in a freezing veil of polar methane haze. To construct a sturdy polar weather monitoring station, we need to choose the right hand tools and safe fastening methods using step-by-step instructions for the AI!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Year 2 Design and Technology teaches us about basic hand tools like flat-head screwdrivers, Phillips cross-head screwdrivers, needle-nose pliers, and steel rulers! Each hand tool is designed specifically for certain materials and fasteners like screws, bolts and nuts, or hot glue. When we ask AI to guide model assembly, we must specify matching tools and strict workshop safety rules!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose the Right Hand Tool 🔧
+
+Peromfu wants to tighten a screw that has a cross-shaped (+) slot on the space module frame. Which hand tool is the most suitable to use?
+
+<WordPredictor
+  title="Help Peromfu Choose the Hand Tool!"
+  instruction="Complete this technical instruction with the correct hand tool:"
+  sentence="Help a young technician: Use a ____ to drive and tighten cross-slotted screws safely without damaging the screw head."
+  options={["Phillips cross-head screwdriver", "paper cutting scissors", "thin steel ruler", "heavy iron hammer"]}
+  correctAnswer="Phillips cross-head screwdriver"
+  explanation="A Phillips cross-head screwdriver is specially designed with a cross tip (+) to grip and turn cross-slotted screws cleanly and safely!"
+  aiThinking="The option 'Phillips cross-head screwdriver' matches the tool tip to the screw head geometry according to core D&T principles!"
+  successMessage="Spot on! The AI now understands how to match the correct hand tool to cross-slotted screws!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Assembly Prompt vs Mistake 🛠️
+
+Compare the two instructions below. Which prompt provides safe, well-sequenced component assembly instructions to the AI?
+
+<PromptVsMistake
+  question="Which prompt guides the AI with clear structural fastening methods and workshop safety rules?"
+  good="Describe the steps to assemble wheels onto a model car axle using bolts and nuts. Specify the correct hand tools to hold the nuts and include safety rules like wearing protective goggles."
+  bad="Just stick the wheels on real fast with whatever tools are lying on the desk."
+  explanation="The first prompt is thorough because it specifies the fastening method (bolts and nuts), the correct hand tools, and mandatory workshop safety practices!"
+  peromfuMessage="Always include the specific hand tool types and workshop safety precautions in every technical prompt!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Arrange the Sequential Fastening Formula 🧩
+
+Let us help Peromfu assemble our component joinery formula: **[Model Maker Role] + [Materials & Fasteners] + [Sequential Fastening Steps] + [Safety Constraints]**.
+
+<DragDropPrompt
+  title="Arrange the Component Assembly Prompt Formula"
+  instruction="Order the prompt blocks in the best sequence to guide the AI:"
+  pieces={[
+    "Act as a Year 2 model maker,",
+    "explain the steps to join two pieces of plywood using screws and the correct screwdriver in neat sequential order,",
+    "including workshop safety reminders to wipe tools clean and store them on the tool rack after use."
+  ]}
+  correctOrder={[0, 1, 2]}
+  successMessage="Fantastic! Your assembly prompt formula produces neat, safe, and structured technical guidance!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal the Model Assembly Prompt 🩺
+
+Peromfu noticed an incomplete model construction prompt: *"Put together a building kit"*. Let us heal this prompt by adding structural fasteners, specific hand tools, and safety practices!
+
+<PromptDoctor
+  title="Heal the Model Kit Assembly Prompt"
+  brokenPrompt="Put together a building kit"
+  problems={[
+    { issue: "Missing Materials & Fastener Types", symptom: "What components and fastening hardware are being joined?", fix: "Build a birdhouse model kit using wooden panels and small screws." },
+    { issue: "Missing Specific Hand Tools", symptom: "Which tools are required to secure the fasteners?", fix: "Build a birdhouse model kit using wooden panels, small screws, and a screwdriver matching the screw head size." },
+    { issue: "Missing Sequential Steps & Safety", symptom: "What is the assembly sequence and what safety precautions apply?", fix: "Build a birdhouse model kit using wooden panels. Join the walls using screws and a Phillips screwdriver step-by-step, while wearing protective goggles and keeping fingers away from the sharp screwdriver tip." }
+  ]}
+  healedPrompt="Build a birdhouse model kit using wooden panels. Join the walls using screws and a Phillips screwdriver step-by-step, while wearing protective goggles and keeping fingers away from the sharp screwdriver tip."
+  successMessage="Bravo! You healed the design prompt into a complete assembly guide with structural components, precise tools, and safety constraints!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss Challenge: Uranus Design Champion! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Magnificent achievement, young designer! You have conquered the Northern Bright Cap on Uranus by mastering hand tool selection, sturdy structural fastening methods, and disciplined technical prompting!
+</Panel>
+
+<LevelComplete
+  levelSlug="12-2-rbt-alatan-cantuman"
+  stars={3}
+  message="Congratulations! You mastered hand tools and fastening techniques on Planet Uranus!"
+/>
+</Section>

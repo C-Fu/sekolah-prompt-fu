@@ -16,6 +16,7 @@ const SUBJECT_SLUGS = [
   "11-1-sejarah-garis-masa",
   "11-2-sejarah-sekolah-komuniti",
   "12-1-rbt-bentuk-asas",
+  "12-2-rbt-alatan-cantuman",
   "13-1-psv-warna-imaginasi",
 ];
 
