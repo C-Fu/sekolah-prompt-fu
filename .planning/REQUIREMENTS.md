@@ -19,8 +19,8 @@ Expand Sekolah Prompt-Fu with KSSR Year 2 (Tahun 2) prompt-learning curricula ac
 ### Outer Planets Tahun 2 KSSR Curriculum
 - [x] **CURR-OUT-01**: User can play Tahun 2 interactive prompt lesson for Musytari (Sains: Campuran, Bahan & Sifat Fizikal / Scientific Property Comparison Prompts) across 7 canonical stages with rich widgets.
 - [x] **CURR-OUT-02**: User can play Tahun 2 interactive prompt lesson for Zuhal (Sejarah: Sekolah Saya & Lambang Kemegahan / Historical Fact Verification Prompts) across 7 canonical stages with rich widgets.
-- [ ] **CURR-OUT-03**: User can play Tahun 2 interactive prompt lesson for Uranus (RBT: Reka Bentuk Fungsi & Penyelesaian Masalah / Functional Invention Prompts) across 7 canonical stages with rich widgets.
-- [ ] **CURR-OUT-04**: User can play Tahun 2 interactive prompt lesson for Neptun (PSV: Corak, Rekaan & Harmoni Visual / Pattern & Texture Generation Prompts) across 7 canonical stages with rich widgets.
+- [x] **CURR-OUT-03**: User can play Tahun 2 interactive prompt lesson for Uranus (RBT: Reka Bentuk Fungsi & Penyelesaian Masalah / Functional Invention Prompts) across 7 canonical stages with rich widgets.
+- [x] **CURR-OUT-04**: User can play Tahun 2 interactive prompt lesson for Neptun (PSV: Corak, Rekaan & Harmoni Visual / Pattern & Texture Generation Prompts) across 7 canonical stages with rich widgets.
 - [x] **CURR-OUT-05**: All 8 new lessons are symmetrically authored in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) with zero silent fallbacks and strict compliance with `scripts/check-malay-vocab.js`.
 
 ### Planetary HUD & Navigation Integration

@@ -6,17 +6,17 @@ current_phase: 32
 current_phase_name: Outer Planets Tahun 2 KSSR Curriculum Authoring
 current_plan: 2
 status: in_progress
-stopped_at: Completed 32-01-PLAN.md
-last_updated: "2026-11-21T03:37:00.000Z"
+stopped_at: Completed 32-02-PLAN.md
+last_updated: "2026-11-21T03:47:12.661Z"
 last_activity: 2026-11-21
 last_activity_desc: Completed 32-01 (Musytari and Zuhal Tahun 2 lessons across 7 canonical stages)
-state_head: a9c1204d3187fd5949bb51cb4f57846770fcd018
+state_head: 67770119ced4222fcecf1d957684e07a16777bd9
 progress:
   total_phases: 5
   completed_phases: 2
-  total_plans: 8
-  completed_plans: 5
-  percent: 62
+  total_plans: 6
+  completed_plans: 6
+  percent: 40
 ---
 
 # Project State
@@ -59,6 +59,7 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 | Phase 31 P01 | 4m | 2 tasks | 5 files |
 | Phase 31 P02 | 5m | 3 tasks | 5 files |
 | Phase 32 P01 | 6m | 2 tasks | 5 files |
+| Phase 32 P02 | 6m | 2 tasks | 5 files |
 
 ## Deferred Items
 
@@ -72,8 +73,8 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 
 **Resume file:** None
 
-Last session: 2026-11-21T03:37:00.000Z
-Stopped at: Completed 32-01-PLAN.md
+Last session: 2026-11-21T03:47:12.324Z
+Stopped at: Completed 32-02-PLAN.md
 Next action: Proceed to Phase 32 Plan 02 (Uranus RBT and Neptun PSV Tahun 2 lessons).
 
 ## Current Position
@@ -112,3 +113,5 @@ Last activity: 2026-11-21 — Completed 32-01 (Musytari and Zuhal Tahun 2 lesson
 - [Phase 32]: Ground Musytari Tahun 2 Sains lesson in Oval BA (Red Spot Jr.) focusing on Pemerhatian Deria, Tumbesaran Fizikal, and Multi-Attribute Comparative Prompting
 - [Phase 32]: Ground Zuhal Tahun 2 Sejarah lesson in Cassini Division focusing on Sejarah Sekolah, Warisan Komuniti, Archival Evidence, and Then vs Now Comparative Prompting
 - [Phase 32]: Maintain clean spoken dialogue strings in Panel components for smooth Web Speech synthesis
+- [Phase 32]: Ground Uranus Tahun 2 RBT lesson in Northern Bright Cap focusing on Alatan Tangan, Kaedah Cantuman, and Assembly Constraint Prompting
+- [Phase 32]: Ground Neptun Tahun 2 PSV lesson in Small Dark Spot (Wizard's Eye) focusing on Warna Sekunder, Jalinan Sentuh & Tampak, and Visual Descriptive Prompting
