@@ -123,9 +123,10 @@ The application is built 100% static (`output: 'export'`) with client-side persi
 - ✓ Peromfu speech-bubble read-aloud button, pulsating aura feedback, stage header controls, and slide navigation cancellation (`VOICE-02`) — v1.6 (Phase 30)
 - ✓ Pixel-art voice toggle in KidsHeader with localStorage persistence and 20% background music ducking (`VOICE-03`) — v1.6 (Phase 30)
 - ✓ Authored 4 Year 2 (Tahun 2) interactive KSSR prompt lessons across 7 canonical stages for Inner Planets (Bulan = BM, Marikh = English, Zuhrah = Matematik, Utarid = Moral) in BM and EN (`CURR-IN-01` to `CURR-IN-04`, `CURR-OUT-05`) — v1.6 (Phase 31)
+- ✓ Authored 4 Year 2 (Tahun 2) interactive KSSR prompt lessons across 7 canonical stages for Outer Planets (Musytari = Sains, Zuhal = Sejarah, Uranus = RBT, Neptun = PSV) in BM and EN (`CURR-OUT-01` to `CURR-OUT-05`) — v1.6 (Phase 32)
 
 ### Active
-- [ ] `CURR-02`: Author 4 Year 2 (Tahun 2) interactive KSSR prompt lessons across 7 canonical stages for Outer Planets (Musytari = Sains, Zuhal = Sejarah, Uranus = RBT, Neptun = PSV) in BM and EN.
+- [ ] `NAV-01`: Wire Feature 2 on all 8 celestial bodies in `planetary-hud.tsx`, register new levels (6.2, 7.2, 8.2, 9.2, 10.2, 11.2, 12.2, 13.2) in `levels.ts`, expanding total levels from 27 to 35.
 - [ ] `NAV-01`: Wire Feature 2 on all 8 celestial bodies in `planetary-hud.tsx`, register new levels (6.2, 7.2, 8.2, 9.2, 10.2, 11.2, 12.2, 13.2) in `levels.ts`, expanding total levels from 27 to 35.
 - [ ] `VERIF-01`: Certify 100% static production release across 35 levels, 0 TypeScript/ESLint diagnostics, clean Malay vocabulary guard on 35 MDX files, and complete test suite coverage.
 

@@ -49,7 +49,7 @@ Plans:
 ### Phase 32: Outer Planets Tahun 2 KSSR Curriculum Authoring
 **Goal:** Author 4 Year 2 (Tahun 2) interactive KSSR prompt-learning lessons across 7 canonical stages for the outer celestial worlds: Musytari (Sains), Zuhal (Sejarah), Uranus (RBT), and Neptun (PSV) in both BM and EN.
 **Requirements:** `CURR-OUT-01`, `CURR-OUT-02`, `CURR-OUT-03`, `CURR-OUT-04`, `CURR-OUT-05`
-**Plans:** 2/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [x] 32-01-PLAN.md — Musytari (Sains) and Zuhal (Sejarah) Tahun 2 lessons across 7 canonical stages
