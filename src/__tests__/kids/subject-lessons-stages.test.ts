@@ -8,6 +8,7 @@ const SUBJECT_SLUGS = [
   "7-1-english-colorful-toys",
   "7-2-creative-writing-routines",
   "8-1-matematik-tambah-bintang",
+  "8-2-matematik-darab-bahagi",
   "9-1-moral-sahabat-prihatin",
   "10-1-sains-benda-hidup",
   "11-1-sejarah-garis-masa",

@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to Venus, the Mathematics Planet! I am Peromfu, your Year 2 classmate. We have touched down at Atalanta Planitia, a vast and deep circular volcanic lowland. Today, we will guide artificial intelligence to solve multiplication, equal sharing division, and money calculations up to one hundred ringgit with razor-sharp mathematical constraints!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? When we ask AI to multiply or share items, it can make silly errors or write rambling essays if our instructions lack boundaries! In math, we need Mathematical Constraints: defining equal groups, demanding step-by-step working, and requiring clean equation formats!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Calculate Battery Packs Step by Step ⚡
+
+Our exploration team needs solar battery packs for the rovers at Atalanta Planitia. We have **4 battery boxes**, and each box holds **5 power cells**. Let's guide the AI to calculate the total power cells using repeated addition and multiplication!
+
+<StepByStep
+  title="Step-by-Step Battery Pack Calculation"
+  problem="There are 4 solar battery boxes. Each box contains 5 power cells. How many power cells are there in total?"
+  wrongAnswer="20 cells (AI just guessed the final number without showing groups or math equations!)"
+  steps={[
+    "Step 1: Identify the number of groups which is 4 boxes",
+    "Step 2: Identify the items in each group which is 5 power cells",
+    "Step 3: Write repeated addition: 5 + 5 + 5 + 5 = 20 cells",
+    "Step 4: Write the multiplication sentence: 4 times 5 equals 20 power cells"
+  ]}
+  rightAnswer="4 x 5 = 20 power cells! Step-by-step reasoning proves multiplication is structured repeated addition!"
+  magicWords="Let's think step by step"
+  successMessage="Brilliant! Guiding the AI to think step-by-step guarantees reliable multiplication calculations!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Assemble the Math Prompt Formula 🧩
+
+Let's assemble a complete, structured prompt for the AI: **[Math Problem] + [Show Step-by-Step Working] + [Equation Format Constraint]**.
+
+<DragDropPrompt
+  title="Build the Multiplication Prompt"
+  instruction="Arrange the instruction blocks in order to guide the math AI:"
+  pieces={[
+    "Calculate the total wheels needed for 3 rovers if each rover has 4 wheels.",
+    "Show the equal grouping steps carefully,",
+    "and output the final answer as a clean equation: 3 x 4 = 12 wheels."
+  ]}
+  correctOrder={[0, 1, 2]}
+  successMessage="Superb! Combining the problem statement, working steps, and format constraints creates a foolproof math prompt!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Prompt vs Mistake — Equal Sharing Division 💎
+
+Helper robots at Atalanta Planitia found **18 energy crystals**. We want to share them equally among **3 scanner robots**. Which prompt provides the best format constraints?
+
+<PromptVsMistake
+  question="Which prompt constrains the AI to calculate equal sharing and output only a clean math sentence?"
+  good="Divide 18 energy crystals equally among 3 scanner robots. Output only the mathematical equation: 18 divided by 3 = 6 crystals per robot without any extra chat."
+  bad="Please divide the crystals and tell me a fairy tale about glowing caves in outer space."
+  explanation="The first prompt clearly defines the quantities, demands equal sharing, and constrains the output format to an equation only, preventing unnecessary chatter!"
+  peromfuMessage="Equal sharing constraints and format rules ensure division calculations are concise and accurate!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal the Shopping Budget under RM100 🩺
+
+Peromfu noticed a vague budget prompt: *"Count change for shopping"*. Let's heal it by specifying exact equipment prices, the starting budget of RM100, and the required equation format!
+
+<PromptDoctor
+  title="Heal the Money Budget Prompt"
+  brokenPrompt="Count change for shopping"
+  problems={[
+    { issue: "Missing Prices", symptom: "Which items are we buying and what do they cost?", fix: "Calculate the total cost of 2 battery packs at RM20 each and 1 sensor lamp at RM35" },
+    { issue: "Missing Starting Money", symptom: "How much money do we have to pay with?", fix: "Calculate the total cost of 2 battery packs at RM20 each and 1 sensor lamp at RM35 paid with an RM100 note" },
+    { issue: "No Format Constraint", symptom: "AI gives a rambling answer without showing the exact change", fix: "Calculate the spending: 2 packs at RM20 equals RM40, plus 1 lamp at RM35 equals RM75. Show the remaining change from RM100 as an equation: RM100 minus RM75 equals RM25." }
+  ]}
+  healedPrompt="Calculate the spending: 2 packs at RM20 equals RM40, plus 1 lamp at RM35 equals RM75. Show the remaining change from RM100 as an equation: RM100 minus RM75 equals RM25."
+  successMessage="Awesome! You transformed a vague prompt into a disciplined, crystal-clear budgeting calculation!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss: Venus Math Champion! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Stellar achievement, math explorer! You conquered Atalanta Planitia on Venus by mastering basic multiplication, equal sharing division, money calculations, and mathematical constraints!
+</Panel>
+
+<LevelComplete
+  levelSlug="8-2-matematik-darab-bahagi"
+  stars={3}
+  message="You mastered multiplication, division, and money constraints on Venus!"
+/>
+</Section>

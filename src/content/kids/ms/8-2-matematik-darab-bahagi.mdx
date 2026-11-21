@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Zuhrah, Planet Matematik! Saya Peromfu, rakan sekelas anda di Tahun 2. Kita telah mendarat di Dataran Atalanta, sebuah lembangan kawah lahar yang sangat dalam dan luas. Hari ini kita akan membimbing kecerdasan buatan menyelesaikan operasi darab, bahagi, dan pengiraan wang sehingga seratus ringgit dengan kekangan matematik yang jitu!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Apabila kita meminta AI mengira darab atau membahagi barang, AI mungkin berleter panjang atau tersilap mengira jika arahan kita tidak jelas! Dalam matematik, kita perlukan Kekangan Matematik seperti membahagikan kumpulan sama banyak, menunjukkan jalan pengiraan langkah demi langkah, dan menetapkan format ayat matematik yang bersih!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Kira Sel Bateri Secara Langkah Demi Langkah ⚡
+
+Pasukan penjelajah kita memerlukan pek bateri solar untuk rover di Dataran Atalanta. Terdapat **4 kotak bateri**, dan setiap kotak mengandungi **5 sel tenaga**. Mari bimbing AI mengira jumlah sel bateri menggunakan konsep penambahan berulang dan pendaraban!
+
+<StepByStep
+  title="Kira Pek Bateri Langkah Demi Langkah"
+  problem="Ada 4 kotak bateri solar. Setiap kotak mengandungi 5 sel tenaga. Berapakah jumlah sel tenaga semuanya?"
+  wrongAnswer="20 sel (AI terus meneka tanpa menunjukkan kumpulan atau ayat matematik!)"
+  steps={[
+    "Langkah 1: Kenal pasti bilangan kumpulan iaitu 4 kotak",
+    "Langkah 2: Kenal pasti bilangan ahli dalam setiap kumpulan iaitu 5 sel tenaga",
+    "Langkah 3: Tulis penambahan berulang: 5 + 5 + 5 + 5 = 20 sel",
+    "Langkah 4: Tulis ayat matematik darab: 4 darab 5 sama dengan 20 sel tenaga"
+  ]}
+  rightAnswer="4 x 5 = 20 sel tenaga! Pengiraan langkah demi langkah membuktikan pendaraban ialah penambahan berulang yang tepat!"
+  magicWords="Mari fikir langkah demi langkah"
+  successMessage="Hebat! Mengarahkan AI berfikir langkah demi langkah menjamin jawapan pendaraban sentiasa tepat!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Susun Formula Prompt Matematik 🧩
+
+Mari susun arahan lengkap untuk membimbing AI mengira: **[Masalah Matematik] + [Tunjukkan Langkah Pengiraan] + [Kekangan Format Ayat Matematik]**.
+
+<DragDropPrompt
+  title="Susun Prompt Pendaraban Lengkap"
+  instruction="Susun bahagian arahan mengikut urutan yang paling teratur untuk panduan AI:"
+  pieces={[
+    "Kira jumlah roda untuk 3 buah kenderaan rover jika setiap rover mempunyai 4 roda.",
+    "Tunjukkan langkah pengiraan kumpulan sama banyak secara teliti,",
+    "dan tulis jawapan akhir dalam format ayat matematik sahaja: 3 x 4 = 12 roda."
+  ]}
+  correctOrder={[0, 1, 2]}
+  successMessage="Hebat! Susunan masalah matematik, langkah pengiraan dan format jawapan menghasilkan prompt yang sangat jitu!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Prompt vs Kesilapan — Pembahagian Sama Rata 💎
+
+Robot pembantu di Dataran Atalanta menjumpai **18 biji kristal tenaga**. Kita mahu membahagikan kristal ini secara sama rata kepada **3 buah robot pengimbas**. Arahan manakah yang memberikan kekangan format terbaik kepada AI?
+
+<PromptVsMistake
+  question="Arahan manakah yang mengekang AI supaya memberikan pembahagian sama rata dalam format ayat matematik yang bersih?"
+  good="Bahagikan 18 biji kristal tenaga sama rata kepada 3 buah robot. Berikan jawapan dalam bentuk ayat matematik sahaja: 18 bahagi 3 = 6 biji kristal setiap robot tanpa sebarang ulasan lain."
+  bad="Tolong bahagikan kristal ini dan ceritakan kisah dongeng tentang gua kristal di angkasa lepas."
+  explanation="Arahan pertama menetapkan bilangan objek, perkongsian sama rata, serta mengekang jawapan kepada format ayat matematik sahaja. Ini mengelakkan AI daripada bercakap meleret-leret!"
+  peromfuMessage="Kekangan perkongsian sama rata dan format jawapan memastikan pengiraan bahagi sentiasa tepat dan teratur!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Belanjawan Wang Bawah RM100 🩺
+
+Peromfu melihat arahan membeli peralatan stesen yang kabur: *"Kira baki duit belanja"*. Mari kita rawat arahan ini dengan menyenaraikan harga barang, nilai wang RM100, dan format baki wang!
+
+<PromptDoctor
+  title="Rawat Prompt Belanjawan Wang"
+  brokenPrompt="Kira baki duit belanja"
+  problems={[
+    { issue: "Tiada Senarai Harga", symptom: "Apakah barang yang dibeli dan berapa harganya?", fix: "Kira jumlah harga untuk 2 pek bateri berharga RM20 setiap satu dan 1 lampu sensor berharga RM35" },
+    { issue: "Tiada Nilai Wang Asal", symptom: "Berapakah jumlah wang yang dibawa untuk membayar?", fix: "Kira jumlah harga 2 pek bateri berharga RM20 setiap satu dan 1 lampu sensor berharga RM35 daripada wang RM100" },
+    { issue: "Tiada Kekangan Format", symptom: "AI memberi ulasan tanpa menunjukkan baki wang secara jelas", fix: "Kira perbelanjaan 2 pek bateri RM20 setiap satu iaitu RM40, ditambah 1 lampu sensor RM35 menjadi RM75. Tunjukkan baki daripada RM100 dalam ayat matematik: RM100 tolak RM75 sama dengan RM25." }
+  ]}
+  healedPrompt="Kira perbelanjaan 2 pek bateri RM20 setiap satu iaitu RM40, ditambah 1 lampu sensor RM35 menjadi RM75. Tunjukkan baki daripada RM100 dalam ayat matematik: RM100 tolak RM75 sama dengan RM25."
+  successMessage="Hebat! Anda berjaya merawat prompt menjadi panduan pengiraan wang yang sangat jelas dan berdisiplin!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh Matematik Zuhrah! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Syabas angkasawan pintar! Anda telah menakluki Dataran Atalanta di Zuhrah dengan menguasai konsep darab, bahagi perkongsian sama rata, pengiraan wang, dan kekangan format matematik!
+</Panel>
+
+<LevelComplete
+  levelSlug="8-2-matematik-darab-bahagi"
+  stars={3}
+  message="Tahniah! Anda menguasai operasi darab, bahagi dan pengiraan wang di Zuhrah!"
+/>
+</Section>
