@@ -1,0 +1,92 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to Saturn, our timeline and history planet! I am Peromfu, your Year 2 classmate. Today we are exploring the Cassini Division, the vast orbital gap carved into the shimmering ice rings over millions of years. We will guide artificial intelligence to document school and community heritage using factual comparative prompts contrasting then and now!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Year 2 History teaches us about the proud heritage of our school and local community! Every school has an identity: a name, badge, anthem, and founding history led by dedicated pioneers. Our neighborhoods also evolved from humble settlements into thriving residential areas with shared public amenities. When asking AI to contrast past and present eras, we must enforce strict factual evidence without fictional myths!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Identify School Identity Symbols 🏫
+
+Peromfu wants to guide the AI to complete historical facts about a primary school badge and motto. Which verified historical element is most accurate?
+
+<WordPredictor
+  title="Help Peromfu Choose the Historical Fact!"
+  instruction="Complete this historical prompt with the authentic school identity detail:"
+  sentence="Help a young historian: A school badge features an official motto and symbolic colors representing the pride and ____ of the school community since its founding."
+  options={["spirit of unity and excellence", "video game high score leaderboard", "outer space flight boarding ticket", "grocery store price receipt"]}
+  correctAnswer="spirit of unity and excellence"
+  explanation="A school badge and motto symbolize noble aspirations, unity among teachers and pupils, and shared achievements since the school was established!"
+  aiThinking="The choice 'spirit of unity and excellence' accurately captures the core meaning of school identity symbols in Year 2 History!"
+  successMessage="Spot on! The AI now understands the symbolic heritage of school identity!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Historical Fact vs Myth Prompt 📜
+
+Compare the two instructions below. Which prompt guides the AI to contrast past and present school conditions using verified historical evidence?
+
+<PromptVsMistake
+  question="Which prompt enforces archival historical evidence and then-versus-now comparisons for the AI?"
+  good="Compare the buildings and facilities of our school in its founding year against today. Specify differences in building materials and student enrollment based on school archive records in two concise paragraphs."
+  bad="Tell a fairy tale about our school in ancient mythical times without any written evidence."
+  explanation="The first prompt guides the AI to use authentic archival records and compare past versus present objectively without inventing fictional stories!"
+  peromfuMessage="Always anchor history prompts in verified sources like archives or oral interviews so that AI outputs remain historically accurate!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Assemble the Community Heritage Formula 🧩
+
+Let us help Peromfu assemble a structured historical comparison formula: **[Historian Role] + [Community Subject] + [Past vs Present Era Comparison] + [Local Archival Constraints]**.
+
+<DragDropPrompt
+  title="Assemble the Community Heritage Prompt"
+  instruction="Arrange the prompt clauses in the most logical sequence to guide the AI:"
+  pieces={[
+    "Act as a young local community historian,",
+    "describe the evolution of public amenities in our neighborhood by comparing roads, community halls, and street lamps from thirty years ago against today,",
+    "relying strictly on interviews with village elders without fabricating fictional claims."
+  ]}
+  correctOrder={[0, 1, 2]}
+  successMessage="Outstanding! Your historical prompt formula enforces factual discipline and authentic chronological research!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal the School History Prompt 🩺
+
+Peromfu noticed an overly brief history prompt: *"Tell the history of my school"*. Let us heal this prompt into a structured historical research guide!
+
+<PromptDoctor
+  title="Heal the School History Research Prompt"
+  brokenPrompt="Tell the history of my school"
+  problems={[
+    { issue: "Missing School Identity & Year", symptom: "What is the school name and when was it established?", fix: "As a Year 2 student, document the founding history of Sekolah Kebangsaan Angkasa Permai established in 1985." },
+    { issue: "Missing Founding Pioneers", symptom: "Who were the visionary leaders who established the school?", fix: "As a Year 2 student, document the founding history of Sekolah Kebangsaan Angkasa Permai established in 1985 by pioneer headmasters and local community leaders." },
+    { issue: "Missing Then vs Now Comparison", symptom: "How did physical facilities and campus life change across eras?", fix: "As a Year 2 student, document the history of Sekolah Kebangsaan Angkasa Permai since 1985. Contrast the initial single wooden classroom block with today's computer laboratory and multipurpose hall in a neat chronological timeline." }
+  ]}
+  healedPrompt="As a Year 2 student, document the history of Sekolah Kebangsaan Angkasa Permai since 1985. Contrast the initial single wooden classroom block with today's computer laboratory and multipurpose hall in a neat chronological timeline."
+  successMessage="Brilliant! You healed the prompt into an evidence-based historical study rich with chronological then-versus-now comparisons!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss Challenge: Saturn History Champion! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, young historian! You navigated the Cassini Division on Saturn, mastered the art of comparing school heritage and community milestones, and engineered rigorous historical prompts!
+</Panel>
+
+<LevelComplete
+  levelSlug="11-2-sejarah-sekolah-komuniti"
+  stars={3}
+  message="Congratulations! You mastered school heritage and historical prompts on Planet Saturn!"
+/>
+</Section>

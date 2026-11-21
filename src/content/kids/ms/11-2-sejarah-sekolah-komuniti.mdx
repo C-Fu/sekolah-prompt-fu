@@ -1,0 +1,92 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Zuhal, planet garis masa dan sejarah! Saya Peromfu, rakan sekelas anda di Tahun 2. Hari ini kita meneroka Bahagian Cassini, jurang orbit gelang ais yang terbentuk akibat resonans masa jutaan tahun. Kita akan membimbing kecerdasan buatan menyusun sejarah sekolah dan komuniti menggunakan prompt perbandingan dahulu dan sekarang yang bersandarkan fakta sebenar!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Sejarah Tahun 2 mengajar kita tentang warisan sekolah dan komuniti setempat kita! Setiap sekolah mempunyai nama, lencana, lagu, dan tarikh penubuhan yang diasaskan oleh tokoh terdahulu. Komuniti kita juga berkembang dari perkampungan awal menjadi kawasan kediaman yang lengkap dengan kemudahan awam. Apabila meminta AI membandingkan zaman dahulu dan sekarang, kita mesti menetapkan kekangan fakta sejarah tanpa tokok tambah!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Kenal Pasti Lambang Identiti Sekolah 🏫
+
+Peromfu mahu membimbing AI melengkapkan maklumat sejarah tentang lencana dan moto sekolah kebangsaan. Apakah elemen fakta sejarah yang paling tepat?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Fakta Sejarah!"
+  instruction="Lengkapkan arahan sejarah ini dengan maklumat identiti sekolah yang betul:"
+  sentence="Bantu sejarawan cilik: Lencana sekolah mempunyai moto rasmi dan warna identiti yang melambangkan kemegahan serta ____ warga sekolah sejak ditubuhkan."
+  options={["semangat perpaduan dan kejayaan", "senarai markah permainan video", "tiket penerbangan angkasa", "harga barang kedai runcit"]}
+  correctAnswer="semangat perpaduan dan kejayaan"
+  explanation="Lencana dan moto sekolah melambangkan cita-cita murni, semangat perpaduan, dan kejayaan seluruh warga sekolah sejak awal penubuhannya!"
+  aiThinking="Pilihan 'semangat perpaduan dan kejayaan' menepati maksud lambang identiti sekolah mengikut sukatan Sejarah Tahun 2!"
+  successMessage="Tepat sekali! AI kini memahami nilai lambang kemegahan sejarah sekolah!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Prompt Sejarah vs Kesilapan 📜
+
+Bandingkan dua arahan di bawah. Arahan manakah yang membimbing AI membandingkan keadaan sekolah dahulu dan sekarang dengan sumber fakta yang sah?
+
+<PromptVsMistake
+  question="Arahan manakah yang memberikan kekangan fakta sejarah dahulu vs sekarang kepada AI?"
+  good="Bandingkan keadaan bangunan dan kemudahan sekolah kita pada tahun penubuhannya berbanding hari ini. Nyatakan perbezaan bahan binaan dan bilangan murid berdasarkan rekod arkib sekolah dalam bentuk dua perenggan."
+  bad="Ceritakan kisah dongeng tentang sekolah pada zaman purba tanpa sebarang bukti bertulis."
+  explanation="Arahan pertama membimbing AI menggunakan rekod arkib sejarah sebenar dan membandingkan era dahulu vs sekarang secara objektif tanpa rekaan dongeng!"
+  peromfuMessage="Sentiasa gunakan sumber sejarah yang sahih seperti arkib atau temu bual agar maklumat AI tepat!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Susun Formula Perbandingan Sejarah 🧩
+
+Mari bantu Peromfu menyusun formula perbandingan sejarah: **[Peranan Sejarawan Cilik] + [Subjek Komuniti] + [Perbandingan Dahulu vs Sekarang] + [Kekangan Fakta Sumber Tempatan]**.
+
+<DragDropPrompt
+  title="Susun Formula Prompt Sejarah Komuniti"
+  instruction="Susun bahagian arahan mengikut urutan yang paling teratur untuk panduan AI:"
+  pieces={[
+    "Bertindak sebagai pembantu sejarawan tempatan,",
+    "huraikan perkembangan kemudahan awam di kawasan tempat tinggal kita dengan membandingkan jalan raya, balai raya, dan lampu jalan pada zaman dahulu berbanding masa kini,",
+    "berdasarkan maklumat temu bual ketua komuniti tanpa membuat rekaan palsu."
+  ]}
+  correctOrder={[0, 1, 2]}
+  successMessage="Cemerlang! Formula prompt sejarah anda mengelakkan tokok tambah dan menepati kaedah penyelidikan sejarah!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Sejarah Sekolah 🩺
+
+Peromfu melihat arahan sejarah yang sangat umum: *"Ceritakan pasal sejarah sekolah saya"*. Mari kita rawat arahan ini menjadi panduan kajian sejarah yang berstruktur!
+
+<PromptDoctor
+  title="Rawat Prompt Sejarah Sekolah"
+  brokenPrompt="Ceritakan pasal sejarah sekolah saya"
+  problems={[
+    { issue: "Tiada Nama & Lokasi Sekolah", symptom: "Apakah nama sekolah dan bila ia ditubuhkan?", fix: "Sebagai murid Tahun 2, catat sejarah penubuhan Sekolah Kebangsaan Angkasa Permai yang dibuka pada tahun 1985." },
+    { issue: "Tiada Tokoh Pengasas", symptom: "Siapakah pemimpin awal yang mengasaskan sekolah?", fix: "Sebagai murid Tahun 2, catat sejarah penubuhan Sekolah Kebangsaan Angkasa Permai yang dibuka pada tahun 1985 oleh Guru Besar perintis bersama penduduk setempat." },
+    { issue: "Tiada Perbandingan Dahulu vs Kini", symptom: "Bagaimanakah perubahan fizikal dan pencapaian sekolah dibandingkan?", fix: "Sebagai murid Tahun 2, huraikan sejarah Sekolah Kebangsaan Angkasa Permai sejak 1985. Bandingkan keadaan dahulu yang mempunyai sebuah blok papan dengan masa kini yang memiliki makmal komputer dan dewan serbaguna dalam bentuk garis masa ringkas." }
+  ]}
+  healedPrompt="Sebagai murid Tahun 2, huraikan sejarah Sekolah Kebangsaan Angkasa Permai sejak 1985. Bandingkan keadaan dahulu yang mempunyai sebuah blok papan dengan masa kini yang memiliki makmal komputer dan dewan serbaguna dalam bentuk garis masa ringkas."
+  successMessage="Syabas! Anda berjaya merawat arahan menjadi penyelidikan sejarah sekolah yang berfakta dan lengkap dengan perbandingan masa!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh Sejarah Zuhal! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah sejarawan cilik! Anda telah meneroka Bahagian Cassini di Zuhal dan menguasai kemahiran membandingkan fakta sejarah sekolah, warisan komuniti, serta mencipta prompt perbandingan era yang jitu!
+</Panel>
+
+<LevelComplete
+  levelSlug="11-2-sejarah-sekolah-komuniti"
+  stars={3}
+  message="Tahniah! Anda menguasai warisan sekolah dan prompt sejarah di Planet Zuhal!"
+/>
+</Section>
