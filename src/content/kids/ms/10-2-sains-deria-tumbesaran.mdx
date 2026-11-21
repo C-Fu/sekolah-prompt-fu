@@ -1,0 +1,92 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Musytari, planet penerokaan sains kita! Saya Peromfu, rakan sekelas anda di Tahun 2. Hari ini kita meluncur di atas Oval BA, pusaran bintik merah muda yang semakin membesar dan berputar megah. Kita akan membimbing kecerdasan buatan memerhati tumbesaran fizikal dan kitaran hidup menggunakan arahan perbandingan pelbagai atribut yang sangat jitu!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Sains Tahun 2 mengajar kita bahawa hidupan mengalami tumbesaran fizikal yang boleh diperhatikan menggunakan lima deria kita! Manusia bertambah tinggi, berat, dan saiz. Haiwan seperti katak mengalami perubahan daripada telur, berudu, anak katak hingga menjadi katak dewasa. Apabila membimbing AI, kita perlu menetapkan perbandingan pelbagai atribut seperti saiz, cara bernafas, dan bilangan kaki supaya jawapan AI lengkap dan saintifik!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Atribut Kitaran Hidup Katak 🐸
+
+Peromfu mahu membimbing AI melengkapkan kenyataan pemerhatian sains tentang perbezaan berudu dan katak dewasa. Apakah gabungan atribut deria dan biologi yang paling tepat?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Atribut Sains!"
+  instruction="Lengkapkan arahan pemerhatian ini dengan atribut biologi yang tepat:"
+  sentence="Bantu saintis cilik: Berudu bernafas menggunakan insang dan berenang dengan ekor, manakala katak dewasa bernafas menggunakan ____ dan berkaki empat untuk melompat."
+  options={["peparu serta kulit lembap", "sirip ikan keli", "bateri sokongan", "sayap berbulu pelepah"]}
+  correctAnswer="peparu serta kulit lembap"
+  explanation="Katak dewasa bernafas melalui peparu dan kulit luar yang sentiasa lembap apabila berada di darat dan air, berbeza daripada berudu yang bernafas menggunakan insang!"
+  aiThinking="Pilihan 'peparu serta kulit lembap' melengkapkan perbandingan atribut pernafasan antara peringkat berudu dan katak dewasa secara saintifik!"
+  successMessage="Tepat sekali! AI kini memahami perbandingan atribut pernafasan dalam kitaran hidup haiwan!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Prompt Perbandingan vs Kesilapan 🔬
+
+Bandingkan dua arahan di bawah. Arahan manakah yang membimbing AI membuat perbandingan sains multi-atribut yang terperinci antara anak pokok cili dan pokok cili matang?
+
+<PromptVsMistake
+  question="Arahan manakah yang memberikan panduan perbandingan sains pelbagai atribut yang jelas kepada AI?"
+  good="Bandingkan anak pokok cili yang baru bercambah dengan pokok cili matang mengikut tiga atribut: bilangan daun, ketinggian batang, dan kehadiran buah dalam bentuk jadual kemas."
+  bad="Tengok pokok cili itu dan beritahu apa yang berubah secara umum."
+  explanation="Arahan pertama sangat tepat kerana menetapkan subjek perbandingan, tiga atribut saintifik (daun, ketinggian, buah), dan format jadual yang kemas!"
+  peromfuMessage="Sentiasa tetapkan atribut saintifik yang jelas apabila meminta AI membuat perbandingan agar jawapannya tersusun!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Susun Formula Perbandingan Sains 🧩
+
+Mari bantu Peromfu menyusun formula arahan perbandingan sains: **[Peranan Saintis Hayat] + [Dua Peringkat Tumbesaran] + [Tiga Atribut Perbandingan] + [Format Jadual Ringkas]**.
+
+<DragDropPrompt
+  title="Susun Formula Prompt Sains Multi-Atribut"
+  instruction="Susun blok arahan mengikut urutan terbaik untuk membimbing AI:"
+  pieces={[
+    "Bertindak sebagai pembantu makmal sains Tahun 2,",
+    "bandingkan peringkat tumbesaran anak ayam dengan ayam dewasa berdasarkan tiga atribut: saiz badan, jenis bunyi, dan litupan bulu,",
+    "kemudian paparkan hasil perbandingan dalam jadual dua lajur yang kemas."
+  ]}
+  correctOrder={[0, 1, 2]}
+  successMessage="Cemerlang! Formula prompt perbandingan multi-atribut anda sangat tersusun dan mudah difahami oleh AI!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Arahan Tumbesaran 🩺
+
+Peromfu melihat seorang rakan menulis arahan sains yang sangat kabur: *"Ceritakan pokok kacang membesar"*. Mari kita rawat arahan ini menjadi panduan sains multi-atribut yang mantap!
+
+<PromptDoctor
+  title="Rawat Prompt Pemerhatian Tumbesaran Tumbuhan"
+  brokenPrompt="Ceritakan pokok kacang membesar"
+  problems={[
+    { issue: "Tiada Peranan Saintis", symptom: "Siapakah AI dan apakah tugas pemerhatiannya?", fix: "Bertindak sebagai saintis botani Tahun 2." },
+    { issue: "Tiada Garis Masa & Atribut", symptom: "Apakah peringkat masa dan ciri yang perlu diukur?", fix: "Bertindak sebagai saintis botani Tahun 2. Huraikan kitaran hidup pokok kacang hijau dari hari pertama cambah hingga minggu keempat." },
+    { issue: "Tiada Format Perbandingan", symptom: "Bagaimanakah hasil pemerhatian patut dipersembahkan?", fix: "Bertindak sebagai saintis botani Tahun 2. Huraikan kitaran hidup pokok kacang hijau dari hari pertama cambah hingga minggu keempat. Bandingkan perubahan ketinggian batang, bilangan daun, dan keperluan air dalam bentuk jadual mingguan." }
+  ]}
+  healedPrompt="Bertindak sebagai saintis botani Tahun 2. Huraikan kitaran hidup pokok kacang hijau dari hari pertama cambah hingga minggu keempat. Bandingkan perubahan ketinggian batang, bilangan daun, dan keperluan air dalam bentuk jadual mingguan."
+  successMessage="Syabas! Arahan sains telah dirawat dengan peranan pakar, garis masa mingguan, dan atribut tumbesaran yang sangat terperinci!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh Sains Musytari! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Kejayaan cemerlang di Musytari! Anda telah menakluki Oval BA dengan menguasai kemahiran memerhati tumbesaran fizikal, kitaran hidup haiwan dan tumbuhan, serta membina prompt perbandingan pelbagai atribut yang hebat!
+</Panel>
+
+<LevelComplete
+  levelSlug="10-2-sains-deria-tumbesaran"
+  stars={3}
+  message="Tahniah! Anda menguasai pemerhatian deria dan prompt perbandingan di Musytari!"
+/>
+</Section>

@@ -12,6 +12,7 @@ const SUBJECT_SLUGS = [
   "9-1-moral-sahabat-prihatin",
   "9-2-moral-keharmonian-keluarga",
   "10-1-sains-benda-hidup",
+  "10-2-sains-deria-tumbesaran",
   "11-1-sejarah-garis-masa",
   "12-1-rbt-bentuk-asas",
   "13-1-psv-warna-imaginasi",

@@ -1,0 +1,92 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to Jupiter, our science exploration planet! I am Peromfu, your Year 2 classmate. Today we are soaring above Oval BA, the young swirling red spot that has grown and intensified over time. We will guide artificial intelligence to observe physical growth and life cycles using precise multi-attribute comparative prompts!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Year 2 Science teaches us that living things experience physical growth that we can observe using our five senses! Humans grow taller, heavier, and bigger. Animals like frogs transform from eggs to tadpoles, froglets, and finally adult frogs. When guiding AI, we must specify multiple attributes such as size, breathing method, and number of legs so the AI provides complete scientific comparisons!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose Frog Life Cycle Attributes 🐸
+
+Peromfu wants to guide the AI to complete a scientific observation statement comparing a tadpole and an adult frog. Which combination of sensory and biological attributes is most accurate?
+
+<WordPredictor
+  title="Help Peromfu Choose the Science Attributes!"
+  instruction="Complete this observation prompt with the accurate biological attributes:"
+  sentence="Help a young scientist: A tadpole breathes using gills and swims with a tail, whereas an adult frog breathes using ____ and has four legs for leaping."
+  options={["lungs and moist skin", "catfish fins", "backup batteries", "feathered wings"]}
+  correctAnswer="lungs and moist skin"
+  explanation="Adult frogs breathe through both lungs and moist outer skin on land and water, unlike tadpoles which breathe using gills!"
+  aiThinking="The choice 'lungs and moist skin' completes the scientific multi-attribute comparison between tadpole and adult frog stages!"
+  successMessage="Spot on! The AI now understands how to compare breathing attributes across life cycle stages!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Comparative Prompt vs Mistake 🔬
+
+Compare the two instructions below. Which prompt guides the AI to perform a detailed multi-attribute scientific comparison between a chili sprout and a mature chili plant?
+
+<PromptVsMistake
+  question="Which prompt provides clear multi-attribute scientific comparison criteria to the AI?"
+  good="Compare a newly germinated chili sprout with a mature chili plant across three attributes: number of leaves, stem height, and presence of fruit in a neat summary table."
+  bad="Look at the chili plants and tell me what changed in general."
+  explanation="The first prompt is crystal clear because it specifies the two growth stages, three scientific attributes (leaves, stem height, fruit), and a structured table format!"
+  peromfuMessage="Always specify clear scientific attributes when asking AI to compare life cycle stages so that its response is structured and accurate!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Assemble the Science Prompt Formula 🧩
+
+Let us help Peromfu assemble a structured science prompt formula: **[Life Scientist Role] + [Two Growth Stages] + [Three Comparative Attributes] + [Summary Table Format]**.
+
+<DragDropPrompt
+  title="Assemble the Multi-Attribute Science Prompt"
+  instruction="Order the prompt blocks in the best sequence to guide the AI:"
+  pieces={[
+    "Act as a Year 2 science laboratory assistant,",
+    "compare the growth stages of a baby chick and an adult chicken across three attributes: body size, sound type, and feather coverage,",
+    "then present the comparison in a neat two-column table."
+  ]}
+  correctOrder={[0, 1, 2]}
+  successMessage="Outstanding! Your multi-attribute comparison prompt formula is well-organized and easy for AI to follow!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal the Plant Growth Prompt 🩺
+
+Peromfu noticed a classmate wrote an overly vague science prompt: *"Tell how a bean plant grows"*. Let us heal this prompt into a rigorous multi-attribute science guide!
+
+<PromptDoctor
+  title="Heal the Plant Growth Observation Prompt"
+  brokenPrompt="Tell how a bean plant grows"
+  problems={[
+    { issue: "Missing Scientist Role", symptom: "Who is the AI and what is its observation role?", fix: "Act as a Year 2 botanical scientist." },
+    { issue: "Missing Timeline & Attributes", symptom: "Which time periods and measurable traits should be tracked?", fix: "Act as a Year 2 botanical scientist. Describe the life cycle of a green bean plant from day one germination to week four." },
+    { issue: "Missing Comparative Format", symptom: "How should the observational findings be presented?", fix: "Act as a Year 2 botanical scientist. Describe the life cycle of a green bean plant from day one germination to week four. Compare stem height, leaf count, and water requirements in a weekly progress table." }
+  ]}
+  healedPrompt="Act as a Year 2 botanical scientist. Describe the life cycle of a green bean plant from day one germination to week four. Compare stem height, leaf count, and water requirements in a weekly progress table."
+  successMessage="Brilliant! You healed the prompt with an expert role, a multi-week timeline, and precise comparative growth attributes!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss Challenge: Jupiter Science Champion! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Magnificent achievement on Jupiter! You have conquered Oval BA by mastering physical growth observation, animal and plant life cycles, and crafting powerful multi-attribute comparative prompts!
+</Panel>
+
+<LevelComplete
+  levelSlug="10-2-sains-deria-tumbesaran"
+  stars={3}
+  message="Congratulations! You mastered sensory observation and comparative prompts on Jupiter!"
+/>
+</Section>
