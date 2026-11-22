@@ -1,121 +1,407 @@
 # Domain Pitfalls
 
-**Domain:** Polishing a bilingual, static-export primary-school learning game/web app
-**Researched:** 2026-11-09
-**Overall confidence:** MEDIUM
+**Domain:** 3D WebGL Transitions, Procedural Web Audio Synthesis, and KSSR Year 3 Curriculum Expansion (Milestone v1.7)  
+**Researched:** 2026-11-22  
+**Overall Confidence:** HIGH (Verified against Three.js WebGL specs, Web Audio API standard, W3C WCAG 2.3.3, Next.js static export architecture, and existing Sekolah Prompt-Fu codebase contracts)
 
-This guidance is scoped to v1.3: improve the existing title, planetary hub, map, and lesson journey while preserving Sekolah Prompt-Fu's established pixel-art/celestial identity, five-world curriculum, flows, local progress, and GitHub Pages deployment. Accessibility and localization findings are cross-checked against W3C guidance; project-specific risks are grounded in the current architecture and existing verification contract.
+---
+
+## Executive Overview
+
+Milestone v1.7 introduces dynamic cinematic features into an otherwise deterministic static educational web application:
+1. **Bidirectional 3D Cosmic Warp Flight Transitions** (launching from cartography to lessons and returning to planetary orbit).
+2. **Procedural Web Audio Sound Synthesis** (dynamic synth warp sound effects without static audio asset bloat).
+3. **KSSR Tahun 3 Curriculum Expansion** (8 new interactive prompt-engineering lessons across 8 celestial worlds in Bahasa Melayu and English).
+
+Adding WebGL animation loops, low-level Web Audio nodes, client-side route transitions, and bilingual educational copy to a Next.js `output: 'export'` architecture creates severe failure modes if not defensively isolated. This document details the architectural traps, hardware constraints, browser policy tripwires, and curriculum quality gates for Milestone v1.7.
+
+---
 
 ## Critical Pitfalls
 
-Mistakes that can make the game unusable, lose learner work, or force a visual/technical rewrite.
+Mistakes that cause runtime crashes, browser freezing, severe vestibular motion sickness, audio lockouts, or broken static verification.
 
-### Pitfall 1: Desktop-first polish breaks the small-screen learning path
-**What goes wrong:** A desktop composition is compressed onto a phone: title actions fall below the fold, planet cards become tiny, map pins are hard to tap, lesson controls compete with content, or fixed overlays hide the active task. Small children often use touch devices and may have less precise motor control than adults.
-**Why it happens:** Polishing screenshots at one viewport rewards detail and density; hover states, mouse precision, and wide layouts are mistaken for universal interaction patterns.
-**Consequences:** Learners miss navigation or feedback, make accidental selections, or abandon lessons. Horizontal scrolling and tiny targets can undermine the whole learning journey even when desktop looks finished.
-**Prevention:** Design and test a narrow-phone layout first, then expand. Keep one prominent next action per screen, let lesson content scroll naturally, place sticky controls only where they do not cover content, and use large separated touch targets (aim for roughly 44 CSS px where practical; WCAG 2.2 AA's target-size criterion is 24x24 CSS px with exceptions). Ensure planet selection and map navigation have tap/click alternatives to drag/orbit gestures. Test portrait and landscape, browser zoom/text enlargement, and the smallest supported viewport.
-**Detection:** At phone width, clipped labels, overlapping HUD, controls below an obscuring bottom bar, pin clusters that cannot be selected, forced horizontal scrolling, or functionality available only on hover/drag.
+---
 
-### Pitfall 2: Adding spectacle increases cognitive load and obscures the next step
-**What goes wrong:** More cards, stats, glow, lore, animated decorations, simultaneous calls to action, and dense instructions make the game feel busy rather than clearer. Students cannot tell where they are, what is interactive, or what to do next.
-**Why it happens:** Visual polish is measured as added detail, while the audience needs predictable structure, concrete instructions, and an obvious learning action.
-**Consequences:** Learners spend attention decoding the interface instead of practicing prompt skills; navigation errors and adult assistance rise.
-**Prevention:** Preserve a stable screen hierarchy and navigation vocabulary across title → world/region → lesson → completion. Keep one primary action visually dominant; separate optional exploration from required progression; chunk lesson instructions into short steps; label progress in learner-friendly terms; use icons only with text labels when meaning is not obvious. Give immediate, specific recovery guidance instead of only saying “wrong.” Avoid changing control location or meaning between worlds.
-**Detection:** Children repeatedly ask what to tap, mistake decoration for controls, overlook the next action, or need to remember instructions from a prior screen. Use brief observation with representative learners rather than equating stakeholder preference with comprehension.
+### Pitfall 1: Concurrent WebGL Context Exhaustion & Mobile Crash During Warp Overlay Mount
 
-### Pitfall 3: Feedback and celebration block input or trap the learner
-**What goes wrong:** Success toasts, reward modals, countdowns, confetti, or animated transitions intercept pointer/touch input, steal focus, prevent retry/continue, or disappear before a child can read them. A long celebratory sequence can feel rewarding once and obstructive on every later replay.
-**Why it happens:** Feedback is implemented as an overlay/timer rather than an additive response to the learner's action; duration and input behavior are not tested with children or assistive technology.
-**Consequences:** Double taps cause duplicate actions, keyboard focus becomes lost or hidden, learners cannot proceed at their own pace, and lesson progression feels unreliable.
-**Prevention:** Make feedback non-blocking by default. Preserve the action's immediate state change and keep Continue/Retry available and operable; if a dialog is genuinely necessary, provide correct dialog semantics, move focus into it, contain/restore focus appropriately, and offer a clear dismissal route. Do not auto-dismiss essential directions or completion details. Prevent repeat submissions while an action is processing without freezing unrelated controls. Announce meaningful state changes accessibly, but avoid announcing every decorative update.
-**Detection:** Taps appear ignored during animation, focus lands behind a modal, keyboard users cannot reach the next action, feedback vanishes before reading, or progress only saves after a celebratory animation finishes.
+**What goes wrong:**  
+When launching a mission from `/planets`, mounting a full-screen Three.js `WarpOverlay` canvas while `PlanetaryExplorer`'s canvas is still active creates two concurrent WebGL contexts on the page. On iOS Safari and mid-range Android devices, mobile browsers enforce strict WebGL context limits (often as low as 8–16 total, but GPU memory pressure on iOS terminates WebGL contexts or crashes the Safari tab when two high-resolution 3D canvases render simultaneously). The background planet canvas loses context (`webglcontextlost`), displays a blank or black void, or triggers unhandled exceptions upon return from the mission.
 
-### Pitfall 4: Visual theme is allowed to defeat readability and interaction contrast
-**What goes wrong:** Text and controls placed over planet textures, stars, gradients, translucent glass panels, or accent-colored lesson backgrounds lose contrast as the background changes. Pixel fonts, outlines, shadows, and glows may look branded but do not guarantee legibility.
-**Why it happens:** Contrast is judged from one screenshot or against a guessed background color, although textured and translucent backdrops vary spatially and by viewport.
-**Consequences:** Instructions, progress, focus indicators, and controls become hard to perceive, especially for low vision, glare, or small displays.
-**Prevention:** Put essential text on stable opaque or sufficiently solid surfaces; test actual rendered foreground/background pairs for each planet and both locales. Meet WCAG contrast minimums as a baseline (4.5:1 for normal text; 3:1 for large text and relevant non-text UI components/focus indicators). Do not convey selected, locked, or completed state through color alone. Keep visible focus distinct from decorative glow and ensure themed focus rings work on both light and dark backgrounds.
-**Detection:** A contrast checker run on the actual composited UI fails, or text/focus becomes difficult to see when a different texture, planet, or state is selected.
+**Why it happens:**  
+Developers treat the full-screen `WarpOverlay` as an isolated React modal with its own `<canvas>` and `new THREE.WebGLRenderer()`, unaware that the underlying `PlanetaryCanvas` is actively rendering an orbit loop in the background DOM tree.
 
-### Pitfall 5: Motion and sound become mandatory to understand or complete play
-**What goes wrong:** A rocket launch, zoom, shake, parallax, flashing reward, or sound effect is required to notice a state change; continuous animation cannot be paused; music/effects start loudly or lack an obvious mute control. Animation can also induce discomfort or distract from reading.
-**Why it happens:** “Game feel” is treated as more movement/audio rather than timely, proportional feedback, and tests run only with sound on and default motion settings.
-**Consequences:** Motion-sensitive learners experience nausea or distraction; deaf/hard-of-hearing learners miss feedback; audio-sensitive learners cannot comfortably use the app; reduced-motion settings still receive JS/WebGL movement.
-**Prevention:** Keep learning information and success state available without sound or animation. Respect `prefers-reduced-motion` in CSS and JavaScript/Three.js transitions, use a quick static alternative for celebratory sequences, and avoid flashing. Provide persistent, understandable volume/mute controls and remember the learner's choice; never autoplay sound as the only cue. Keep effects short, tied to meaningful action, and non-blocking. Treat reduced motion and muted audio as core test configurations, not edge cases.
-**Detection:** A learner must hear/see an effect to know an answer registered; effects restart unexpectedly; reduced-motion preference only affects CSS while canvas/JS continues animating; or volume control is inaccessible or reset on navigation.
+**Consequences:**  
+- WebGL context loss errors (`THREE.WebGLRenderer: Context Lost`).
+- Immediate browser tab crash on iOS Safari due to GPU memory jetsam.
+- Returning from `/level/[slug]` back to `/planets` renders a dead, black canvas that fails to recover without a full page refresh.
 
-### Pitfall 6: A polish refactor regresses static export or saved progress
-**What goes wrong:** Browser-only state is read during prerender/hydration, new server-dependent features are introduced, dynamic lesson routes stop being emitted, or a storage-key/schema change silently resets stars/section completion/settings. A progress badge may render from a stale snapshot after client navigation.
-**Why it happens:** UI work is assumed to be presentation-only even when components touch localStorage, route generation, hydration boundaries, or shared progress models. Next.js static export prerenders Client Components; `window` and `localStorage` are unavailable during server rendering, and server-dependent features are not supported in export mode.
-**Consequences:** GitHub Pages builds fail or ship missing routes/assets; users see hydration errors or lose accumulated learning progress; local development may pass while exported output is broken.
-**Prevention:** Preserve the existing static-first boundary and localStorage keys/data contract unless migration is explicit and tested. Gate browser APIs to client execution and keep server-rendered initial markup deterministic. For progress writes, preserve existing semantics and test malformed/empty storage, existing saved records, reload, route changes, and locale switching. Run the repository's full `npm run verify` after changes; inspect generated `out/` routes and static assets, not just dev mode. Avoid adding APIs, redirects, or runtime requirements that need a server.
-**Detection:** `next build` or export inspection fails, routes such as `/`, `/map`, `/planets`, or a level slug are missing, console reports hydration mismatch, or a pre-existing localStorage fixture loses stars/completion after polish.
+**Prevention:**  
+1. **Pause Background Rendering:** Before the warp transition begins, suspend the background `PlanetaryCanvas` animation loop (`cancelAnimationFrame`) and drop rendering activity.
+2. **Strict WebGL Disposal Contract:** When the warp cutscene completes or is skipped, immediately call:
+   ```typescript
+   renderer.dispose();
+   renderer.forceContextLoss();
+   if (renderer.domElement && renderer.domElement.parentNode) {
+     renderer.domElement.parentNode.removeChild(renderer.domElement);
+   }
+   ```
+3. **Alternative Single-Canvas Approach:** Alternatively, execute the camera FOV zoom and particle streak inside the *existing* `PlanetaryCanvas` scene rather than mounting an independent second WebGL canvas, or unmount the 3D explorer prior to mounting the warp sequence.
 
-### Pitfall 7: “Refresh” replaces the product's incumbent identity and proven flows
-**What goes wrong:** A visual overhaul erases the pixel-art rocket, celestial worlds, established palette, title entry paths, lesson structure, or recognizable language toggle in pursuit of a fashionable generic game/dashboard style.
-**Why it happens:** A redesign is easier to communicate through novel screens than by tightening existing hierarchy and feedback; there is no visual baseline or explicit non-regression review.
-**Consequences:** Returning learners lose recognition and orientation; existing progression and world logic become inconsistent; polish scope expands into a costly rebrand instead of serving the milestone goal.
-**Prevention:** Treat the v1.2 identity and flows as constraints, not incidental implementation details. Inventory the title, `/map`, `/planets`, lesson and completion screens before edits; record elements that must remain recognizable; improve contrast, spacing, consistency, and feedback in place. Use purposeful motion around existing actions rather than replacing them. Review before/after screens in both locales and preserve both title entry paths and the Earth's starting-world learning route.
-**Detection:** A returning learner cannot identify the app or find the previous route, world mappings drift from the curriculum, or a polish task requires deleting/replacing rather than improving established behavior without a product decision.
+**Detection:**  
+- Watch browser console for `WebGL: CONTEXT_LOST_WEBGL` warnings.
+- Test on an iPhone (Safari) and low-end Android device with GPU profiling enabled in Chrome DevTools. Check memory usage spikes over 200MB.
+
+---
+
+### Pitfall 2: Mobile GPU Overdraw Catastrophe in Radial Starfield Warp
+
+**What goes wrong:**  
+A warp-speed starfield effect typically renders hundreds or thousands of stars accelerating towards the camera. If implemented using `THREE.LineSegments` or `LineSegments2` (fat lines) with additive blending (`THREE.AdditiveBlending`) and semi-transparent alpha, or if using `THREE.Points` with oversized point sprites, long streaks radially diverge from a central vanishing point. Because all streaks converge at the center and expand outward, thousands of transparent fragments stack directly on top of each other across identical screen pixels. On high-DPI screens (e.g. iPhone Retina 3x), fill-rate collapses from 60 FPS down to 10–15 FPS, causing stuttering, delayed frame delivery, and extreme battery drain.
+
+**Why it happens:**  
+Additive blending requires the GPU fragment shader to read, shade, and blend every overlapping pixel without depth testing early-z rejection. A desktop GPU easily handles 5,000 blended line segments at 1080p, but a mobile GPU rendering at full Retina resolution ($1170 \times 2532 \times 3$) must shade tens of millions of fragments per frame.
+
+**Consequences:**  
+- Severe frame rate drops (chuggy animation) during what should be a smooth, exhilarating warp jump.
+- Animation timer desynchronization (a 1.5-second animation takes 4 seconds of wall-clock time due to frame lag).
+- Incomplete navigation triggers.
+
+**Prevention:**  
+1. **Cap Particle Count:** Limit star particles to 1,000–2,000 maximum (sufficient for high visual density without overdraw collapse).
+2. **Clamp Device Pixel Ratio:** Enforce `renderer.setPixelRatio(Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 1.5))` on full-screen warp canvases. Never allow raw 3x pixel ratios for full-screen blending shaders.
+3. **Geometry Efficiency:** Use a single pre-allocated `THREE.BufferGeometry` with `Float32Array` attributes. Avoid fat-line meshes; use simple single-pass stretched lines or custom point shaders where vertex position stretch is computed directly in the vertex shader.
+4. **Depth Write Disabled:** Ensure `material.depthWrite = false` and `material.depthTest = false` so the GPU does not perform unnecessary depth buffer operations for full-screen cosmetic particles.
+
+**Detection:**  
+- Chrome DevTools "Rendering" tab -> enable "Paint flashing" and observe GPU rasterization time.
+- Emulate 4x CPU/GPU throttling in DevTools; verify that FPS stays consistently $\ge 50$ FPS.
+
+---
+
+### Pitfall 3: iOS Safari Web Audio Autoplay Policy & Asynchronous Unlock Trap
+
+**What goes wrong:**  
+When the user clicks "Mula Misi" (Launch Mission), the app attempts to initialize procedural Web Audio sound effects (hyperspace rumble, whoosh, laser charge). On iOS Safari and Chrome Mobile, the browser silences or completely blocks the audio output. The `AudioContext` remains locked in `"suspended"` state. Even worse, if `audioCtx.resume()` is placed inside a promise chain (`.then()`), `setTimeout`, or asynchronous dynamic import, Safari treats it as an untrusted background invocation and rejects the resume request without throwing a catchable error.
+
+**Why it happens:**  
+Apple Safari strictly requires `audioContext.resume()` or creating an active node to occur **synchronously within the direct execution call stack of a user interaction gesture** (`touchstart`, `touchend`, or `click`). Any microtask tick, `await`, or timer breaks the trusted gesture execution window.
+
+**Consequences:**  
+- Warp transition plays in dead silence on all iOS devices.
+- Console littered with `The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page.`
+- If the code awaits `audioCtx.resume()` before proceeding with navigation, the entire app freezes and navigation never executes!
+
+**Prevention:**  
+1. **Synchronous Eager Unlock:** Maintain a centralized Web Audio singleton (`src/lib/kids/sound.ts`). On the immediate click of the Launch button (synchronous, before any `await` or `setTimeout`), call:
+   ```typescript
+   if (soundEngine.ctx.state === 'suspended') {
+     soundEngine.ctx.resume(); // Synchronous call inside click event handler
+   }
+   ```
+2. **Silent Warm-up Buffer:** On first user interaction anywhere in the app, play a 1-sample silent audio buffer through a zero-gain node to unlock the audio hardware once and for all.
+3. **Never Block on Audio Promises:** Sound effect playback must be fire-and-forget. Never gate visual navigation or route transitions behind an AudioContext promise resolution. If audio fails or is suspended, visual navigation must proceed unhindered.
+
+**Detection:**  
+- Test in real iOS Safari (or Xcode iOS Simulator Safari). Inspect web inspector console for autoplay warnings.
+- Verify audio plays reliably on the very first touch without requiring two taps.
+
+---
+
+### Pitfall 4: Navigation Race Conditions & Premature Component Unmount in Next.js Static Export
+
+**What goes wrong:**  
+In Next.js App Router (`output: 'export'`), calling `router.push('/level/6-3-...')` immediately starts the client-side router transition. If `router.push()` is called at the start of the 1.5s warp animation, Next.js quickly loads the static page chunk and unmounts the outgoing `PlanetaryExplorer` component. Because the `WarpOverlay` is rendered inside `PlanetaryExplorer`, it gets ripped out of the DOM mid-animation (e.g. at 300ms), resulting in a sudden jarring flash.  
+Conversely, if `router.push()` is delayed until the warp animation completes (`onComplete`), but Next.js static asset retrieval or hydration stalls on GitHub Pages (due to network latency or browser CPU spikes from Three.js), the warp animation finishes, fades to black, and the user is left staring at a frozen black screen with no visual feedback.
+
+**Why it happens:**  
+Decoupling the visual transition lifecycle from Next.js route resolution. Next.js does not provide built-in exit transitions for nested client components in static export mode.
+
+**Consequences:**  
+- Warp animation is aborted prematurely with a harsh DOM repaint flash.
+- Or user gets stuck on a black screen if network prefetching fails.
+- If the user clicks "Skip" or hits "Escape", multiple conflicting `router.push()` calls occur, throwing uncaught route navigation errors.
+
+**Prevention:**  
+1. **Pre-fetch Target Route:** Prior to or upon opening the telemetry HUD, call `router.prefetch(destRoute)` so the static MDX page chunk is already warm in the browser cache.
+2. **Two-Phase Timed Sequence with Fallback:**
+   - Phase 1: On Launch click, trigger warp animation and play procedural sound.
+   - Phase 2: At $T = 1.0\text{s}$ (when warp reaches maximum velocity / optical whiteout), invoke `router.push(destRoute)` wrapped in React `startTransition`.
+   - Phase 3: At $T = 2.0\text{s}$, hard timeout fallback ensures cleanup and unmount even if route transition was delayed.
+3. **Idempotent Skip Navigation:** Clicking "Skip" or pressing Escape must immediately cancel all active timeouts, stop audio synthesis nodes, and execute an immediate single `router.push(destRoute)`. Guard with an `isNavigating` boolean ref.
+4. **Preserve Origin Query Parameters:** Always route through `attachOriginToRoute(destRoute, 'planets', activePlanet.id)` so the destination lesson retains the exact return vector back to the originating planet.
+
+**Detection:**  
+- Simulate 3G network throttling in DevTools Network tab.
+- Click "Launch Mission" and rapidly press "Escape". Verify smooth navigation without duplicate route pushes or stuck overlays.
+
+---
+
+### Pitfall 5: WCAG 2.3.3 Vestibular Motion Sickness & Reduced-Motion Bypass Failure
+
+**What goes wrong:**  
+High-speed optical flow animations—especially radial starfield warps where particles rapidly streak toward the user with simulated depth/zoom—are a major clinical trigger for vestibular disorders, vertigo, nausea, dizziness, and visual migraines in children and adults. If the warp animation runs automatically without checking `prefers-reduced-motion` or only "slows down" the streaks, it violates WCAG 2.3.3 (Animation from Interactions - Level AAA) and WCAG 2.2.2 (Pause, Stop, Hide).
+
+**Why it happens:**  
+Developers assume reduced motion only applies to CSS transitions, forgetting that Three.js canvas render loops and WebGL shaders completely bypass CSS media queries. Simply lowering particle speed does not prevent motion sickness; radial expansion itself is the vestibular trigger.
+
+**Consequences:**  
+- Physical discomfort, nausea, or dizziness for vestibular-sensitive students.
+- Failure of accessibility audit and compliance requirements.
+
+**Prevention:**  
+1. **Use Established Hook:** Read `const prefersReducedMotion = useReducedMotion()` (from `src/hooks/use-reduced-motion.ts`).
+2. **Instant Clean Bypass:** If `prefersReducedMotion === true`:
+   - Do NOT run the 3D starfield canvas or optical streaks.
+   - Replace with a gentle 300ms opacity cross-fade or an instant route push accompanied by an accessible ARIA announcement (`role="status"`: *"Melancarkan misi..."* / *"Launching mission..."*).
+   - Skip procedural high-frequency audio whooshes; play only a subtle low-frequency chime or complete silently.
+3. **Always-Available Skip Button:** For users without OS-level reduced motion enabled, provide a persistent, high-contrast, accessible "Langkau / Skip" button (and Escape key handler) with a $\ge 44 \times 44\text{px}$ touch target.
+
+**Detection:**  
+- In Chrome DevTools: Command Menu -> "Emulate CSS prefers-reduced-motion: reduce".
+- Click "Launch Mission" in the HUD: the app must jump immediately without any zooming particles or radial streaks.
+
+---
 
 ## Moderate Pitfalls
 
-### Pitfall 1: Malay/English strings are squeezed into fixed game chrome
-**What goes wrong:** Buttons, HUDs, planet labels, lesson headers, and completion messages clip, overlap, or become too small in one locale. Hard-coded line breaks and text baked into art make a layout impossible to adapt.
-**Prevention:** Keep text separate from decorative artwork; use content-sized controls, wrapping and flexible height/width; test actual Bahasa Melayu and English across all target screens at phone widths. Include long-label/pseudo-expanded fixtures in UI tests, and ensure changing locale does not alter the learner's route or progress. Avoid constructing sentences by concatenating translated fragments. Don't “solve” overflow by shrinking important text or truncating an action label.
+Mistakes that degrade audio quality, corrupt sound states, cause memory leaks, or drop routing parameters.
 
-### Pitfall 2: Focus order and keyboard/touch navigation are sacrificed for custom controls
-**What goes wrong:** Canvas planet selection, clickable-looking divs, animated map pins, custom dialogs, or hidden controls cannot be reached or understood without a mouse. Focus indicators are removed or obscured by HUD overlays, and route changes leave focus at the top of the page.
-**Prevention:** Use semantic buttons/links for actions, preserve logical DOM order, visible focus, keyboard activation, and a non-drag alternative to orbit/pan. Ensure controls remain reachable at narrow widths and focus is not covered by sticky UI. For meaningful route transitions, provide an understandable heading/landmark and verify focus behavior with keyboard-only navigation.
+---
 
-### Pitfall 3: Theming and animation are optimized at the cost of performance
-**What goes wrong:** Large textures, many particles, blur/backdrop filters, simultaneous Three.js scenes, or perpetual animation make low-end phones hot, slow, or unresponsive. An elegant transition can delay lesson content and feedback.
-**Prevention:** Keep effects proportional and avoid running decorative animation when offscreen or unnecessary; profile real mobile devices, respect reduced motion, and ensure a non-WebGL/failure state still communicates navigation. Preserve the established bundled asset budget/attribution and check static bundle output after asset changes.
+### Pitfall 6: Web Audio Gain Ramping Clicks, Pops & AudioNode Memory Leaks
 
-### Pitfall 4: Navigation states and progress indicators are visually ambiguous
-**What goes wrong:** Locked, available, in-progress, completed, selected, and mastered regions are communicated only by subtle color, tiny stars, or unexplained symbols. Learners cannot distinguish “not yet available” from “tap did not work.”
-**Prevention:** Pair visual state with concise text or accessible labels; give locked items a short explanation; keep a consistent state vocabulary between map, planet hub, and lessons. Do not display progress that updates optimistically and then disappears when the persistence write fails.
+**What goes wrong:**  
+When stopping a procedural warp sound effect (e.g. on skip, navigation completion, or unmount), calling `oscillator.stop()` immediately or abruptly setting `gainNode.gain.value = 0` causes an audible sharp digital click or pop in the speakers/headphones. Furthermore, creating new `OscillatorNode`, `BiquadFilterNode`, or `AudioBufferSourceNode` instances every time a warp is triggered without disconnecting them from `audioCtx.destination` causes memory leaks and climbs CPU audio thread usage.
 
-### Pitfall 5: Sound and animation preferences do not survive navigation or refresh
-**What goes wrong:** The learner mutes audio or chooses reduced effects on one screen, then the next route restarts loud audio or full-screen motion; system reduced-motion preference and an in-app choice conflict unpredictably.
-**Prevention:** Define precedence once (system preference should be honored; any in-app control should be explicit and persistent), share the setting across title/map/hub/lesson, and verify a route transition plus reload. Avoid creating a new preference store if one already exists.
+**Why it happens:**  
+Instantaneously cutting an audio signal when the waveform is at a non-zero amplitude creates a discontinuous square step in the analog voltage, which speakers output as an abrasive pop. In Web Audio, nodes that remain connected to the destination graph are retained in memory by the browser's audio processing thread.
 
-### Pitfall 6: A visual pass changes lesson controls without regression coverage
-**What goes wrong:** Section completion, widgets, retries, stars, locale-specific MDX rendering, or lesson-complete navigation is accidentally broken while changing button, card, or transition components.
-**Prevention:** Preserve the minimum seven-stage and completion behavior where applicable; exercise representative interactive widgets and section completion in both locales. Keep existing route/content tests and add focused regression assertions for any changed shared component. Treat a clean visual screenshot as insufficient evidence of functional correctness.
+**Consequences:**  
+- Unpleasant, harsh audio clicks that startle young kids wearing headphones.
+- Calling `gainNode.gain.exponentialRampToValueAtTime(0, time)` throws an unhandled DOMException because exponential ramps cannot mathematically reach zero!
+
+**Prevention:**  
+1. **Smooth Linear / Target Ramping:** Always ramp gain down smoothly to zero (or 0.0001) over 30–50ms before stopping:
+   ```typescript
+   const stopTime = audioCtx.currentTime + 0.05;
+   gainNode.gain.setValueAtTime(gainNode.gain.value, audioCtx.currentTime);
+   gainNode.gain.linearRampToValueAtTime(0.0001, stopTime);
+   oscillator.stop(stopTime);
+   setTimeout(() => {
+     oscillator.disconnect();
+     gainNode.disconnect();
+   }, 60);
+   ```
+2. **Never Ramp to Literal 0 with Exponential:** If using exponential ramps, ramp to `0.0001`, then call `setValueAtTime(0, stopTime)`.
+3. **Node Lifecycle Cleanup:** Always disconnect all nodes (`source.disconnect()`, `filter.disconnect()`, `gain.disconnect()`) upon completion or cancellation.
+
+**Detection:**  
+- Wear headphones and trigger warp launch, then immediately press "Skip" or Escape multiple times. Listen for any clicks or popping artifacts.
+
+---
+
+### Pitfall 7: Background Music Ducking State Collision & Desynchronization
+
+**What goes wrong:**  
+In v1.6 (Phase 30), a global `MusicContext` was introduced in `background-music.tsx` with audio ducking (`isDucked: boolean`, reducing background music volume to 20% during speech voiceover). If the new procedural warp sound effect also triggers ducking, but the user skips the warp, closes the dialog, or navigates to a new page, `setDucked(false)` might never get called. The background music remains permanently ducked at 20% volume for the remainder of the session, or abruptly snaps back to 100% mid-warp.
+
+**Why it happens:**  
+Multiple independent systems (Speech Synthesis vs Warp SFX) contending for a single binary `isDucked` flag without a reference count or prioritized manager.
+
+**Consequences:**  
+- Background music becomes barely audible (stuck at 20%) after playing a warp cutscene.
+- Competing ducking requests cause erratic volume fluctuations.
+
+**Prevention:**  
+1. **Coordinated Ducking or Standalone Level Balance:** Evaluate whether warp SFX requires music ducking. If warp sound duration is only 1.2–1.5 seconds, mixing it nicely over the music (at volume 0.4–0.5) avoids ducking complexity altogether.
+2. **If Ducking is Used, Enforce RAII Cleanup:**
+   ```typescript
+   useEffect(() => {
+     musicContext?.setDucked(true);
+     return () => {
+       musicContext?.setDucked(false);
+     };
+   }, [musicContext]);
+   ```
+3. **Never Mutate Persisted Volume:** Adhere strictly to Decision D-10: only duck runtime playback volume (`audioRef.current.volume`), never overwrite the user's saved preference in `localStorage`.
+
+**Detection:**  
+- Launch a mission, skip midway, check that `localStorage.getItem('kids-music-volume')` is unchanged and music volume restores to normal 100% levels.
+
+---
+
+### Pitfall 8: Malay Vocabulary Guard Rejection (`scripts/check-ms-vocabulary.js`)
+
+**What goes wrong:**  
+Authoring 8 new Tahun 3 lessons in `src/content/kids/ms/*.mdx` accidentally introduces prohibited vocabulary or English residual phrases. When CI runs `npm run check:vocab`, the build immediately fails with non-zero exit status, blocking deployment.
+
+**Specific Forbidden Terms & Patterns:**
+- `bodil` (invented non-word; must use `lawak`).
+- `bedtime` (untranslated; must use `sebelum tidur`).
+- `superhero` (untranslated; must use `adiwira`).
+- `level` (bare English word; must use `tahap` in all prose, headings, and explanations).
+- English residuals: `bahasa inggeris`, `The cat sat`, `on the mat`.
+- Untranslated placeholder text or English code strings leaking into UI copy.
+
+**Why it happens:**  
+Authors translating English technical concepts (e.g. "next level", "bedtime story generator", "superhero prompt") naturally use common colloquial loanwords that are explicitly forbidden by the project's pedagogical guard.
+
+**Consequences:**  
+- `npm run check:vocab` fails in CI, preventing PR merge and breaking static export release certification.
+
+**Prevention:**  
+1. **Run Local Pre-commit Check:** Always run `node scripts/check-ms-vocabulary.js` before committing any new or modified `.mdx` files.
+2. **Use Established Domain Terminology:**
+   - Level -> `Tahap`
+   - Prompt -> `Prompt` or `Arahan`
+   - AI -> `AI` or `Kecerdasan Buatan`
+   - Superpower / Superhero -> `Kuasa Luar Biasa` / `Adiwira`
+   - Challenge -> `Cabaran`
+3. **Clean Indonesian Separation:** Ensure genuine Bahasa Melayu KSSR phrasing; avoid Indonesian terms (e.g. do not use `bisa`, `banget`, `gimana`, `unduh`).
+
+**Detection:**  
+- Run `npm run check:vocab` locally. Output must read: `✅ ms vocabulary guard: scanned 43 file(s) ... 0 offenders`.
+
+---
+
+### Pitfall 9: KSSR Tahun 3 Curriculum Misalignment & Cognitive Complexity Skew
+
+**What goes wrong:**  
+Tahun 3 students are 9 years old. Writing lessons that assume abstract programming concepts (e.g. JSON schemas, boolean logic, recursion) or conversely, treating them like Tahun 1 (basic 3-letter words) undermines educational value and fails KSSR Semakan pedagogical standards. Alternatively, breaking the canonical 7-stage interactive lesson structure breaks automated test suites.
+
+**Why it happens:**  
+Authoring prompt lessons without grounding them in the official MOE Malaysia KSSR Year 3 syllabus (DSKP Semakan) for each subject world:
+- **Bulan (BM):** Imbuhan awalan/akhiran, kata hubung, simpulan bahasa, bina ayat deskriptif.
+- **Marikh (English):** Past simple verbs, comparative adjectives, describing routines & hobbies.
+- **Zuhrah (Matematik):** Nombor bulat hingga 10,000, pecahan wajar, perpuluhan, darab/bahagi asas.
+- **Utarid (Pendidikan Moral):** Tanggungjawab di sekolah, menghormati warga sekolah, kejujuran.
+- **Musytari (Sains):** Gigi manusia & penjagaan, klasifikasi haiwan (karnivor/herbivor/omnivor), sistem suria.
+- **Zuhal (Sejarah):** Sejarah sekolah, sejarah keluarga asas, tokoh tempatan, perpaduan.
+- **Uranus (RBT):** Mereka bentuk projek berasaskan bahan kitar semula, asas reka bentuk sistem pengaturcaraan.
+- **Neptun (PSV):** Campuran warna tertier, teknik capan/corak, arca dan bentuk 3D.
+
+**Consequences:**  
+- Prompts are either too trivial or incomprehensible for 9-year-olds.
+- Content fails `subject-lessons-stages.test.ts` if any level deviates from the mandatory 7 `<Section>` stages with interactive widgets (`<WordPredictor>`, `<DragDropPrompt>`, `<MagicWords>`, `<PromptDoctor>`, `<LevelComplete>`).
+
+**Prevention:**  
+1. **Strict 7-Stage Architectural Contract:** Every new Tahun 3 level file (both `.mdx` and `level-content.ts`) must feature exactly 7 stages:
+   - Stage 1: Narrative Introduction (Peromfu)
+   - Stage 2: Prompt Concept Explainer
+   - Stage 3: Challenge 1 (`WordPredictor`)
+   - Stage 4: Challenge 2 (`DragDropPrompt`)
+   - Stage 5: Challenge 3 (`MagicWords`)
+   - Stage 6: Challenge 4 (`PromptDoctor`)
+   - Stage 7: Celebration (`LevelComplete`)
+2. **Align with DSKP Tahun 3:** Review official KSSR Year 3 benchmarks before drafting stage prompts. Keep reading passages under 80 words per stage.
+
+**Detection:**  
+- Automated test `src/__tests__/kids/subject-lessons-stages.test.ts` scans all level files for section count and component hierarchy.
+
+---
 
 ## Minor Pitfalls
 
-### Pitfall 1: Novel iconography or abbreviated game language is not self-explanatory
-**What goes wrong:** Rocket, beacon, star, lock, or “XP” icons have no clear meaning for younger learners; decorative labels use idioms or culturally unfamiliar jokes.
-**Prevention:** Use plain bilingual labels for non-obvious concepts, concrete short instructions, and familiar action words. Keep sound, color, and iconography supplementary to text.
+Mistakes that cause visual glitches, HUD badge inconsistencies, or minor performance degradation.
 
-### Pitfall 2: Celebration is inconsistent with the importance of the action
-**What goes wrong:** Every tiny click triggers a large sound/animation, while meaningful mastery or completion gets no clear acknowledgment. Repetition turns rewards into noise.
-**Prevention:** Reserve prominent celebration for meaningful milestones, use restrained confirmation for small actions, and keep reward language specific to the demonstrated learning behavior.
+---
 
-### Pitfall 3: Tiny viewport or enlarged-text edge cases go unreviewed
-**What goes wrong:** A layout works at common phone dimensions but fails at 320 CSS px, browser zoom, or user text-spacing settings.
-**Prevention:** Include narrow-width, zoom/reflow, and increased text-spacing checks in the visual QA matrix. Avoid fixed heights on text containers and ensure scrolling remains available.
+### Pitfall 10: `requestAnimationFrame` Timestamp Delta Spikes on Tab Backgrounding
 
-## Phase-Specific Warnings
+**What goes wrong:**  
+If a user switches browser tabs while the warp transition is running, browsers throttle or pause `requestAnimationFrame`. When the user switches back, `performance.now() - lastTime` produces an enormous delta (e.g. 5.0 seconds instead of 0.016s). If the particle position update multiplies speed by raw `delta`, particles shoot to infinity (`NaN` or millions of units away), corrupting the camera view.
 
-| Phase Topic | Likely Pitfall | Mitigation |
-|-------------|---------------|------------|
-| Shared design tokens and visual system | Rebrand drift, themed-background contrast regressions | Audit current palette/type/brand anchors first; define contrast-safe surfaces and focus tokens that work across all five planetary themes. |
-| Title screen | Too many competing entry actions; identity disappears; buttons wrap in BM | Keep both `/map` and `/planets` entry paths clear, retain recognizable rocket/celestial identity, test bilingual action labels on phone. |
-| Planetary hub / Three.js explorer | Orbit/drag is the only way to interact; motion overload; WebGL-heavy mobile experience | Provide tappable semantic planet choices and reduced-motion behavior; profile mobile; keep world/subject and region selection understandable without 3D manipulation. |
-| Map and region navigation | Small beacon targets; state relies on color; selection is confusing for touch and keyboard | Enlarge and space targets, provide text/accessibility labels and selected/locked explanations, support keyboard access and direct tap selection. |
-| Lesson screens and interactive widgets | Feedback overlay blocks the task; lesson chrome competes with instructions; completion or retry state breaks | Keep instructions chunked and controls stable; make feedback non-blocking; test keyboard/touch and both locale variants through complete/retry flows. |
-| Game-feel and transitions | Rocket/countdown animation blocks progress or ignores reduced motion | Preserve meaning and destination while shortening/skipping motion; allow immediate continuation where safe; verify reduced-motion and muted configurations. |
-| Shared component refactor | Static export, localStorage progress, or locale switching regresses | Keep SSR deterministic, retain storage contracts, test reload/route/locale changes with saved state, and run `npm run verify` plus exported-route inspection. |
+**Why it happens:**  
+Assuming continuous 60 FPS delivery without clamping `delta`.
 
-## Sources
+**Prevention:**  
+Always clamp delta time in the render tick:
+```typescript
+const delta = Math.min((currentTime - lastTime) / 1000, 0.1);
+```
 
-- W3C, [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) — **MEDIUM** (authoritative; key criteria consulted for contrast, focus, target size, and accessibility expectations).
-- W3C WAI, [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/) — **MEDIUM** (authoritative design guidance on clear instructions, predictable behavior, and avoiding/recovering from mistakes).
-- W3C WAI, [Understanding SC 2.3.3: Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) and [Technique C39: prefers-reduced-motion](https://www.w3.org/WAI/WCAG22/Techniques/css/C39) — **MEDIUM** (authoritative guidance and technique; reduced-motion support is relevant even though 2.3.3 itself is AAA).
-- W3C Internationalization, [Text size in translation](https://www.w3.org/International/articles/article-text-size) and [Internationalization Quick Tips for the Web](https://www.w3.org/International/quicktips/) — **MEDIUM** (authoritative guidance on flexible layout, text expansion, and keeping content separate from presentation).
-- Next.js, [Guides: Static Exports](https://nextjs.org/docs/app/guides/static-exports) — **MEDIUM** (official docs; confirms static-export constraints and browser API timing for prerendered Client Components).
-- Project source of truth: `.planning/PROJECT.md`, `package.json`, and existing `src/lib/kids/progress.ts` / verification scripts — project-specific baseline for static export, localStorage progress, bilingual locales, routes, and regression gates.
+**Detection:**  
+- Switch tabs during warp animation, wait 5 seconds, switch back. Particles should smoothly resume without jumping or disappearing.
+
+---
+
+### Pitfall 11: HUD Year-2 Hardcoding Breaking Year-3 Badges in `planetary-hud.tsx`
+
+**What goes wrong:**  
+In `planetary-hud.tsx`, line 213 and line 276 currently check `activeFeature.year === 2` to display amber year badges:
+```tsx
+activeFeature.year === 2
+  ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold'
+  : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-semibold'
+```
+and:
+```tsx
+{activeFeature.year === 2 && (
+  <span data-testid="year-2-badge">
+    {isMs ? 'Tahun 2' : 'Year 2'}
+  </span>
+)}
+```
+When Feature 3 (Year 3) is unlocked, it will either show the default cyan styling without a launch button badge, or miss the `data-testid="year-3-badge"`, breaking unit tests and confusing the learner.
+
+**Why it happens:**  
+Incremental feature addition without generalizing the badge renderer.
+
+**Prevention:**  
+Refactor the year badge rendering to dynamically support `feat.year`:
+```tsx
+<span
+  data-testid={`year-${activeFeature.year}-badge`}
+  className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-normal normal-case bg-slate-900/85 text-emerald-300 border border-emerald-400/50 shadow-sm"
+>
+  {isMs ? `Tahun ${activeFeature.year}` : `Year ${activeFeature.year}`}
+</span>
+```
+Assign Year 3 an authentic distinct accent (e.g. emerald or purple) to clearly distinguish Tahun 1, Tahun 2, and Tahun 3 missions.
+
+**Detection:**  
+- Verify all 8 planets in cartography mode display the correct badge when selecting Feature 3.
+
+---
+
+### Pitfall 12: High-DPI Screen DPI Rendering Overhead
+
+**What goes wrong:**  
+Rendering the full-screen Three.js warp animation at native device pixel ratio on a 4K display or iPhone 15 Pro (DPI = 3) forces the WebGL renderer to rasterize over 8 million pixels 60 times a second. The GPU fans spin up, mobile devices heat up, and frames stutter.
+
+**Prevention:**  
+Strictly enforce:
+```typescript
+renderer.setPixelRatio(Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 1.5));
+```
+Capping pixel ratio at 1.5 provides crisp visuals on mobile screens while reducing fragment shader workload by over 50%.
+
+---
+
+## Phase-Specific Warnings & Roadmap Action Plan
+
+| Phase Focus | Critical Pitfalls to Avoid | Concrete Mitigation / Quality Gate |
+|---|---|---|
+| **Phase A: 3D Cosmic Warp Flight Transitions** | Concurrent WebGL context crash, GPU overdraw collapse, RAF leaks, premature unmount during Next.js navigation. | 1. Limit particles to $\le 2000$.<br>2. Clamp pixelRatio to 1.5.<br>3. Pause background canvas render loop.<br>4. Dispose geometries/materials/context on exit.<br>5. Prefetch destination route before warp launch.<br>6. Implement 1-click skip & Escape key handler. |
+| **Phase B: Procedural Web Audio Synthesis** | iOS Safari autoplay block, clicks/pops on gain ramp-down, ducking desync with background music. | 1. Synchronously resume AudioContext in user gesture callstack.<br>2. Use `linearRampToValueAtTime` over 30–50ms to zero; avoid raw `exponentialRampToValueAtTime(0)`.<br>3. Disconnect all nodes after playback.<br>4. Do not overwrite user-persisted music volume. |
+| **Phase C: Reduced-Motion & A11Y Compliance** | Vestibular motion sickness (WCAG 2.3.3), visual-only fallback failure. | 1. Detect `useReducedMotion()`.<br>2. When true, bypass Three.js warp completely; use instant 300ms cross-fade.<br>3. Provide ARIA live status announcements. |
+| **Phase D: Inner Planets Tahun 3 Curriculum** (Bulan, Marikh, Zuhrah, Utarid) | Prohibited vocabulary rejection (`scripts/check-ms-vocabulary.js`), stage count mismatch. | 1. Strictly verify no `bodil`, `bedtime`, `superhero`, bare `level`, or English residuals.<br>2. Maintain canonical 7-stage structure per level in BM & EN.<br>3. Run `npm run check:vocab` locally. |
+| **Phase E: Outer Planets Tahun 3 Curriculum** (Musytari, Zuhal, Uranus, Neptun) | Indonesian loanword contamination, syllabus complexity drift. | 1. Align with MOE DSKP Tahun 3 for Sains, Sejarah, RBT, PSV.<br>2. Ensure age-appropriate vocabulary (9-year-olds).<br>3. Validate closure imports and bilingual integrity. |
+| **Phase F: Cartography Activation & Origin Routing** | Hard-coded Year-2 HUD badges, lost `?world=` origin query parameters on warp return. | 1. Generalize HUD year badges for Year 3.<br>2. Set `hasMission: true` for Feature 3 across all 8 planets in `planets.ts`.<br>3. Ensure `attachOriginToRoute` is preserved through warp transitions. |
+| **Phase G: Verification & Static Release Certification** | Test suite regressions, TypeScript/ESLint warnings, broken static export. | 1. Maintain 100% green tests across all 43 static level routes.<br>2. Verify `npm run verify`, `npm run check:closure`, and `npm run check:vocab`.<br>3. Certify clean `out/` export for GitHub Pages. |
+
+---
+
+## Sources & Evidence
+
+- **Three.js WebGL Guidelines:** Context Loss Handling & BufferGeometry Disposal (`three/src/renderers/WebGLRenderer.js`, Three.js documentation).
+- **Web Audio API Specification (W3C):** Autoplay Policy & AudioParam Automation (`linearRampToValueAtTime`, `setTargetAtTime`, avoiding discontinuous step artifacts).
+- **W3C WCAG 2.3.3 & 2.2.2:** Animation from Interactions, Vestibular Disorder Prevention, and prefers-reduced-motion media query standards.
+- **Next.js App Router Static Export:** Client-side route transitions, chunk prefetching, and component lifecycle unmount patterns in `output: 'export'`.
+- **Sekolah Prompt-Fu Codebase References:**
+  - `scripts/check-ms-vocabulary.js`: Strict Bahasa Melayu vocabulary scanner.
+  - `src/components/kids/planets/planetary-canvas.tsx`: SSR-safe Three.js canvas & WebGL disposal.
+  - `src/components/kids/layout/background-music.tsx`: Music ducking and user gesture unlock patterns.
+  - `src/hooks/use-reduced-motion.ts`: Media query hook for vestibular compliance.
+  - `src/lib/kids/lesson-origin.ts`: Closed allowlist origin tracking contract.

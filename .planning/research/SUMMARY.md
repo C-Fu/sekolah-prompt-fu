@@ -1,167 +1,255 @@
 # Project Research Summary
 
-**Project:** Sekolah Prompt-Fu (Learn Prompting for Kids), v1.3 refinement
-**Domain:** Bilingual static educational game UX, accessibility, and interaction polish
-**Researched:** 2026-11-09
-**Confidence:** HIGH for repository constraints and architecture; MEDIUM for UX recommendations pending child/device validation
+**Project:** Sekolah Prompt-Fu (Learn Prompting for Kids)  
+**Domain:** Gamified Educational Web App (Ages 7–12), 3D WebGL Transitions, Procedural Web Audio, Malaysian KSSR Semakan & KBAT Year 3 Curricula  
+**Researched:** 2026-11-22  
+**Confidence:** HIGH  
+
+---
 
 ## Executive Summary
 
-Sekolah Prompt-Fu is an existing bilingual (Bahasa Melayu/English), static-export Next.js learning game for primary-school students. This milestone should refine the shipped title → map/planet hub → lesson → completion journey, not redesign or expand it. Preserve the recognizable pixel-art rocket and planetary identity, current routes and curriculum, local progress, both entry paths, and GitHub Pages/no-backend deployment. The core UX objective is to make it easy for a child to tell where they are, what they can do next, and what happened after an action—with mobile/touch usability treated as a first-order constraint.
+Sekolah Prompt-Fu is a 100% static, client-side, bilingual (Bahasa Melayu and English) educational web platform designed to teach prompt engineering and AI literacy to primary school learners (Tahun 1–6) through the lens of the Malaysian KSSR Semakan curriculum. Milestone v1.7 expands the application along two synchronized axes: kinesthetic game-feel through a bidirectional 3D Three.js cosmic warp flight transition with procedural Web Audio sound synthesis, and pedagogical breadth through 8 new Tahun 3 (Year 3) interactive prompt lessons across all 8 celestial subject worlds, expanding the total playable curriculum from 35 to 43 levels.
 
-Keep the current Next.js/React/TypeScript/Tailwind, next-intl, Radix Slot, Three.js, and Vitest/Testing Library stack; research found no blocker that justifies a new dependency or architecture. Build a consistent, restrained control and status language around existing components, make recommended next actions clear without removing exploration, and provide semantic DOM alternatives for every meaningful WebGL action. Feedback should be quick and proportional, with the strongest celebration reserved for genuine completion and an equally understandable static outcome when motion or sound is unavailable.
+The recommended architectural approach achieves these cinematic enhancements with **zero new npm dependencies, zero bundled audio files (.mp3/.wav), and zero external video assets**. Hyperdrive starfield line streaks and relativistic camera FOV dilation are implemented directly using the project's existing Three.js (`^0.187.0`) installation with dynamic coordinate recycling inside an ephemeral `CosmicWarpOverlay`. All thruster roars, warp pitch sweeps, and arrival thuds are synthesized in real time via the native browser Web Audio API (`AudioContext`, `BiquadFilterNode`, and `GainNode`). This maintains the strict GitHub Pages static export footprint (`output: 'export'`) while guaranteeing instant loading across mobile devices and school Chromebooks.
 
-The main risks are mobile layouts that hide or undersize controls, visual spectacle that competes with learning, inaccessible or blocking animation, and accidental regressions to bilingual content, local progress, or static export. Mitigate them by designing and testing narrow screens first, keeping one prominent action per screen, using localized semantic controls and redundant status cues, honoring reduced motion across CSS and Three.js, preserving storage/route contracts, and certifying the built export. Desk research does not establish child comprehension or formal WCAG conformance; validate those claims through targeted manual checks and, if feasible, a consent-appropriate child/educator walkthrough.
+The critical risks for Milestone v1.7 lie at the intersection of mobile hardware constraints, browser autoplay policies, vestibular accessibility, and automated static validation. Mounting a full-screen WebGL warp canvas while the underlying planetary cartography canvas is rendering risks GPU context exhaustion (`webglcontextlost`) and browser tab crashes on iOS Safari. Furthermore, rapid radial starfield streaks can trigger vestibular vertigo or motion sickness unless bypassed via `prefers-reduced-motion` (WCAG 2.3.3) and accompanied by an instant 1-click skip button. On the curriculum side, new Malay lessons must comply with the canonical 7-stage interactive widget contract and pass the strict `check-ms-vocabulary.js` guard without prohibited loanwords. These risks are mitigated through strict WebGL teardown hooks, synchronous audio unlock on user gestures, and phased testing gates.
+
+---
 
 ## Key Findings
 
 ### Recommended Stack
 
-No stack changes or packages are recommended. Use the browser's layout, focus, pointer, media-query, and animation facilities plus the existing React/CSS/Three.js patterns. Keep browser-only APIs behind effects or event handlers so static prerendering remains deterministic; keep localized UI in the existing message bundles and progress in the existing localStorage contract.
+Milestone v1.7 introduces **zero new external dependencies**. All new capabilities leverage the project's existing runtime stack, native Web APIs, and established static MDX pipelines.
 
 **Core technologies:**
-- **Next.js 16 App Router + static export:** retain existing routes and GitHub Pages behavior; no server-only features.
-- **React 19 + TypeScript 5:** refine existing component boundaries and type new interaction state without adding a global state system.
-- **Tailwind CSS 4 + existing global CSS:** reuse and consolidate a small set of visual/focus/motion tokens; CSS transitions and keyframes are enough.
-- **Three.js 0.187:** retain the planetary scene as an enhancement, with semantic DOM controls authoritative and lifecycle/disposal intact.
-- **next-intl 4 + existing BM/EN bundles:** all changed labels, status messages, and accessible names must be translated in both locales.
-- **Vitest 2 + Testing Library 16:** extend current behavior tests; pair them with manual responsive, keyboard, reduced-motion, and visual checks.
-
-No critical new version requirement was identified. Existing static-export, import-closure, vocabulary, typecheck, test, and `npm run verify` gates remain release requirements.
+- **Next.js (`^16.0.10`):** Static application framework configured for GitHub Pages export (`output: 'export'`, `trailingSlash: true`, `images: { unoptimized: true }`). Pre-renders all 43 level routes at build time.
+- **React & React DOM (`19.2.0`):** Client-side reactive lifecycle management, automatic batching, and standard hooks (`useState`, `useEffect`, `useRef`, `useCallback`).
+- **Three.js (`^0.187.0`):** Starfield warp geometry (`THREE.BufferGeometry`, `THREE.LineSegments`), relativistic camera FOV dolly-zoom ($45^\circ \to 100^\circ$), and coordinate recycling without `@react-three/fiber` bloat.
+- **Web Audio API (Browser Native):** Procedural real-time synthesis of engine rumbles, warp charge sweeps, and hyperspace whooshes via `AudioContext`, `OscillatorNode`, `BiquadFilterNode`, and looping noise buffers (0 KB asset downloads).
+- **@next/mdx & @mdx-js/react (`^16.1.1` / `^3.1.1`):** Static compilation of bilingual MDX lesson files embedding interactive prompting widgets (`<Section>`, `<LevelComplete>`, `<WordPredictor>`, `<DragDropPrompt>`, `<MagicWords>`, `<PromptDoctor>`).
+- **Vitest (`^2.1.8`) & Testing Library (`^16.1.0`):** Unit and integration testing with hoisted mocks for WebGL canvases and Web Audio contexts.
 
 ### Expected Features
 
-Prioritize the existing journey and its affordances rather than creating a parallel tutorial or progression system. Keep Earth as the obvious learning start while retaining solar-system exploration as a clear alternative. When supported by the existing progress read model, make a returning learner's next incomplete lesson easy to resume.
+Milestone v1.7 delivers immersive spatial transitions paired with rigorous primary school prompt pedagogy.
 
 **Must have (table stakes):**
-- Clear current-location and primary next-action cues on title, map/planet hub, and lessons; preserve a meaningful back/return path and both existing entry routes (CLAR-01/03).
-- Concise, concrete, fully localized BM/EN instructions and accessible names with flexible wrapping (CLAR-02).
-- Mobile-first composition, unclipped copy/actions, comfortable touch targets (aim for 44–48 CSS px for primary controls where feasible), and usable map/planet/lesson controls at narrow and short-landscape sizes (A11Y-01/02).
-- Native semantic links/buttons, logical keyboard order, visible focus, understandable selected/completed states, and non-color-only status (A11Y-03/04).
-- Readable contrast on actual themed backgrounds; keep learning text readable rather than relying on pixel display typography for body copy (A11Y-04).
-- Immediate, proportional visual response for meaningful selection, answer, progress, and completion states; motion/audio must not block or be the sole signal (FEEL-01/03).
-- Reduced-motion behavior for decorative CSS and JS/Three.js animation, with success/progression still explicit and usable (FEEL-02/03).
-- A compact shared hierarchy for type, spacing, panels, buttons and states that retains planetary accents and pixel-art identity (VIS-01/02).
+- **Bidirectional 3D Cosmic Warp Overlay:** Fullscreen Three.js overlay component (`CosmicWarpOverlay`) connecting planetary cartography launches (`direction="departure"`) and mission orbital returns (`direction="arrival"`).
+- **1-Click Accessible Skip & Escape Key:** Immediate, high-contrast "Langkau / Skip" button ($\ge 44 \times 44\text{px}$) visible at $t=0$, instantly aborting cutscenes and completing route navigation.
+- **WCAG 2.2 / SC 2.3.3 Reduced-Motion Instant Jump:** Complete bypass of 3D starfield canvas and frequency sweeps when `prefers-reduced-motion` is active, utilizing a subtle 150–300ms opacity crossfade.
+- **Procedural Web Audio SFX (Zero Bandwidth):** Dynamic engine rumble, rising warp charge, and arrival thump synthesized in real time with zero static audio files.
+- **Audio Priority & Speech Coordination:** Enforcing the single-audio rule (Decision D-07): immediately cancelling active TTS speech and ducking background music to 20% during warp flight.
+- **KSSR Tahun 3 Inner Planets (4 Lessons):** Authoring 4 bilingual lessons (BM & EN) across 7 canonical stages for Moon (BM: Imbuhan & Kata Hubung), Mars (English: 5W1H & Past Simple), Venus (Matematik: Operasi & Bajet), and Mercury (Pendidikan Moral: Prihatin Komuniti).
+- **KSSR Tahun 3 Outer Planets (4 Lessons):** Authoring 4 bilingual lessons (BM & EN) across 7 canonical stages for Jupiter (Sains: Haiwan & Gigi), Saturn (Sejarah: Warisan Setempat), Uranus (RBT: Algoritma & Kod), and Neptune (PSV: Media Campuran).
+- **Planetary HUD Feature 3 Activation:** Unlocking Feature 3 (`hasMission: true`, valid `missionSlug`) and displaying the dynamic Tahun 3 badge across all 8 celestial worlds in `planetary-hud.tsx`.
+- **Level Registry & Static Route Scaling:** Registering levels 6.3–13.3 across `levels.ts`, `level-content.ts`, and `section-titles.ts`, expanding total playable levels from 35 to 43.
+- **100% Static Export & Release Certification:** Maintaining clean `out/` build, passing `check:closure`, `check:vocab`, and all automated test suites.
 
 **Should have (differentiators):**
-- A conditional “Continue learning” recommendation derived from existing local progress, with explore as the secondary choice; define first-use, all-complete, and stale-storage behavior before adding it.
-- Brief, localized Peromfu orientation/success cues or contextual hints only where an observed affordance needs explanation; keep them dismissible, concise, and non-blocking.
-- A labeled, tappable/list alternative to 3D discovery so planet and feature selection does not depend on orbit, drag, or WebGL.
-- More legible available/started/completed/capstone status using the existing curriculum/progress rules; do not introduce new locks or gates.
-- Optional “saved on this device” reassurance if persistence messaging is touched; do not imply cloud sync.
+- **Destination Accent-Tinted Hyperspace:** Blending starfield streak particle vertex colors toward the target planet's signature palette (e.g. crimson for Mars, golden amber for Saturn, azure for Neptune).
+- **Dual Choreography:** Departure accelerates forward from rest into hyperspace; arrival starts at hyperdrive velocity and eases into gentle orbit.
+- **Authentic KSSR Year 3 KBAT Framing:** Framing prompt construction around Malaysian Higher Order Thinking Skills (multi-step problem solving, role-play constraints, debugging vague instructions).
+- **Peromfu Flight Reactions:** Lightweight pixel-art astronaut sprite reaction bubble during warp sequences.
 
-**Defer (v2+ or out of scope):**
-- Rebrand, route/curriculum redesign, new worlds/lessons/subjects, mandatory long onboarding, or parent dashboard.
-- XP, streaks, inventory, leaderboards, penalties, or other new progression economy.
-- Accounts, cloud saves, multiplayer, live LLM/API calls, server/database features.
-- Large/frequent shake, flashing, autoplay sound, persistent particles, or animation packages.
-- In-app text-size controls unless future user testing establishes a need beyond browser zoom (A11Y-05 is deferred).
-- Claims of formal WCAG conformance based only on desk research or automated checks.
+**Defer (v2+ / anti-features):**
+- *Pre-rendered MP4/WebM video cutscenes* (prohibited: bloats repository by 20–50 MB and risks mobile stutter).
+- *Static MP3/WAV audio files for SFX* (prohibited: adds bandwidth overhead and HTTP fetch latency).
+- *Unskippable cutscenes or forced delays* (prohibited: frustrates learners and violates educational UX best practices).
+- *Live backend LLM API calls* (prohibited: breaks 100% static GitHub Pages export and incurs API costs).
 
 ### Architecture Approach
 
-Keep the current App Router routes and route-level experiences separate, sharing only small visual/accessibility primitives where repetition warrants them. Preserve one owner for each ephemeral selection/lesson state and keep the existing progress domain as the sole durable authority. Treat browser storage/media preferences as client boundaries, preserve stable static markup, and keep all user-facing additions in the canonical locale bundles. Feedback consumes successful semantic state transitions; it must not duplicate domain writes or make effects the source of progress. The planetary canvas remains a visual enhancement with equivalent semantic controls and usable behavior if WebGL fails.
+The architecture adheres to the north star of **zero-runtime-overhead static generation with ephemeral, accessible visual enhancements**. The 3D warp transition is an ephemeral React overlay rendered in a fixed portal that unmounts cleanly and disposes of all GPU buffers upon completion. Procedural Web Audio operates through a lazily initialized singleton audio context, coordinating with existing speech and background music providers.
+
+```mermaid
+flowchart TD
+    subgraph Hub ["Planetary Explorer (/planets)"]
+        PE[PlanetaryExplorer] --> PC[PlanetaryCanvas - Three.js Globe]
+        PE --> PH[PlanetaryHud - Telemetry & Missions]
+        PH --> |Launch Feature 3| CWO1[CosmicWarpOverlay - Departure]
+    end
+
+    subgraph AudioEngine ["Unified Audio Coordination"]
+        MP[MusicProvider - HTMLAudioElement]
+        SP[SpeechProvider - Web Speech API]
+        SND[Sound Engine - Web Audio API sound.ts]
+        CWO1 -.-> |1. Cancel Speech| SP
+        CWO1 -.-> |2. Duck Music to 20%| MP
+        CWO1 -.-> |3. Play Procedural Warp SFX| SND
+    end
+
+    subgraph StaticRouting ["Static Navigation & Registry"]
+        CWO1 --> |Complete / Skip| Router[Next.js Router Push]
+        Router --> |?origin=planets&world=slug| LCW[LevelContentWrapper]
+        LCW --> LCT[level-content.ts - Bounded Loader Map]
+        LCT --> MDX[43 Compiled MDX Levels - BM / EN]
+        LCW --> LCOMP[LevelComplete - Stage 7 Celebration]
+        LCOMP --> |Return to Orbit| CWO2[CosmicWarpOverlay - Arrival]
+        CWO2 --> PE
+    end
+```
 
 **Major components:**
-1. **Title (`KidsHomeContent`) and shared shell (`KidsHeader`, settings):** explain the start/explore choices, location, locale, and consistent primary/secondary control hierarchy.
-2. **Earth map (`ProgressMap` and map nodes):** derive progress from existing level/progress helpers; keep scrolling, node selection, state, and return navigation discoverable by touch and keyboard.
-3. **Planetary experience (`PlanetaryExplorer`, `PlanetaryCanvas`, `PlanetaryHud`):** explorer owns mode/selection; canvas handles rendering and lifecycle; localized HTML selectors/actions remain the reliable interaction path.
-4. **Lesson and completion (`LevelProvider`, MDX widgets, `LevelComplete`/rocket overlay):** retain section/completion contracts and existing idempotent progress writes; attach feedback only to successful actions.
-5. **Shared styles, locale messages, and progress helpers:** centralize small repeated tokens/motion policy, keep `messages/en` and `messages/ms` in sync, and avoid a new design framework or duplicated state store.
+1. **`CosmicWarpOverlay` (`src/components/kids/transitions/cosmic-warp-overlay.tsx`):** Self-contained Three.js starfield warp cutscene handling particle coordinate advancement, camera FOV dilation, destination tinting, 1-click skip, and reduced-motion bypass.
+2. **`ProceduralSoundEngine` (`src/lib/kids/sound.ts`):** Zero-bandwidth Web Audio synthesizer creating dual-oscillator pitch glides, Brownian noise thruster rumbles, and resonant bandpass filter sweeps.
+3. **`PlanetaryHud` & `PlanetaryExplorer`:** Telemetry HUD activating Feature 3 on all 8 celestial bodies, rendering generalized `year-3-badge` indicators, and triggering departure warp transitions.
+4. **Static Content Scaling Pipeline (`levels.ts`, `level-content.ts`, `section-titles.ts`):** Bounded static MDX registry scaling the curriculum from 35 to 43 playable levels across 8 celestial worlds in both `ms` and `en`.
+5. **`LevelComplete` & Origin Routing:** Celebratory stage component providing return warp flight back to planetary orbit while preserving `?origin=planets&world=[slug]` query parameters.
+
+**Key patterns to follow:**
+- *Ephemeral Overlay with Strict GPU Disposal:* Conditionally mount warp canvas only during transition; cancel RAF, dispose geometries/materials, and call `renderer.forceContextLoss()` upon exit to prevent mobile WebGL crashes.
+- *Audio Priority Ducking via React Ref Coordination:* Synchronously cancel active speech synthesis, duck background music to 20%, ramp procedural SFX, and safely restore music volume via RAII cleanup hooks.
+- *Closed-Registry Static MDX Code Splitting:* Maintain explicit, bounded `import()` maps in `level-content.ts` to ensure clean Turbopack chunking and zero static export leakage.
+- *WCAG 2.3.3 Reduced Motion Fast Path:* Check `useReducedMotion()` at mount; if active, bypass WebGL canvas and sound sweeps entirely, substituting an instantaneous clean route push.
 
 ### Critical Pitfalls
 
-1. **Desktop-first polish breaks the phone learning path** — compose narrow-first; maintain large separated targets, reachable actions, natural scrolling, map discoverability, and portrait/landscape/zoom checks.
-2. **Spectacle and density obscure the next action** — keep a stable journey vocabulary, one visually dominant primary action, concise instructions, and exploration as a secondary choice; validate with actual learners if possible.
-3. **Feedback traps or blocks learners** — make routine feedback additive and non-blocking; keep continue/retry usable; ensure any necessary dialog has complete focus/exit behavior and never delay durable progress until animation ends.
-4. **Theme, sound, or motion becomes the only source of information** — test contrast on real composited planetary surfaces; use text/icon/shape in addition to color; honor reduced motion in both CSS and Three.js; retain sound-independent static outcomes.
-5. **Refinement regresses brand, bilingual behavior, saved progress, or static export** — preserve identity/routes/storage contracts, avoid browser APIs during render, test saved-state reload and both locales, and inspect fresh `out/` output with the existing verification gates.
+1. **Concurrent WebGL Context Exhaustion & Mobile Crash:** Mounting a second full-screen WebGL canvas while `PlanetaryExplorer` is actively rendering orbit loops triggers `webglcontextlost` or kills Safari tabs on iOS.  
+   *Prevention:* Pause background canvas animation loops prior to warp launch; enforce strict WebGL renderer and buffer disposal immediately upon warp conclusion or skip.
+2. **Mobile GPU Overdraw Catastrophe in Radial Starfield Warp:** Stacking thousands of semi-transparent additive particles converging at screen center collapses mobile fill-rate from 60 FPS to 10 FPS.  
+   *Prevention:* Cap particle count to $\le 2,000$; clamp `devicePixelRatio` to $\le 1.5$; pre-allocate single `BufferGeometry`; disable depth write/test.
+3. **iOS Safari Web Audio Autoplay Policy & Asynchronous Unlock Trap:** Safari blocks audio contexts not resumed synchronously within a user gesture call stack, causing dead silence or navigation hangs if awaited asynchronously.  
+   *Prevention:* Call `soundEngine.ctx.resume()` synchronously inside the button click handler before any `await` or timer; keep audio playback non-blocking (fire-and-forget).
+4. **Navigation Race Conditions & Premature Component Unmount in Static Export:** Next.js static router transitions can unmount the outgoing page mid-animation or freeze on black screens if assets stall.  
+   *Prevention:* Prefetch destination route when opening HUD; use two-phase timed sequence (warp reaches peak velocity at $T=1.0\text{s}$, initiates `router.push`, with hard timeout fallback at $T=2.0\text{s}$); make Skip button idempotent with `isNavigating` guard.
+5. **WCAG 2.3.3 Vestibular Motion Sickness & Reduced-Motion Failure:** Rapid radial star streaks and camera FOV warping trigger vertigo and migraines in vestibular-sensitive kids.  
+   *Prevention:* Query `useReducedMotion()`; if enabled, bypass 3D canvas and audio whooshes completely; always provide persistent $\ge 44 \times 44\text{px}$ Skip button and Escape key handler.
+6. **Malay Vocabulary Guard Rejection (`scripts/check-ms-vocabulary.js`):** Accidental inclusion of prohibited terms (`bodil`, `bedtime`, `superhero`, bare `level`, or English residuals) fails CI.  
+   *Prevention:* Pre-validate all 8 Malay MDX files with `npm run check:vocab`; enforce authentic KSSR terminology (`Tahap`, `Adiwira`, `Prompt/Arahan`).
+7. **HUD Year-2 Hardcoding Breaking Year-3 Badges:** `planetary-hud.tsx` currently hardcodes checks for `year === 2`, which would render Feature 3 with default styling and break test selectors.  
+   *Prevention:* Generalize badge rendering to dynamically support `feat.year` and render `data-testid="year-3-badge"`.
+
+---
 
 ## Implications for Roadmap
 
-Plan a small refinement sequence with explicit cross-screen acceptance; do not make this a simultaneous redesign. The following are roadmap starting points, not a mandate for a particular phase count.
+Based on research findings, technical dependencies, and risk mitigation profiles, Milestone v1.7 is structured into **5 sequential execution phases**:
 
-### Phase 1: Shared interaction language and journey clarity
-**Rationale:** Decide location, primary action, return path, control hierarchy, and reusable states before applying motion or screen-specific polish. This resolves the central “where am I / what next?” problem and establishes visual/accessibility foundations.
-**Delivers:** Brief flow inventory and preserved brand anchors; shared type/spacing/button/focus/status conventions; clearer title and map entry/resume/explore hierarchy; localized labels and tested back/continue behavior. A resume CTA is conditional on authoritative existing progress only.
-**Addresses:** CLAR-01, CLAR-02, CLAR-03, VIS-01/02; foundational portions of A11Y-02/03.
-**Avoids:** Competing title actions, rebrand drift, new progression state, unlabeled icons, and accidental route/progress changes.
+### Phase 35: 3D Cosmic Warp Flight Engine & Procedural Web Audio
+**Rationale:** The core technical risk of Milestone v1.7 is WebGL context management, mobile GPU fill-rate, and Web Audio autoplay synchronization. Establishing the transition engine and audio synthesizer first provides an isolated, fully testable foundation before integrating curriculum routes and cartography triggers.  
+**Delivers:**
+- `src/lib/kids/sound.ts`: Procedural Web Audio synthesizer (engine rumble, warp pitch sweep, arrival thump, volume ramp-down).
+- `src/components/kids/transitions/cosmic-warp-overlay.tsx`: Fullscreen Three.js starfield warp transition overlay with bidirectional choreography (`departure` / `arrival`), destination palette tinting, 1-click skip, Escape key binding, and `useReducedMotion()` bypass.
+- Comprehensive unit tests mocking `AudioContext` and WebGL canvas lifecycles, verifying memory disposal and reduced-motion shortcuts.  
+**Addresses:** Bidirectional 3D Cosmic Warp Overlay, 1-Click Accessible Skip Control, WCAG 2.2 Reduced-Motion Instant Jump, Procedural Web Audio SFX, Audio Priority Coordination.  
+**Avoids:** Pitfalls 1 (WebGL context crash), 2 (GPU overdraw), 3 (iOS autoplay lock), 5 (vestibular triggers), 6 (audio clicks/pops).
 
-### Phase 2: Mobile-first responsive and accessible core screens
-**Rationale:** Mobile is an explicit priority, and shared patterns should be proven on DOM-first surfaces before tackling canvas-specific complexity. Verify translated content and target bounds, not just desktop screenshots or icon size.
-**Delivers:** Narrow-phone-first title, map, and lesson-control layouts; touch target/spacing improvements; keyboard/focus and redundant progress states; flexible BM/EN text; then a planetary hub/HUD pass with labeled selector/list alternatives, reachable mission controls, and WebGL fallback parity. Include short landscape, zoom, and scroll behavior.
-**Uses:** Existing Tailwind/CSS, semantic native controls, next-intl, `ProgressMap`, `PlanetaryHud` and existing canvas callback/lifecycle boundaries.
-**Addresses:** A11Y-01 through A11Y-04, CLAR-02/03, and VIS-01.
-**Avoids:** Tiny pins/dots, hover/drag-only operation, clipped BM strings, color-only states, hidden map controls, fixed HUDs that obscure actions, and making WebGL the sole navigation surface.
+### Phase 36: Inner Planets Tahun 3 Curricula Authoring
+**Rationale:** Authoring the first batch of 4 Year 3 lessons for the inner celestial bodies (Moon, Mars, Venus, Mercury) establishes the pedagogical benchmarks, KSSR Year 3 vocabulary compliance, and 7-stage interactive prompt widget conventions.  
+**Delivers:**
+- 4 bilingual lesson pairs (8 MDX files total in `src/content/kids/ms/` and `src/content/kids/en/`) across 7 canonical stages:
+  1. Moon (Bulan) 6.3: `6-3-bm-imbuhan-dan-cerita` (Bahasa Melayu: Imbuhan & Kata Hubung)
+  2. Mars (Marikh) 7.3: `7-3-english-past-adventures` (English: Past Simple & Sequencing)
+  3. Venus (Zuhrah) 8.3: `8-3-matematik-darab-dan-bajet` (Matematik: Operasi Darab & Bajet < RM10,000)
+  4. Mercury (Utarid) 9.3: `9-3-moral-prihatin-komuniti` (Pendidikan Moral: Prihatin Komuniti Sekolah)
+- Stage structural validation tests verifying widget hierarchy and interactive completion contracts.  
+**Addresses:** KSSR Tahun 3 Inner Planets (4 Lessons), Authentic KSSR Year 3 KBAT Framing, 7 Canonical Stages Architecture.  
+**Avoids:** Pitfalls 8 (Malay vocabulary guard rejection), 9 (cognitive complexity skew).
 
-### Phase 3: Proportional game feel and reduced-motion-safe feedback
-**Rationale:** Add feedback only after action/state semantics and reachable controls are clear; otherwise animation can conceal rather than clarify behavior.
-**Delivers:** Small/medium/major feedback tiers for successful selection, answer/progress, and meaningful completion; quick visual acknowledgments and optional restrained sound; system reduced-motion handling across authored CSS and relevant JS/Three.js motion; immediate static equivalents and non-blocking completion/rocket behavior.
-**Uses:** Existing CSS and `requestAnimationFrame` lifecycle; existing audio preference and completion/progress events; no animation package or new durable game mechanics.
-**Addresses:** FEEL-01 through FEEL-03; supports CLAR-01 and A11Y-04.
-**Avoids:** Animation-only success, excessive announcements, repeated large celebrations, focus/input traps, double completion, and waiting on CSS animation events to advance.
+### Phase 37: Outer Planets Tahun 3 Curricula Authoring
+**Rationale:** With inner planet conventions proven, authoring the outer celestial bodies (Jupiter, Saturn, Uranus, Neptune) extends prompt learning to specialized STEM, humanities, and arts domains (Sains, Sejarah, RBT, PSV).  
+**Delivers:**
+- 4 bilingual lesson pairs (8 MDX files total in `src/content/kids/ms/` and `src/content/kids/en/`) across 7 canonical stages:
+  1. Jupiter (Musytari) 10.3: `10-3-sains-haiwan-dan-gigi` (Sains: Tabiat Pemakanan Haiwan & Struktur Gigi)
+  2. Saturn (Zuhal) 11.3: `11-3-sejarah-kawasan-setempat` (Sejarah: Warisan Setempat & Tokoh Pemimpin)
+  3. Uranus 12.3: `12-3-rbt-algoritma-dan-kod` (RBT: Algoritma, Carta Alir & Nyahpepijat Prompt)
+  4. Neptune (Neptun) 13.3: `13-3-psv-media-campuran-montaj` (PSV: Media Campuran, Kolaj & Montaj)
+- Complete bilingual content symmetry with zero untranslated English or Indonesian loanword residuals.  
+**Addresses:** KSSR Tahun 3 Outer Planets (4 Lessons), Authentic KSSR Year 3 KBAT Framing.  
+**Avoids:** Pitfalls 8 (Malay vocabulary guard rejection), 9 (cognitive complexity skew).
 
-### Phase 4: Cross-screen visual audit and release certification
-**Rationale:** Shared refinement can still diverge across themed surfaces and can regress routes, localization, or saved data; finish with a concrete matrix rather than accepting a polished single screenshot.
-**Delivers:** Before/after review at mobile and desktop for title, `/map`, `/planets`, representative lessons and completion; BM/EN, keyboard, touch, reduced-motion, muted, WebGL-unavailable, saved-progress/reload, 320/375px, landscape and zoom checks; tests and fresh static export certification.
-**Addresses:** VIS-01/02 and all v1.3 requirements as integrated acceptance.
-**Avoids:** Theme-specific contrast failures, unintended horizontal overflow, altered progress semantics, missing lesson routes/assets, locale gaps, and unsupported accessibility/conformance claims.
+### Phase 38: Planetary HUD Feature 3 Activation, Level Registry & Origin Routing
+**Rationale:** Once all 8 Year 3 lessons exist and the warp transition is proven, this phase wires them together: activating Feature 3 on all 8 celestial bodies in cartography, registering routes in static lookup tables, connecting bidirectional origin parameters, and embedding warp cutscenes into launch and return flows.  
+**Delivers:**
+- `src/lib/kids/planets.ts`: Activate Feature 3 across all 8 planets (`hasMission: true`, valid `missionSlug`).
+- `src/components/kids/planets/planetary-hud.tsx`: Refactor year badge rendering for dynamic `year-3-badge`, connect "Mula Misi" launch trigger to warp cutscene.
+- `src/lib/kids/levels.ts`, `level-content.ts`, `section-titles.ts`: Register levels 6.3–13.3, scaling total levels from 35 to 43 with static MDX chunk splitting and bilingual section title registries.
+- Bidirectional origin tracking wiring in `planetary-explorer.tsx` and `level-content-wrapper.tsx` (`?origin=planets&world=[slug]`), enabling orbital return warp flights.  
+**Addresses:** Planetary HUD Feature 3 Activation, Level Registry & Static Routing Scaling, Dual Departure/Arrival Choreography, Origin Vector Preservation.  
+**Avoids:** Pitfalls 4 (navigation race condition), 7 (ducking state desync), 11 (HUD year-2 hardcoding).
+
+### Phase 39: Milestone v1.7 Verification & Static Release Certification
+**Rationale:** The final milestone phase conducts end-to-end quality gate audits, cross-browser verification, accessibility compliance testing, and 100% static export release certification.  
+**Delivers:**
+- Full test suite execution (expanding from 494 to ~550+ green tests).
+- Automated vocabulary scanner audit: `npm run check:vocab` passing cleanly across all 43 Malay MDX files with 0 offenders.
+- Import closure audit: `npm run check:closure` passing cleanly with 0 missing modules or untraced dependencies.
+- Production build certification: `npm run build` (`output: 'export'`) emitting all 51 static HTML pages (including all 43 level routes in `out/level/*/index.html`).
+- Rerunnable verification script (`scripts/verify-project.js`) updated and asserting Year 3 level integrity.  
+**Addresses:** 100% Static Export & Quality Certification.  
+**Avoids:** All critical, moderate, and minor pitfalls.
+
+---
 
 ### Phase Ordering Rationale
 
-- Establish a coherent location/action/state vocabulary before responsive implementation or feedback, so polish reinforces a known journey rather than adding competing signals.
-- Start mobile/accessibility validation on title/map/lesson DOM controls, then apply proven patterns to the more complex Three.js HUD; keep the canvas callback boundary and semantic controls authoritative.
-- Tie feedback to successful domain transitions and existing progress state; completion must persist independently of animation and remain idempotent on rerender/replay.
-- Keep the final visual and technical audit separate enough to catch cross-route/locale regressions, while adding focused tests alongside each changed interaction.
-- Preserve all current routes, curriculum and static deployment constraints throughout; no phase needs a server, state-library migration, or new dependency.
+1. **Dependency Progression:**
+   - The warp transition overlay and Web Audio engine (Phase 35) are completely self-contained components that can be built and tested in isolation without depending on newly authored curriculum content.
+   - Curriculum authoring (Phases 36 and 37) produces the MDX files and stage content required for route registration. Dividing into Inner (Phase 36) and Outer (Phase 37) planets keeps review scopes manageable and prevents content drift.
+   - Integration (Phase 38) depends strictly on both Phase 35 (the warp overlay component) and Phases 36–37 (the 8 new level slugs and MDX files).
+   - Certification (Phase 39) executes only after all code, routes, and content are fully merged and wired.
+2. **Pitfall Prevention Flow:**
+   - Addressing WebGL disposal and Web Audio autoplay first (Phase 35) ensures that UI integration in Phase 38 cannot introduce regressions or crashes.
+   - Enforcing vocabulary and canonical 7-stage structural tests during Phases 36 and 37 ensures that Phase 39 static export and closure checks succeed on the first pass.
+
+---
 
 ### Research Flags
 
-Phases likely needing deeper research during planning:
-- **Phase 2 (planetary hub/mobile accessibility):** inspect actual HUD/map behavior at narrow portrait and short landscape sizes; test touch-vs-drag selection, focus order, WebGL fallback, and translated labels. Desk research cannot settle the correct composition.
-- **Phase 3 (motion and completion/rocket flow):** verify the current animation-driven transitions and modal semantics in the implementation; specifically ensure removing/skipping animation cannot strand progression or cause duplicate launch/completion.
-- **Phase 4 (acceptance/validation):** decide whether a child/educator walkthrough is feasible and appropriate, and specify the viewport/device/browser matrix. Formal conformance scope has not been set.
+**Phases likely needing deeper research during planning:**
+- **Phase 35 (Warp Engine & Web Audio):** Needs careful attention to iOS Safari user gesture call stack requirements for synchronous `audioCtx.resume()`, smooth gain ramp-down formulas to avoid speaker pops, and Three.js buffer attribute recycling without garbage collection thrashing.
 
-Phases with standard patterns (skip research-phase unless code inspection surfaces a blocker):
-- **Phase 1 (shared controls/title/map clarity):** established semantic React controls, existing translations and CSS patterns; validate against current components and flow rather than researching new technology.
-- **Static/export regression checks in Phase 4:** existing scripts and project contract already define the gate; run them against a fresh build.
+**Phases with standard, established patterns (skip research-phase):**
+- **Phase 36 (Inner Planets Curricula):** Follows the battle-tested 7-stage interactive prompt lesson template from Phases 31 and 32.
+- **Phase 37 (Outer Planets Curricula):** Replicates established MDX authoring and bilingual parity patterns.
+- **Phase 38 (Cartography Activation & Routing):** Follows the exact registry scaling patterns established in Phase 33 (`planets.ts`, `levels.ts`, `level-content.ts`, `section-titles.ts`).
+- **Phase 39 (Static Release Certification):** Leverages existing CI scripts (`check:vocab`, `check:closure`, `verify-project.js`).
+
+---
 
 ## Confidence Assessment
 
 | Area | Confidence | Notes |
-|------|------------|-------|
-| Stack | HIGH | Repository/package/config inspection confirms current versions and static-export constraints; no package additions are justified. External browser/WCAG references are official but agent source classifiers marked several LOW, so recommendations are corroborated by project patterns. |
-| Features | HIGH for scope; MEDIUM for UX outcomes | Features map directly to PROJECT.md/REQUIREMENTS.md and inspected screens. Accessibility guidance is supported by W3C/web.dev/game-accessibility sources; there has been no child usability research. |
-| Architecture | HIGH | Current route/component/state boundaries and tests were inspected; proposed refinement keeps these boundaries. External accessibility guidance is MEDIUM and does not prove conformance. |
-| Pitfalls | MEDIUM | Project-specific risks are grounded in source and deployment contracts; generic child usability/performance impact is plausible but not validated through observation or device profiling. |
+|------|:----------:|-------|
+| **Stack** | HIGH | Zero new npm dependencies required. Three.js `^0.187.0`, React `19.2.0`, Next.js `^16.0.10`, and browser-native Web Audio API are verified in the codebase. |
+| **Features** | HIGH | Full feature requirements for warp transitions, accessibility skip controls, and KSSR Tahun 3 curriculum mapping are thoroughly detailed and aligned with prior milestones. |
+| **Architecture** | HIGH | Component boundaries, data flow, audio coordination matrix, and closed MDX import registries are concrete and verified against existing codebase patterns. |
+| **Pitfalls** | HIGH | WebGL context loss, mobile GPU overdraw, iOS Safari autoplay policies, vestibular motion guidelines (WCAG 2.3.3), and Malay vocabulary guard rules are thoroughly identified with code-level prevention strategies. |
 
-**Overall confidence:** HIGH for what to preserve and the safe technical approach; MEDIUM for whether the proposed interaction hierarchy is understood by the target age group until validated with children.
+**Overall confidence:** **HIGH**
+
+---
 
 ### Gaps to Address
 
-- **Child comprehension is untested:** If participant access and appropriate consent are feasible, test whether primary-school learners can start, locate themselves, choose, resume, and understand success without adult prompting. This is deferred requirement CLAR-04; do not claim usability validation if it is not done.
-- **No fixed viewport/device support matrix:** Planning should name representative real devices/browsers or emulation and explicitly include 320/375px widths, touch, landscape, zoom/text enlargement, and both BM/EN strings.
-- **WCAG conformance target is unspecified:** Translate relevant criteria into concrete checks; do not claim full conformance based on this research. Manually verify contrast, keyboard/focus, modal behavior, and screen-reader status alongside automated tests.
-- **Current modal/rocket and media preference behavior needs code-level confirmation:** Validate focus entry/exit, skip/reduced-motion progression, sound preference continuity, announcement frequency, and animation cleanup while planning/executing affected work.
-- **Resume/progress edge cases:** If a continue recommendation is selected, define empty, all-complete, malformed/stale storage and route/locale switching behavior without changing existing local progress schema.
-- **Mobile performance is not benchmarked:** Profile the existing Three.js experience on a modest mobile device before adding visual effects; do not infer performance solely from source-level lifecycle safeguards.
+- **Synthesizer Tuning Across Devices:** Procedural oscillator frequencies and filter cutoffs (lowpass $80\text{ Hz} \to 880\text{ Hz}$, noise sweeps) should be validated on both low-end mobile speakers and headphones during Phase 35 to ensure audio warmth without clipping or distortion.
+- **Warp Duration vs User Flow:** Default transition duration is set to 1.8 seconds. Usability testing during Phase 38 should verify that 1.8 seconds feels cinematic yet brisk, and that the Skip button responds with sub-50ms latency.
+- **Tahun 3 DSKP Specificity:** Ensure specific Year 3 KSSR learning standards (e.g. DSKP BM 3.2.1, Matematik 3.1.1) are accurately reflected in the prompt challenges of Phases 36 and 37.
+
+---
 
 ## Sources
 
 ### Primary (HIGH confidence)
-- `.planning/PROJECT.md` and `.planning/REQUIREMENTS.md` — v1.3 goals, validated product constraints, explicit requirements, deferred/out-of-scope items.
-- `.planning/research/STACK.md`, `FEATURES.md`, `ARCHITECTURE.md`, and `PITFALLS.md` — detailed stack, feature, boundary, risk, and verification research synthesized here.
-- Repository files identified by the research: `package.json`, `next.config.ts`, `src/app/globals.css`, existing title/header/map/planetary HUD/canvas/lesson/rocket/progress components, locale messages, current tests, and `scripts/verify-project.js` — current implementation and static-export baseline.
+- **Repository Codebase:**
+  - `package.json` — Verified Three.js `^0.187.0`, Next.js `^16.0.10`, React `19.2.0`.
+  - `src/lib/kids/planets.ts` — Verified 8 celestial worlds, Feature 3 coordinates, and telemetry metadata.
+  - `src/lib/kids/levels.ts` & `src/lib/kids/level-content.ts` — Verified 35 level registry and lazy MDX loader contracts.
+  - `src/components/kids/planets/planetary-canvas.tsx` — Validated WebGL disposal and SSR hydration patterns.
+  - `src/components/kids/layout/background-music.tsx` & `src/lib/kids/speech.ts` — Verified audio ducking (20%) and TTS single-audio protocol (D-07).
+  - `src/hooks/use-reduced-motion.ts` — Verified OS vestibular media query hook.
+  - `scripts/check-ms-vocabulary.js` — Verified prohibited vocabulary guard.
+- **W3C Standards:**
+  - W3C Web Audio API Specification (AudioContext, BiquadFilterNode, OscillatorNode, linearRampToValueAtTime).
+  - W3C Web Content Accessibility Guidelines (WCAG) 2.2 — Success Criterion 2.3.3 (Animation from Interactions).
 
 ### Secondary (MEDIUM confidence)
-- Next.js static export guide: https://nextjs.org/docs/app/guides/static-exports — static route output and server/browser API constraints.
-- React “Synchronizing with Effects”: https://react.dev/learn/synchronizing-with-effects — browser synchronization and lifecycle cleanup patterns.
-- W3C WCAG 2.2 Understanding: target size, contrast, and animation from interactions: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html ; https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html ; https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html — normative criteria/guidance context; cited criteria are not a conformance declaration.
-- W3C cognitive accessibility material: https://www.w3.org/WAI/cognitive/ and https://www.w3.org/TR/coga-usable/ — clear instructions, predictability, and recoverable interaction guidance.
-- web.dev, “Accessible tap targets”: https://web.dev/articles/accessible-tap-targets — practical larger-target and spacing advice, used as guidance rather than a normative WCAG floor.
-- Game Accessibility Guidelines, full list: https://gameaccessibilityguidelines.com/full-list/ — supplementary game-specific accessibility checklist, not a conformance standard.
-- MDN `prefers-reduced-motion`, `requestAnimationFrame`, and `visibilitychange` documentation — native motion preference and animation lifecycle recommendations as referenced in STACK.md.
+- **Three.js Core Guidelines:** BufferGeometry allocation, LineSegments coordinate advancement, and WebGLRenderer context disposal best practices.
+- **Kementerian Pendidikan Malaysia (KPM):** Dokumen Standard Kurikulum dan Pentaksiran (DSKP) KSSR Semakan Tahun 3 for Bahasa Melayu, English CEFR, Matematik, Pendidikan Moral, Sains, Sejarah, RBT, and PSV.
+- **Bahagian Pembangunan Kurikulum KPM:** Kemahiran Berfikir Aras Tinggi (KBAT) Panduan Aplikasi di Sekolah Rendah.
 
 ---
-*Research completed: 2026-11-09*
+*Research completed: 2026-11-22*  
 *Ready for roadmap: yes*
