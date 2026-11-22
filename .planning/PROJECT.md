@@ -45,9 +45,9 @@ The application is built 100% static (`output: 'export'`) with client-side persi
 
 ## Current State
 
-**Shipped Version:** v1.5 (2026-11-20)  
-**Phases Completed:** 29 phases total across v1.0, v1.1, v1.2, v1.3, v1.4, and v1.5.  
-**Verification:** 32 test files, 393/393 unit and integration tests passing; clean production build with 100% static export (35 static pages and 27 static level routes).
+**Shipped Version:** v1.6 (2026-11-22)  
+**Phases Completed:** 34 phases total across v1.0, v1.1, v1.2, v1.3, v1.4, v1.5, and v1.6.  
+**Verification:** 36 test files, 494/494 unit and integration tests passing; clean production build with 100% static export (43 static pages and 35 static level routes).
 
 <details>
 <summary>Prior Milestones Summary</summary>
@@ -58,12 +58,13 @@ The application is built 100% static (`output: 'export'`) with client-side persi
 - **v1.3 (2026-11-17):** Responsive Polish & Production Hardening (Phases 14–17).
 - **v1.4 (2026-11-17):** Planetary Assets, Data, Solar System Explorer & Allo Typography (Phases 18–23).
 - **v1.5 (2026-11-20):** Outer Planets Curriculum Expansion (KSSR Sains, Sejarah, RBT, PSV) (Phases 24–29).
+- **v1.6 (2026-11-22):** Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration (Phases 30–34).
 
 </details>
 
 ## Next Milestone Goals
 
-*Run `/gsd-new-milestone` to define goals for the next version (e.g., Year 2+ curricula, interactive mini-games, teacher dashboard, or audio narration).*
+*Run `/gsd-new-milestone` to define goals for the next version (e.g., Year 3+ curricula, interactive mini-games, teacher dashboard, or cosmic animations).*
 
 7. **Universal Allo Typography & High-Res Astronomical Pipeline (v1.4):**
    - Self-hosted Josh Puckett's `allo-font` variable webfonts in `public/fonts/allo/` with friendly roundness (`ROND: 50`) and optical sizing for a cheerful, playful, cheeky aesthetic. Removed external Google Fonts.
@@ -125,11 +126,10 @@ The application is built 100% static (`output: 'export'`) with client-side persi
 - ✓ Authored 4 Year 2 (Tahun 2) interactive KSSR prompt lessons across 7 canonical stages for Inner Planets (Bulan = BM, Marikh = English, Zuhrah = Matematik, Utarid = Moral) in BM and EN (`CURR-IN-01` to `CURR-IN-04`, `CURR-OUT-05`) — v1.6 (Phase 31)
 - ✓ Authored 4 Year 2 (Tahun 2) interactive KSSR prompt lessons across 7 canonical stages for Outer Planets (Musytari = Sains, Zuhal = Sejarah, Uranus = RBT, Neptun = PSV) in BM and EN (`CURR-OUT-01` to `CURR-OUT-05`) — v1.6 (Phase 32)
 - ✓ Wired Feature 2 on all 8 celestial bodies in `planetary-hud.tsx`, registered levels (6.2–13.2) in `levels.ts`, `level-content.ts`, and `section-titles.ts`, expanding total levels from 27 to 35 with bidirectional origin tracking (`NAV-01`, `NAV-02`) — v1.6 (Phase 33)
+- ✓ Milestone v1.6 release certification with 494 tests green and 100% static export across 35 levels (`VERIF-01`, `VERIF-02`) — v1.6 (Phase 34)
 
 ### Active
-- [ ] `VERIF-01`: Certify full test suites, import closure (all 35 lessons), Malay vocabulary checks, and 100% static production build export (`out/`).
-- [ ] `NAV-01`: Wire Feature 2 on all 8 celestial bodies in `planetary-hud.tsx`, register new levels (6.2, 7.2, 8.2, 9.2, 10.2, 11.2, 12.2, 13.2) in `levels.ts`, expanding total levels from 27 to 35.
-- [ ] `VERIF-01`: Certify 100% static production release across 35 levels, 0 TypeScript/ESLint diagnostics, clean Malay vocabulary guard on 35 MDX files, and complete test suite coverage.
+*No active requirements. Milestone v1.6 complete. Run `/gsd-new-milestone` to start next version.*
 
 ### Deferred / Backlog
 - `CLAR-04`: Usability testing sessions with target age group (7–12) and educators.
@@ -162,4 +162,4 @@ This document evolves at phase transitions and milestone boundaries.
 ---
 
 ## Context
-Milestone **v1.4** initialized (2026-11-17). Shipped **v1.3** on 2026-11-17 with 17 phases completed, 347/347 tests passing.
+Milestone **v1.6** shipped (2026-11-22) with 34 phases completed, 36 test files, 494/494 tests passing, and 100% static release export across all 35 levels. Ready for next milestone initialization.

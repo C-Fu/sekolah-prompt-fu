@@ -1,5 +1,19 @@
 # Milestones
 
+## v1.6 Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration (Shipped: 2026-11-22)
+
+**Phases completed:** 5 phases (Phases 30–34), 9 plans, 18 tasks  
+**Code Changes:** 159 files changed, 10,523 insertions(+), 6,629 deletions(-)
+
+**Key accomplishments:**
+- **Web Speech Audio Engine & Narration UI:** Client-side speech synthesis service calibrated for young readers (pitch 1.15, rate 0.88), prioritizing Bahasa Melayu (`ms-MY`, `ms`) voice discovery with silent visual fallback, module-level GC retention Set, 20% background music volume ducking, pulsating speaking aura on Peromfu avatar, and global `KidsHeader` voice narration toggle persisted in `localStorage`.
+- **Inner Planets Tahun 2 KSSR Curricula:** Authored 4 complete 7-stage interactive lessons in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) for Bulan (BM: Kata Adjektif & Kembangan Ayat), Marikh (English: Daily Routines & Chronological Connectors), Zuhrah (Matematik: Darab, Bahagi & RM100), and Utarid (Pendidikan Moral: Keharmonian Keluarga & Warga Emas) with interactive widgets (`WordPredictor`, `PromptDoctor`, `DragDropPrompt`, `LevelComplete`).
+- **Outer Planets Tahun 2 KSSR Curricula:** Authored 4 complete 7-stage interactive lessons in both BM and EN for Musytari (Sains: Pemerhatian Deria & Tumbesaran), Zuhal (Sejarah: Sejarah Sekolah & Komuniti), Uranus (RBT: Alatan Tangan & Cantuman), and Neptun (PSV: Warna Sekunder & Jalinan) with 100% clean spoken dialogue strings and 0 Malay vocabulary violations.
+- **Planetary HUD Feature 2 Wiring & Level Routing:** Activated Feature 2 across all 8 celestial bodies in `planetary-hud.tsx` with "Tahun 2 / Year 2" visual badges and active mission launching, registered 8 new levels (6.2–13.2) expanding application from 27 to 35 total levels, and implemented bidirectional `?origin=planets&world=[slug]` query preservation.
+- **Milestone Verification & Static Release Certification:** 36 test files and 494/494 unit/integration tests passing (100% green). Prerendered 100% static export across 43 pages and all 35 static level routes (`out/level/[slug]/index.html`), certified by `verify-project.js`.
+
+---
+
 ## v1.5 Outer Planets Curriculum Expansion (KSSR Sains, Sejarah, RBT, PSV) (Shipped: 2026-11-20)
 
 **Phases completed:** 6 phases (Phases 24–29), 12 plans, 25 tasks  
