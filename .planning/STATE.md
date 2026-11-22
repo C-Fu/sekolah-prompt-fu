@@ -30,9 +30,9 @@ See: `.planning/PROJECT.md` (updated 2026-11-22)
 ## Current Position
 
 Phase: 36 — Inner Planets Tahun 3 KSSR Curricula
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-11-22 — Phase 35 complete, transitioned to Phase 36
+Plan: 36-01 complete, ready for 36-02
+Status: In progress
+Last activity: 2026-11-22 — Completed 36-01-PLAN.md (Bulan 6.3 & Marikh 7.3 in MS & EN)
 
 ## Performance Metrics
 
@@ -49,6 +49,7 @@ Last activity: 2026-11-22 — Phase 35 complete, transitioned to Phase 36
 
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
+| Phase 36 P01 | 15m | 3 tasks | 5 files |
 | Phase 28 P01 | 3m | 2 tasks | 2 files |
 | Phase 28 P02 | 5m | 3 tasks | 7 files |
 | Phase 28 P03 | 8m | 2 tasks | 4 files |
@@ -76,8 +77,8 @@ Last activity: 2026-11-22 — Phase 35 complete, transitioned to Phase 36
 
 **Resume file:** None  
 Last session: 2026-11-22  
-Stopped at: Phase 35 complete, ready to plan Phase 36
-Next action: `/gsd-plan-phase 35`
+Stopped at: Completed 36-01-PLAN.md
+Next action: Execute 36-02-PLAN.md
 
 ## Decisions
 
@@ -105,4 +106,6 @@ Next action: `/gsd-plan-phase 35`
 - [Phase 33]: Registered 8 Year 2 lessons (6.2–13.2) in levels.ts adhering to sequential progression.
 - [Phase 33]: Extended PlanetFeature with missionSlug and activated Feature 2 across all 8 celestial bodies.
 - [Phase 33]: Implemented bidirectional `?origin=planets&world=[slug]` tracking to restore originating planet cartography on return.
+- [Phase 36]: Grounded Bulan Tahun 3 BM lesson in Eastern Maria (Imbuhan Awalan & Akhiran, Kata Hubung).
+- [Phase 36]: Grounded Marikh Tahun 3 English lesson in Syrtis Major Planum (Past Simple & Chronological Sequencing).
 - [Phase 34]: Certified full milestone v1.6 production export with 35 levels and 0 diagnostics across all gates.

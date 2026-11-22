@@ -11,8 +11,8 @@ Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula ac
 - [x] **WARP-03**: User can immediately skip the warp animation at any time via a prominent visible "Langkau / Skip" button (minimum 44×44px hit target) or `Escape` key, and users with `prefers-reduced-motion` bypass 3D star streaks completely in favor of an instant crossfade.
 
 ### Inner Planets Tahun 3 KSSR Curriculum
-- [ ] **CURR-IN-01**: User can play Tahun 3 interactive prompt lesson for Bulan (BM: Imbuhan, Kata Hubung & Kembangan Cerita / Connecting Compound Prompt Directives) set in Eastern Maria across 7 canonical stages with rich widgets (`WordPredictor`, `PromptDoctor`, `DragDropPrompt`, `LevelComplete`).
-- [ ] **CURR-IN-02**: User can play Tahun 3 interactive prompt lesson for Marikh (English: Past Simple & Chronological Sequencing / Multi-Step Narrative Prompts) set in Syrtis Major Planum across 7 canonical stages with rich widgets.
+- [x] **CURR-IN-01**: User can play Tahun 3 interactive prompt lesson for Bulan (BM: Imbuhan, Kata Hubung & Kembangan Cerita / Connecting Compound Prompt Directives) set in Eastern Maria across 7 canonical stages with rich widgets (`WordPredictor`, `PromptDoctor`, `DragDropPrompt`, `LevelComplete`).
+- [x] **CURR-IN-02**: User can play Tahun 3 interactive prompt lesson for Marikh (English: Past Simple & Chronological Sequencing / Multi-Step Narrative Prompts) set in Syrtis Major Planum across 7 canonical stages with rich widgets.
 - [ ] **CURR-IN-03**: User can play Tahun 3 interactive prompt lesson for Zuhrah (Matematik: Operasi Darab & Bajet Kewangan <RM10,000 / Budgetary Constraint Prompts) set in Aphrodite Terra across 7 canonical stages with rich widgets.
 - [ ] **CURR-IN-04**: User can play Tahun 3 interactive prompt lesson for Utarid (Pendidikan Moral: Menghormati Warga Sekolah & Kerjasama Komuniti / Empathy & Social Roleplay Prompts) set in Beethoven Basin across 7 canonical stages with rich widgets.
 
@@ -49,8 +49,8 @@ Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula ac
 | WARP-01 | Phase 35 | Complete |
 | WARP-02 | Phase 35 | Complete |
 | WARP-03 | Phase 35 | Complete |
-| CURR-IN-01 | Phase 36 | Pending |
-| CURR-IN-02 | Phase 36 | Pending |
+| CURR-IN-01 | Phase 36 | Complete |
+| CURR-IN-02 | Phase 36 | Complete |
 | CURR-IN-03 | Phase 36 | Pending |
 | CURR-IN-04 | Phase 36 | Pending |
 | CURR-OUT-01 | Phase 37 | Pending |

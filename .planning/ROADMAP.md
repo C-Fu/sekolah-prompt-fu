@@ -51,9 +51,9 @@ Plans:
   1. Cadets can play 4 complete Tahun 3 lessons for Bulan (BM: Imbuhan & Kembangan Cerita), Marikh (English: Past Simple & Sequencing), Zuhrah (Matematik: Operasi Darab & Bajet Kewangan), and Utarid (Moral: Menghormati Warga Sekolah & Kerjasama Komuniti).
   2. Each lesson spans at least 7 canonical `<Section>` stages with rich interactive widgets (`WordPredictor`, `PromptDoctor`, `DragDropPrompt`, `LevelComplete`) providing immediate validation and feedback.
   3. All 4 inner planet lessons are authored symmetrically in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) with zero untranslated residuals and 100% clean pass against `scripts/check-ms-vocabulary.js`.
-**Plans**: 2 plans
+**Plans**: 1/2 plans complete
 Plans:
-- [ ] 36-01-PLAN.md — Bulan BM (6.3) & Marikh English (7.3) Tahun 3 lessons in ms and en + test harness expansion
+- [x] 36-01-PLAN.md — Bulan BM (6.3) & Marikh English (7.3) Tahun 3 lessons in ms and en + test harness expansion
 - [ ] 36-02-PLAN.md — Zuhrah Matematik (8.3) & Utarid Pendidikan Moral (9.3) Tahun 3 lessons in ms and en + test harness expansion
 **UI hint**: yes
 
