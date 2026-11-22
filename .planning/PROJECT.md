@@ -62,26 +62,16 @@ The application is built 100% static (`output: 'export'`) with client-side persi
 
 </details>
 
-## Next Milestone Goals
+## Current Milestone: v1.7 Tahun 3 Curriculum Expansion & Cosmic Flight Transitions
 
-*Run `/gsd-new-milestone` to define goals for the next version (e.g., Year 3+ curricula, interactive mini-games, teacher dashboard, or cosmic animations).*
-
-7. **Universal Allo Typography & High-Res Astronomical Pipeline (v1.4):**
-   - Self-hosted Josh Puckett's `allo-font` variable webfonts in `public/fonts/allo/` with friendly roundness (`ROND: 50`) and optical sizing for a cheerful, playful, cheeky aesthetic. Removed external Google Fonts.
-   - High-fidelity CC BY 4.0 planetary textures for Mercury, Venus surface, Mars, Jupiter, Saturn, and Neptune from `how-big-is-big` with strictly bounded bundle size (< 800 KB).
-   - Expanded 3D Solar System view to 9 celestial bodies, tilted Saturn rings, and educational "Akan Datang" placeholders for future KSSR curricula on outer worlds.
-
-## Current Milestone: v1.6 Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration
-
-**Goal:** Expand Sekolah Prompt-Fu with KSSR Year 2 (Tahun 2) prompt-learning curricula across all 8 celestial worlds, integrated with a lightweight, client-side Web Speech voiceover narration system tailored for young readers with Bahasa Melayu as the primary voice, followed by English.
+**Goal:** Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula across all 8 celestial worlds, and integrate bidirectional 3D Three.js cosmic warp flight transitions with procedural Web Audio sound effects.
 
 **Target features:**
-- Web Speech Synthesis Audio Engine: Client-side speech synthesis service with kid-friendly pitch, cadence, and voice resolution prioritizing Bahasa Melayu (`ms-MY`) with sensible phonetic fallbacks, followed by English (`en-US`/`en-GB`).
-- Interactive Read-Aloud UI & Controls: Peromfu speech-bubble speaker button on lesson `<Section>` stages, animated speaking-state feedback, stop/replay controls, and a master voice narration toggle integrated into `KidsHeader`.
-- Inner Planets Tahun 2 Curriculum (4 Lessons): Author authentic Year 2 KSSR interactive prompt lessons across 7 stages in BM and EN for Bulan (BM), Marikh (English), Zuhrah (Matematik), and Utarid (Pendidikan Moral).
-- Outer Planets Tahun 2 Curriculum (4 Lessons): Author authentic Year 2 KSSR interactive prompt lessons across 7 stages in BM and EN for Musytari (Sains), Zuhal (Sejarah), Uranus (RBT), and Neptun (PSV).
-- Planetary Cartography & Navigation: Activate Feature 2 (Tahun 2 landmark) across all 8 celestial bodies in `planetary-hud.tsx`, register new levels (scaling total levels from 27 to 35), and connect origin route tracking.
-- Static Export & Quality Certification: Maintain 100% static export (`out/`), zero TypeScript/ESLint warnings, clean Malay vocabulary guard across all 35 Malay MDX files, and complete test suite coverage.
+- 3D Cosmic Warp Flight Transitions: Fullscreen Three.js starfield warp drive animation overlay when launching missions from planetary cartography and returning to orbit, with procedural Web Audio sound effects, 1-click skip, and `prefers-reduced-motion` instant jump.
+- Inner Planets Tahun 3 Curriculum (4 Lessons): Author authentic Year 3 KSSR interactive prompt lessons across 7 stages in BM and EN for Bulan (BM), Marikh (English), Zuhrah (Matematik), and Utarid (Pendidikan Moral).
+- Outer Planets Tahun 3 Curriculum (4 Lessons): Author authentic Year 3 KSSR interactive prompt lessons across 7 stages in BM and EN for Musytari (Sains), Zuhal (Sejarah), Uranus (RBT), and Neptun (PSV).
+- Planetary Cartography & Navigation: Activate Feature 3 (Tahun 3 landmark) across all 8 celestial bodies in `planetary-hud.tsx`, register new levels (scaling total levels from 35 to 43), and connect origin route tracking.
+- Static Export & Quality Certification: Maintain 100% static export (`out/`), zero TypeScript/ESLint warnings, clean Malay vocabulary guard across all 43 Malay MDX files, and complete test suite coverage.
 
 ## Requirements
 
@@ -129,12 +119,16 @@ The application is built 100% static (`output: 'export'`) with client-side persi
 - ✓ Milestone v1.6 release certification with 494 tests green and 100% static export across 35 levels (`VERIF-01`, `VERIF-02`) — v1.6 (Phase 34)
 
 ### Active
-*No active requirements. Milestone v1.6 complete. Run `/gsd-new-milestone` to start next version.*
+- [ ] 3D Cosmic Warp Flight Transitions: Fullscreen Three.js starfield warp animation when launching missions from planetary cartography and returning to orbit, with procedural Web Audio sound effects, 1-click skip, and `prefers-reduced-motion` instant jump (`WARP-01`, `WARP-02`, `WARP-03`).
+- [ ] Inner Planets Tahun 3 Curriculum (4 Lessons): Author authentic Year 3 KSSR interactive prompt lessons across 7 stages in BM and EN for Bulan (BM), Marikh (English), Zuhrah (Matematik), and Utarid (Pendidikan Moral) (`CURR-IN-01` to `CURR-IN-04`, `CURR-OUT-05`).
+- [ ] Outer Planets Tahun 3 Curriculum (4 Lessons): Author authentic Year 3 KSSR interactive prompt lessons across 7 stages in BM and EN for Musytari (Sains), Zuhal (Sejarah), Uranus (RBT), and Neptun (PSV) (`CURR-OUT-01` to `CURR-OUT-05`).
+- [ ] Planetary Cartography & Navigation: Activate Feature 3 (Tahun 3 landmark) across all 8 celestial bodies in `planetary-hud.tsx`, register new levels (scaling total levels from 35 to 43), and connect origin route tracking (`NAV-01`, `NAV-02`).
+- [ ] Static Export & Quality Certification: Maintain 100% static export (`out/`), zero TypeScript/ESLint warnings, clean Malay vocabulary guard across all 43 Malay MDX files, and complete test suite coverage (`VERIF-01`, `VERIF-02`).
 
 ### Deferred / Backlog
 - `CLAR-04`: Usability testing sessions with target age group (7–12) and educators.
 - `A11Y-05`: In-app dynamic text-size preference control beyond standard browser zoom.
-- Additional KSSR subject curriculum levels for Tahun 3–6 on all 8 celestial worlds.
+- Additional KSSR subject curriculum levels for Tahun 4–6 on all 8 celestial worlds.
 - Feature 7 Capstone Boss ("Cabaran Unggul") interactive challenge arenas.
 
 ### Out of Scope
@@ -162,4 +156,4 @@ This document evolves at phase transitions and milestone boundaries.
 ---
 
 ## Context
-Milestone **v1.6** shipped (2026-11-22) with 34 phases completed, 36 test files, 494/494 tests passing, and 100% static release export across all 35 levels. Ready for next milestone initialization.
+Milestone **v1.7** initialized (2026-11-22). Shipped **v1.6** on 2026-11-22 with 34 phases completed, 36 test files, 494/494 tests passing, and 100% static release export across all 35 levels. Ready for Phase 35 planning.

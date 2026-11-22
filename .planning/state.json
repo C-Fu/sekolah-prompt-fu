@@ -1,12 +1,12 @@
 {
   "contract": "1.0.0",
   "flavor": "core",
-  "milestone": "v1.6 — Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration",
+  "milestone": "v1.7",
   "phases": [],
   "next": {
-    "command": "/gsd-new-milestone",
-    "label": "Start a new milestone",
-    "reason": "All phases complete — start a new milestone"
+    "command": "/gsd-discuss-phase",
+    "label": "Discuss the first phase",
+    "reason": "Project initialized — plan your first phase"
   },
-  "updated_at": "2026-11-22T04:10:27.122Z"
+  "updated_at": "2026-11-22T13:12:13.482Z"
 }

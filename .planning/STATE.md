@@ -1,21 +1,16 @@
 ---
 gsd_state_version: "1.0"
-milestone: v1.6
-milestone_name: Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration
-current_phase: 34
-current_plan: Not started
-status: completed
-stopped_at: Phase 34 complete — all phases complete
-last_updated: "2026-11-22T04:10:27.108Z"
+milestone: v1.7
+milestone_name: Tahun 3 Curriculum Expansion & Cosmic Flight Transitions
+status: planning
+last_updated: "2026-11-22T13:12:13.477Z"
 last_activity: 2026-11-22
-last_activity_desc: Phase 34 complete
-state_head: cbec4c4789d90c9c855e3a1aad14fcf2f78dd554
 progress:
-  total_phases: 5
-  completed_phases: 5
-  total_plans: 9
-  completed_plans: 9
-  percent: 100
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
@@ -81,12 +76,10 @@ Next action: Proceed to Phase 32 Plan 02 (Uranus RBT and Neptun PSV Tahun 2 less
 
 ## Current Position
 
-Phase: 34
-Current Plan: Not started
-Total Plans in Phase: 1
-Status: All phases complete
-Last activity: 2026-11-22 — Phase 34 complete
-Next action: Milestone v1.6 complete. Ready for milestone audit and release.
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-11-22 — Milestone v1.7 started
 
 
 ## Decisions
