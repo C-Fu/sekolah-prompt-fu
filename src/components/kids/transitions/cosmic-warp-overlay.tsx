@@ -31,26 +31,24 @@ export function CosmicWarpOverlay({
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const musicCtx = useMusicContext();
-  const [warpEnabled, setWarpEnabled] = useState(true);
-  const [mounted, setMounted] = useState(false);
-
-  // Set mounted state for safe client-side portal rendering
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Sync preference from localStorage
-  useEffect(() => {
+  const [warpEnabled, setWarpEnabled] = useState(() => {
     if (typeof window !== "undefined") {
       try {
         const saved = localStorage.getItem(WARP_STORAGE_KEY);
         if (saved !== null) {
-          setWarpEnabled(saved === "true");
+          return saved === "true";
         }
       } catch {
         // localStorage access blocked
       }
     }
+    return true;
+  });
+  const [mounted, setMounted] = useState(false);
+
+  // Set mounted state for safe client-side portal rendering
+  useEffect(() => {
+    setMounted(true);
   }, []);
 
   const shouldBypass = prefersReducedMotion || !warpEnabled;
@@ -76,7 +74,7 @@ export function CosmicWarpOverlay({
 
   // Main Three.js Starfield & Procedural Audio lifecycle
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || !mounted) return;
 
     // Fast-path for reduced motion / disabled warp cutscenes (<150ms crossfade jump)
     if (shouldBypass) {
@@ -291,6 +289,7 @@ export function CosmicWarpOverlay({
     };
   }, [
     isOpen,
+    mounted,
     direction,
     destinationColor,
     shouldBypass,
