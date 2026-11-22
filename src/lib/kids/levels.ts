@@ -278,6 +278,16 @@ export const worlds: World[] = [
         levelNumber: 1,
         concepts: ["kata-nama", "kata-kerja", "bina-ayat"],
       },
+      {
+        slug: "6-2-tatabahasa-kata-adjektif",
+        title: "Kata Adjektif & Kembangan Ayat",
+        titleKey: "kids.levels.6_2_tatabahasa_kata_adjektif.title",
+        description: "Bantu Peromfu memilih kata adjektif tepat dan kembangkan ayat deskriptif bermakna",
+        descriptionKey: "kids.levels.6_2_tatabahasa_kata_adjektif.description",
+        world: 6,
+        levelNumber: 2,
+        concepts: ["kata-adjektif", "kembangan-ayat", "pancaindera"],
+      },
     ],
   },
   {

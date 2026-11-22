@@ -127,6 +127,7 @@ const L_en__5_2_fix_it_up = () => import("@/content/kids/en/5-2-fix-it-up.mdx");
 const L_en__5_3_prompt_remix = () => import("@/content/kids/en/5-3-prompt-remix.mdx");
 const L_en__5_4_graduation_day = () => import("@/content/kids/en/5-4-graduation-day.mdx");
 const L_en__6_1_bm_kucing_peromfu = () => import("@/content/kids/en/6-1-bm-kucing-peromfu.mdx");
+const L_en__6_2_tatabahasa_kata_adjektif = () => import("@/content/kids/en/6-2-tatabahasa-kata-adjektif.mdx");
 const L_en__7_1_english_colorful_toys = () => import("@/content/kids/en/7-1-english-colorful-toys.mdx");
 const L_en__8_1_matematik_tambah_bintang = () => import("@/content/kids/en/8-1-matematik-tambah-bintang.mdx");
 const L_en__9_1_moral_sahabat_prihatin = () => import("@/content/kids/en/9-1-moral-sahabat-prihatin.mdx");
@@ -363,6 +364,7 @@ const L_ms__5_2_fix_it_up = () => import("@/content/kids/ms/5-2-fix-it-up.mdx");
 const L_ms__5_3_prompt_remix = () => import("@/content/kids/ms/5-3-prompt-remix.mdx");
 const L_ms__5_4_graduation_day = () => import("@/content/kids/ms/5-4-graduation-day.mdx");
 const L_ms__6_1_bm_kucing_peromfu = () => import("@/content/kids/ms/6-1-bm-kucing-peromfu.mdx");
+const L_ms__6_2_tatabahasa_kata_adjektif = () => import("@/content/kids/ms/6-2-tatabahasa-kata-adjektif.mdx");
 const L_ms__7_1_english_colorful_toys = () => import("@/content/kids/ms/7-1-english-colorful-toys.mdx");
 const L_ms__8_1_matematik_tambah_bintang = () => import("@/content/kids/ms/8-1-matematik-tambah-bintang.mdx");
 const L_ms__9_1_moral_sahabat_prihatin = () => import("@/content/kids/ms/9-1-moral-sahabat-prihatin.mdx");
@@ -477,6 +479,7 @@ const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLe
     "5-3-prompt-remix": L_en__5_3_prompt_remix,
     "5-4-graduation-day": L_en__5_4_graduation_day,
     "6-1-bm-kucing-peromfu": L_en__6_1_bm_kucing_peromfu,
+    "6-2-tatabahasa-kata-adjektif": L_en__6_2_tatabahasa_kata_adjektif,
     "7-1-english-colorful-toys": L_en__7_1_english_colorful_toys,
     "8-1-matematik-tambah-bintang": L_en__8_1_matematik_tambah_bintang,
     "9-1-moral-sahabat-prihatin": L_en__9_1_moral_sahabat_prihatin,
@@ -737,6 +740,7 @@ const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLe
     "5-3-prompt-remix": L_ms__5_3_prompt_remix,
     "5-4-graduation-day": L_ms__5_4_graduation_day,
     "6-1-bm-kucing-peromfu": L_ms__6_1_bm_kucing_peromfu,
+    "6-2-tatabahasa-kata-adjektif": L_ms__6_2_tatabahasa_kata_adjektif,
     "7-1-english-colorful-toys": L_ms__7_1_english_colorful_toys,
     "8-1-matematik-tambah-bintang": L_ms__8_1_matematik_tambah_bintang,
     "9-1-moral-sahabat-prihatin": L_ms__9_1_moral_sahabat_prihatin,

@@ -492,6 +492,26 @@ export const ALL_LESSON_SECTION_TITLES: Record<string, SectionTitleLookup> = {
       "Cabaran Unggul: Jaguh Bahasa Melayu",
     ],
   },
+  "6-2-tatabahasa-kata-adjektif": {
+    en: [
+      "Welcome to the Moon: Bahasa Melayu Mission",
+      "The Power of Adjectives",
+      "Challenge 1: Choose the Specific Adjective",
+      "Challenge 2: Build an Expanded Sentence Prompt",
+      "Challenge 3: Add Sensory Details",
+      "Challenge 4: Prompt Doctor — Heal the Vague Prompt",
+      "Mastery Boss: Moon Adjective Champion",
+    ],
+    ms: [
+      "Selamat Datang ke Bulan: Misi Bahasa Melayu",
+      "Kuasa Kata Adjektif",
+      "Cabaran 1: Pilih Kata Adjektif Yang Tepat",
+      "Cabaran 2: Bina Prompt Kembangan Ayat",
+      "Cabaran 3: Tambah Butiran Pancaindera",
+      "Cabaran 4: Doktor Prompt — Rawat Arahan Kabur",
+      "Cabaran Unggul: Jaguh Kata Adjektif Bulan",
+    ],
+  },
   "7-1-english-colorful-toys": {
     en: [
       "Welcome to Jupiter: English Language Mission",
