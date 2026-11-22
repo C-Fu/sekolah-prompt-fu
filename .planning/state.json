@@ -4,9 +4,9 @@
   "milestone": "v1.6 — Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration",
   "phases": [],
   "next": {
-    "command": "/gsd-progress --next",
-    "label": "Advance to the next step (plan phase 34)",
-    "reason": "Phase 5 of 5 — needs a plan"
+    "command": "/gsd-new-milestone",
+    "label": "Start a new milestone",
+    "reason": "All phases complete — start a new milestone"
   },
-  "updated_at": "2026-11-22T03:43:04.692Z"
+  "updated_at": "2026-11-22T04:10:27.122Z"
 }
