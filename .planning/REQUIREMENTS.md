@@ -43,4 +43,22 @@ Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula ac
 - Paid cloud TTS/LLM APIs requiring secret keys.
 
 ## Traceability
-*(To be populated by Roadmap)*
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| WARP-01 | Phase 35 | Pending |
+| WARP-02 | Phase 35 | Pending |
+| WARP-03 | Phase 35 | Pending |
+| CURR-IN-01 | Phase 36 | Pending |
+| CURR-IN-02 | Phase 36 | Pending |
+| CURR-IN-03 | Phase 36 | Pending |
+| CURR-IN-04 | Phase 36 | Pending |
+| CURR-OUT-01 | Phase 37 | Pending |
+| CURR-OUT-02 | Phase 37 | Pending |
+| CURR-OUT-03 | Phase 37 | Pending |
+| CURR-OUT-04 | Phase 37 | Pending |
+| CURR-OUT-05 | Phase 36, Phase 37 | Pending |
+| NAV-01 | Phase 38 | Pending |
+| NAV-02 | Phase 38 | Pending |
+| VERIF-01 | Phase 39 | Pending |
+| VERIF-02 | Phase 39 | Pending |

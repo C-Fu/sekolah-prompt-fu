@@ -2,11 +2,11 @@
 gsd_state_version: "1.0"
 milestone: v1.7
 milestone_name: Tahun 3 Curriculum Expansion & Cosmic Flight Transitions
-status: planning
-last_updated: "2026-11-22T13:12:13.477Z"
+status: ready
+last_updated: "2026-11-22T13:45:00.000Z"
 last_activity: 2026-11-22
 progress:
-  total_phases: 0
+  total_phases: 5
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -17,33 +17,33 @@ progress:
 
 ## Project Reference
 
-See: `.planning/PROJECT.md` (updated 2026-11-20)
+See: `.planning/PROJECT.md` (updated 2026-11-22)
 
 **Core value:** A lightweight, standalone, gamified kids app for learning prompt engineering — pure client-side, 100% static (GitHub Pages), with full Bahasa Melayu support and KSSR/KBAT alignment.  
-**Current status:** Milestone v1.6 is 100% complete, verified, and certified for release!
+**Current status:** Milestone v1.7 roadmap initialized with 5 phases (Phases 35–39) ready for execution.
+
+## Current Position
+
+Phase: Phase 35: 3D Cosmic Warp Flight Engine & Procedural Web Audio  
+Plan: —  
+Status: Ready to plan  
+Last activity: 2026-11-22 — Milestone v1.7 roadmap created  
 
 ## Performance Metrics
 
-**Milestone v1.5 Summary:**
-- Phase 24: Outer Planets Subject Architecture & Telemetry (Completed - 2/2 plans)
-- Phase 25: Geological Cartography & Provincial Provinces (Completed - 2/2 plans)
-- Phase 26: Jupiter (Sains) & Saturn (Sejarah) Year 1 Curriculum (Completed - 2/2 plans)
-- Phase 27: Uranus (RBT) & Neptune (PSV) Year 1 Curriculum (Completed - 2/2 plans)
-- Phase 28: Atmospheric Theming, Navigation & Routing Integration (Completed - 3/3 plans)
-- Phase 29: Milestone Verification & Static Release Certification (Completed - 1/1 plan)
+**Milestone Summary:**
+- v1.0: Phases 1–5 complete (27 plans, 51 tasks)
+- v1.1: Phases 6–8 complete (8 plans, 16 tasks)
+- v1.2: Phases 9–13 complete (11 plans, 23 tasks)
+- v1.3: Phases 14–17 complete (23 plans, 42 tasks)
+- v1.4: Phases 18–23 complete (6 plans, 16 tasks)
+- v1.5: Phases 24–29 complete (12 plans, 25 tasks)
+- v1.6: Phases 30–34 complete (9 plans, 18 tasks)
 
-**Per-Plan Metrics:**
+**Per-Plan Metrics (Recent Milestones):**
 
 | Plan | Duration | Tasks | Files |
 |------|----------|-------|-------|
-| Phase 24 P01 | 3m | 2 tasks | 3 files |
-| Phase 24 P02 | 7m | 2 tasks | 7 files |
-| Phase 25 P01 | 4m | 2 tasks | 1 file |
-| Phase 25 P02 | 3m | 2 tasks | 2 files |
-| Phase 26 P01 | 5m | 2 tasks | 3 files |
-| Phase 26 P02 | 4m | 2 tasks | 3 files |
-| Phase 27 P01 | 3m | 2 tasks | 3 files |
-| Phase 27 P02 | 4m | 2 tasks | 3 files |
 | Phase 28 P01 | 3m | 2 tasks | 2 files |
 | Phase 28 P02 | 5m | 3 tasks | 7 files |
 | Phase 28 P03 | 8m | 2 tasks | 4 files |
@@ -56,7 +56,7 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 | Phase 32 P02 | 6m | 2 tasks | 5 files |
 | Phase 33 P01 | 8m | 3 tasks | 6 files |
 | Phase 33 P02 | 15m | 3 tasks | 8 files |
-| Phase 34 P01 | 6min | 2 tasks | 0 files |
+| Phase 34 P01 | 6m | 2 tasks | 0 files |
 
 ## Deferred Items
 
@@ -64,23 +64,15 @@ See: `.planning/PROJECT.md` (updated 2026-11-20)
 |----------|------|--------|-------------|-----------|
 | Usability research | CLAR-04 child/educator sessions, subject to access and consent | Deferred | v1.3 scope | v1.3 |
 | Accessibility | A11Y-05 in-app text-size control unless testing establishes need | Deferred | v1.3 scope | v1.3 |
-| Curriculum expansion | Tahun 2–6 lessons for all 8 celestial worlds | Deferred | v1.5 scope | v1.5 |
+| Curriculum expansion | Tahun 4–6 lessons for all 8 celestial worlds | Deferred | v1.7 scope | v1.7 |
+| Capstone Challenge | Feature 7 Capstone Boss interactive challenge arenas | Deferred | v1.7 scope | v1.7 |
 
 ## Session Continuity
 
-**Resume file:** None
-
-Last session: 2026-11-22T04:01:33.377Z
-Stopped at: Phase 34 complete — all phases complete
-Next action: Proceed to Phase 32 Plan 02 (Uranus RBT and Neptun PSV Tahun 2 lessons).
-
-## Current Position
-
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-11-22 — Milestone v1.7 started
-
+**Resume file:** None  
+Last session: 2026-11-22  
+Stopped at: Milestone v1.7 roadmap created — Phase 35 ready for planning  
+Next action: `/gsd-plan-phase 35`
 
 ## Decisions
 
@@ -92,26 +84,20 @@ Last activity: 2026-11-22 — Milestone v1.7 started
 - [Phase 28]: Registered levels 10.1, 11.1, 12.1, 13.1, scaling app levels from 23 to 27.
 - [Phase 28]: Wired HUD Feature 1 mission launching to new pilot lessons with ?origin=planets query param.
 - [Phase 29]: Certified 100% static production release across 27 levels with zero TypeScript diagnostics, full closure, and Malay vocabulary guard clean pass.
-- [Phase 30]: D-01: Enforce strict ms-MY/ms voice discovery for Malay locale, refusing id-ID or en fallback and activating isVisualOnly: true for silent reading highlight.
-- [Phase 30]: D-02 / D-03: Calibrate default acoustic parameters to pitch 1.15 and rate 0.88 for kid-friendly pacing.
-- [Phase 30]: D-07: Retain active SpeechSynthesisUtterance instances in a module-level Set to prevent premature Chromium GC cuts.
-- [Phase 30]: D-09: Store global voice preference under localStorage key kids-voice-enabled defaulting to true with safe boolean parsing.
-- [Phase 30]: D-10: Coordinate 20% background music volume ducking during speech via SpeechProvider and MusicProvider without mutating persisted volume in localStorage.
-- [Phase 30]: D-04 / D-06: Provide accessible speaker buttons with localized action names across Peromfu speech bubbles, story panels, and stage headers.
-- [Phase 30]: D-05: Render an animated pulsating sound-wave aura around Peromfu avatar during active narration.
-- [Phase 30]: D-07 / D-08: Halt active speech immediately upon section navigation or component unmount to prevent audio collision.
-- [Phase 30]: D-09: Embed pixel-art VoiceButton into KidsHeader desktop navbar and mobile dropdown menu.
-- [Phase 31]: Ground Bulan Tahun 2 BM lesson in The Imbrium Basin and Montes Apenninus focusing on Kata Adjektif and Kembangan Ayat
-- [Phase 31]: Ground Marikh Tahun 2 English lesson in Valles Marineris focusing on Daily Routines and Chronological Connectors
-- [Phase 31]: Ground Zuhrah Tahun 2 Matematik lesson in Atalanta Planitia focusing on Darab Asas, Bahagi Perkongsian Sama Rata, and Ringgit Malaysia up to RM100 with mathematical constraint prompting
-- [Phase 31]: Ground Utarid Tahun 2 Pendidikan Moral lesson in Rembrandt Basin focusing on Keharmonian Keluarga, Tanggungjawab Diri, and Menghormati Warga Emas with empathetic persona and polite constraints
-- [Phase 31]: Maintain clean dialogue in Panel components for smooth Web Speech synthesis
-- [Phase 32]: Ground Musytari Tahun 2 Sains lesson in Oval BA (Red Spot Jr.) focusing on Pemerhatian Deria, Tumbesaran Fizikal, and Multi-Attribute Comparative Prompting
-- [Phase 32]: Ground Zuhal Tahun 2 Sejarah lesson in Cassini Division focusing on Sejarah Sekolah, Warisan Komuniti, Archival Evidence, and Then vs Now Comparative Prompting
-- [Phase 32]: Maintain clean spoken dialogue strings in Panel components for smooth Web Speech synthesis
-- [Phase 32]: Ground Uranus Tahun 2 RBT lesson in Northern Bright Cap focusing on Alatan Tangan, Kaedah Cantuman, and Assembly Constraint Prompting
-- [Phase 32]: Ground Neptun Tahun 2 PSV lesson in Small Dark Spot (Wizard's Eye) focusing on Warna Sekunder, Jalinan Sentuh & Tampak, and Visual Descriptive Prompting
-- [Phase 33]: Registered 8 Year 2 lessons (6.2-13.2) under Worlds 6-13 in levels.ts adhering to Option A sequential progression
-- [Phase 33]: Extended PlanetFeature with missionSlug and activated Feature 2 across all 8 celestial bodies for Year 2 lesson routing
-- [Phase 33]: Implemented bidirectional ?origin=planets&world=[slug] tracking to restore originating planet cartography on return
-- [Phase 34]: Certified full milestone v1.6 production export with 35 levels and 0 diagnostics across all gates
+- [Phase 30]: Strict `ms-MY`/`ms` voice discovery for Malay locale, refusing `id-ID` or `en` fallback and activating `isVisualOnly: true` for silent reading highlight.
+- [Phase 30]: Calibrated default acoustic parameters to pitch 1.15 and rate 0.88 for kid-friendly pacing.
+- [Phase 30]: Retained active SpeechSynthesisUtterance instances in module-level Set to prevent Chromium GC premature collection.
+- [Phase 30]: Stored global voice preference under localStorage key `kids-voice-enabled` defaulting to true.
+- [Phase 30]: Coordinated 20% background music volume ducking during speech via SpeechProvider and MusicProvider.
+- [Phase 31]: Grounded Bulan Tahun 2 BM lesson in The Imbrium Basin and Montes Apenninus (Kata Adjektif & Kembangan Ayat).
+- [Phase 31]: Grounded Marikh Tahun 2 English lesson in Valles Marineris (Daily Routines & Chronological Connectors).
+- [Phase 31]: Grounded Zuhrah Tahun 2 Matematik lesson in Atalanta Planitia (Darab Asas, Bahagi & RM100).
+- [Phase 31]: Grounded Utarid Tahun 2 Pendidikan Moral lesson in Rembrandt Basin (Keharmonian Keluarga & Warga Emas).
+- [Phase 32]: Grounded Musytari Tahun 2 Sains lesson in Oval BA (Pemerhatian Deria & Tumbesaran Fizikal).
+- [Phase 32]: Grounded Zuhal Tahun 2 Sejarah lesson in Cassini Division (Sejarah Sekolah & Komuniti).
+- [Phase 32]: Grounded Uranus Tahun 2 RBT lesson in Northern Bright Cap (Alatan Tangan & Cantuman).
+- [Phase 32]: Grounded Neptun Tahun 2 PSV lesson in Small Dark Spot (Warna Sekunder & Jalinan).
+- [Phase 33]: Registered 8 Year 2 lessons (6.2–13.2) in levels.ts adhering to sequential progression.
+- [Phase 33]: Extended PlanetFeature with missionSlug and activated Feature 2 across all 8 celestial bodies.
+- [Phase 33]: Implemented bidirectional `?origin=planets&world=[slug]` tracking to restore originating planet cartography on return.
+- [Phase 34]: Certified full milestone v1.6 production export with 35 levels and 0 diagnostics across all gates.
