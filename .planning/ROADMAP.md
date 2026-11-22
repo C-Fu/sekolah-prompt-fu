@@ -63,7 +63,11 @@ Plans:
 ### Phase 33: Planetary HUD Feature 2 Wiring & Level Routing
 **Goal:** Wire Feature 2 on all 8 celestial bodies in `planetary-hud.tsx` to launch newly authored Year 2 missions, register levels (6.2, 7.2, 8.2, 9.2, 10.2, 11.2, 12.2, 13.2) in `levels.ts`, `level-content.ts`, and `section-titles.ts`, expanding total levels from 27 to 35 with origin tracking.
 **Requirements:** `NAV-01`, `NAV-02`
-**Plans:** 0 plans
+**Plans:** 2 plans
+
+Plans:
+- [ ] 33-01-PLAN.md — Register levels 6.2–13.2 in levels.ts, dynamic MDX loaders in level-content.ts, 56 stage titles in section-titles.ts, and test suite expansion
+- [ ] 33-02-PLAN.md — Wire Feature 2 on all 8 planets in planets.ts, add Tahun 2 badges and active buttons in planetary-hud.tsx, and bidirectional origin/world tracking
 
 **Success Criteria:**
 1. Feature 2 buttons in `planetary-hud.tsx` launch active missions with `?origin=planets` tracking.
