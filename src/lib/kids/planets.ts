@@ -75,6 +75,7 @@ export interface PlanetFeature {
 
   // Mission availability (E3 partial)
   hasMission?: boolean; // false indicates no mission available for this feature
+  missionSlug?: string; // Optional slug for direct level routing (e.g. '6-2-tatabahasa-kata-adjektif')
 
   // Visual Theme
   accentColor?: string; // Feature-specific neon hotspot glow
@@ -782,6 +783,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 2,
         year: 2,
         isFinalBoss: false,
+        hasMission: true,
+        missionSlug: "6-2-tatabahasa-kata-adjektif",
         name: "The Imbrium Basin",
         nameMs: "Lembah Imbrium",
         coordinates: {
@@ -1922,8 +1925,9 @@ export function getFeaturesByPlanet(planetId: string): PlanetFeature[] {
  * Mitigates open redirects by returning only strict, hardcoded internal routes.
  */
 export function resolveMissionRoute(planetId: PlanetId | string, feature?: PlanetFeature): string {
-  // feature parameter preserved for future per-feature custom routes
-  void feature;
+  if (feature?.missionSlug) {
+    return `/level/${feature.missionSlug}`;
+  }
   switch (planetId) {
     case 'earth-prompting':
       return '/map';

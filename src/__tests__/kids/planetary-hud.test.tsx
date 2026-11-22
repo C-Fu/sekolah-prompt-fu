@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import enMessages from '@/../messages/en.json';
 import msMessages from '@/../messages/ms.json';
-import { PLANET_WORLDS, type Planet, type PlanetFeature } from '@/lib/kids/planets';
+import { PLANET_WORLDS, resolveMissionRoute, type Planet, type PlanetFeature } from '@/lib/kids/planets';
 
 // Dynamic locale mock supporting 'en' and 'ms'
 const intlState = vi.hoisted(() => ({
@@ -220,6 +220,51 @@ describe('PlanetaryHud Component (THREE-03)', () => {
 
     // Malay Start Mission button
     expect(screen.getByRole('button', { name: /mula misi/i })).toBeInTheDocument();
+  });
+
+  it('renders active Start Mission button with Year 2 badge for Bulan Feature 2 (The Imbrium Basin)', () => {
+    const moon = PLANET_WORLDS.find((p) => p.id === 'moon-bm')!;
+    expect(moon).toBeDefined();
+    const feature2 = moon.features[1]; // The Imbrium Basin
+    expect(feature2.id).toBe('imbrium-basin');
+    expect(feature2.hasMission).toBe(true);
+    expect(feature2.missionSlug).toBe('6-2-tatabahasa-kata-adjektif');
+    expect(resolveMissionRoute(moon.id, feature2)).toBe('/level/6-2-tatabahasa-kata-adjektif');
+
+    const handleLaunch = vi.fn();
+
+    const { rerender } = render(
+      <PlanetaryHud
+        planet={moon}
+        activeFeature={feature2}
+        onSelectFeature={() => {}}
+        onBackToOrbit={() => {}}
+        onLaunchMission={handleLaunch}
+      />
+    );
+
+    const launchButton = screen.getByRole('button', { name: /start mission/i });
+    expect(launchButton).toBeInTheDocument();
+    expect(screen.getByTestId('year-2-badge')).toHaveTextContent('Year 2');
+
+    fireEvent.click(launchButton);
+    expect(handleLaunch).toHaveBeenCalledTimes(1);
+    expect(handleLaunch).toHaveBeenCalledWith(feature2);
+
+    // Test in Bahasa Melayu
+    intlState.locale = 'ms';
+    rerender(
+      <PlanetaryHud
+        planet={moon}
+        activeFeature={feature2}
+        onSelectFeature={() => {}}
+        onBackToOrbit={() => {}}
+        onLaunchMission={handleLaunch}
+      />
+    );
+
+    expect(screen.getByRole('button', { name: /mula misi/i })).toBeInTheDocument();
+    expect(screen.getByTestId('year-2-badge')).toHaveTextContent('Tahun 2');
   });
 
   it('renders localized empty-state guidance when planet has zero regions (E3 empty)', () => {
