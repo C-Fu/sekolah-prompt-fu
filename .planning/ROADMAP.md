@@ -37,7 +37,10 @@
   1. Cadet triggers fullscreen 3D Three.js cosmic warp starfield animation with relativistic camera FOV dilation and destination-tinted particle streaks when launching missions and returning to orbit.
   2. Procedural Web Audio engine synthesizes engine rumble, warp pitch sweep, and arrival thump in real-time with 0 KB audio downloads, immediately canceling active speech synthesis and ducking background music to 20%.
   3. Cadet can instantly bypass or skip the warp animation at any time via a prominent visible "Langkau / Skip" button (≥ 44×44px) or `Escape` key, and users with `prefers-reduced-motion` immediately receive an instantaneous crossfade jump without 3D star streaks or pitch sweeps.
-**Plans**: TBD
+**Plans**: 2 plans
+Plans:
+- [ ] 35-01-PLAN.md — Procedural Web Audio engine & sound synthesis in sound.ts with unit tests
+- [ ] 35-02-PLAN.md — Fullscreen Three.js CosmicWarpOverlay with skip controls and reduced-motion bypass
 **UI hint**: yes
 
 ### Phase 36: Inner Planets Tahun 3 KSSR Curricula
