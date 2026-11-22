@@ -15,6 +15,20 @@ import { cancelSpeech } from "@/lib/kids/speech";
 let audioCtx: AudioContext | null = null;
 
 /**
+ * Resets the cached AudioContext singleton (for test isolation or re-initialization).
+ */
+export function resetAudioContext(): void {
+  audioCtx = null;
+}
+
+/**
+ * Sets an explicit AudioContext instance (useful for testing or external injection).
+ */
+export function setAudioContext(ctx: AudioContext | null): void {
+  audioCtx = ctx;
+}
+
+/**
  * Returns a lazily instantiated singleton AudioContext.
  * Handles SSR safety and vendor prefixes (webkitAudioContext).
  */
