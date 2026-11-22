@@ -1,0 +1,97 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to Venus, the Mathematics Planet! I am Peromfu, your Year 3 classmate. Today, we have touched down at the high-altitude research station in Aphrodite Terra, a vast and rugged equatorial highland of basalt plateaus. Our astronaut teams need logistical station supplies, so let's guide artificial intelligence to solve multiplication operations and manage financial budgets under RM10,000 with razor-sharp mathematical constraints!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? When we ask AI to calculate supply orders or financial budgets, it can miscalculate multiplications or hallucinate random figures if our instructions are vague! To prevent calculation hallucinations, we must establish clear unit prices, exact quantities, strict financial budget ceilings under RM10,000, and demand itemized step-by-step multiplication tables!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Calculate Meal Ration Supplies Step by Step 🍱
+
+Our logistics station in Aphrodite Terra must order nutritious meal packs for the astronaut expedition crew. The station manager needs **15 boxes of space meal rations**, and each box costs **RM120**. Let's guide the AI to solve this 2-digit by 3-digit multiplication problem step by step!
+
+<StepByStep
+  title="Calculate Meal Supply Costs Step by Step"
+  problem="The station manager orders 15 meal ration boxes costing RM120 each. What is the total procurement cost?"
+  wrongAnswer="RM1,500 (AI made a rough guess without systematically multiplying tens and ones!)"
+  steps={[
+    "Step 1: Partition the number of boxes into tens and ones: 15 boxes = 10 boxes + 5 boxes",
+    "Step 2: Multiply the tens component: 10 boxes times RM120 = RM1,200",
+    "Step 3: Multiply the ones component: 5 boxes times RM120 = RM600",
+    "Step 4: Sum the partial products: RM1,200 plus RM600 = RM1,800"
+  ]}
+  rightAnswer="15 x RM120 = RM1,800! Step-by-step multiplication guarantees exact logistics procurement well within the RM10,000 budget cap!"
+  magicWords="Let's think step by step"
+  successMessage="Brilliant! Guiding the AI to partition numbers and multiply step by step guarantees zero arithmetic hallucinations!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Assemble the Logistics Budget Prompt 🧩
+
+Let's assemble a complete financial procurement prompt formula: **[Main Budget Goal] + [Quantity & Unit Price] + [Tabular Multiplication Steps] + [Maximum Budget Constraint]**.
+
+<DragDropPrompt
+  title="Build the Aphrodite Terra Logistics Prompt"
+  instruction="Arrange the four prompt blocks in order so the AI computes an exact financial budget without errors:"
+  pieces={[
+    "Calculate the space meal ration expenditure",
+    "for 15 boxes priced at RM120 each,",
+    "show the multiplication steps in a table,",
+    "and ensure the total does not exceed the RM10,000 budget."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Outstanding! Structured instructions with unit price, item count, tabular working, and budget bounds create foolproof AI calculations!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Prompt vs Mistake — Station Supply Procurement 📋
+
+Aphrodite Terra Station needs air filter replacement units. Which prompt provides the best mathematical and budgetary constraints for the AI?
+
+<PromptVsMistake
+  question="Which prompt constrains the AI to compute total costs with an itemized price list and clear budget boundaries?"
+  good="Calculate the total cost of purchasing 8 air filter units priced at RM350 each. Show the multiplication steps of 8 x RM350, check the remaining balance against the station's RM5,000 budget in a concise summary table, and verify that spending remains under the budget cap."
+  bad="Please buy lots of the best air filters for Venus station and make up some reasonable prices."
+  explanation="The first prompt specifies the quantity (8 units), unit cost (RM350), budget ceiling (RM5,000), and tabular balance format. The second prompt is completely vague without numbers or constraints!"
+  peromfuMessage="Always specify unit prices, quantities, and ceiling limits so the AI never invents fictitious spending numbers!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal the Station Battery Procurement 🩺
+
+Peromfu noticed an overly brief and confusing battery purchase prompt: *"Calculate cost of batteries"*. Let's heal this prompt together so the AI computes multi-digit multiplication and remaining balances reliably!
+
+<PromptDoctor
+  title="Heal the Station Battery Procurement Prompt"
+  brokenPrompt="Calculate cost of batteries"
+  problems={[
+    { issue: "Missing Quantity and Unit Price", symptom: "How many batteries are needed and what is the cost per unit?", fix: "Calculate the procurement cost of 25 solar battery units priced at RM140 each" },
+    { issue: "Missing Financial Budget Ceiling", symptom: "What is the maximum allowable budget allocation for this purchase?", fix: "Calculate the procurement cost of 25 solar battery units priced at RM140 each under a station budget allocation of RM6,000" },
+    { issue: "Missing Calculation Format Constraint", symptom: "AI provides a generic estimate without showing the breakdown of math operations", fix: "Calculate the total cost of 25 solar battery units at RM140 each. Show the multiplication steps (20 x RM140 = RM2,800 and 5 x RM140 = RM700, total RM3,500) in a procurement table, and compute the remaining balance from the RM6,000 budget which is RM2,500." }
+  ]}
+  healedPrompt="Calculate the total cost of 25 solar battery units at RM140 each. Show the multiplication steps (20 x RM140 = RM2,800 and 5 x RM140 = RM700, total RM3,500) in a procurement table, and compute the remaining balance from the RM6,000 budget which is RM2,500."
+  successMessage="Sensational! You transformed a vague request into a disciplined financial procurement prompt with quantities, unit prices, step-by-step arithmetic, and budget verification!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss: Venus Budget Master! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, clever explorer! You mastered Aphrodite Terra station logistics on Venus! You now know how to constrain AI for multi-digit multiplication, financial budgets under RM10,000, and itemized procurement breakdowns with zero calculation hallucinations!
+</Panel>
+
+<LevelComplete
+  levelSlug="8-3-matematik-darab-bajet"
+  stars={3}
+  message="You mastered multiplication operations and financial budget constraints on Venus!"
+/>
+</Section>

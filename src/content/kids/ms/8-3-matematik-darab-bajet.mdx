@@ -1,0 +1,97 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Zuhrah, Planet Matematik! Saya Peromfu, rakan sekelas anda di Tahun 3. Hari ini kita telah mendarat di stesen penyelidikan altitud tinggi di Aphrodite Terra, benua khatulistiwa berbatu basalt yang sangat luas dan mencabar. Pasukan angkasawan kita memerlukan bekalan logistik stesen, jadi mari kita bimbing kecerdasan buatan mengira operasi darab dan mengurus bajet kewangan bawah RM10,000 dengan kekangan matematik yang jitu!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Apabila kita meminta AI mengira pesanan bekalan atau belanjawan wang, AI boleh tersilap mendarab atau mereka-reka nombor jika arahan kita samar-samar! Untuk mengelakkan kesilapan pengiraan, kita mesti menetapkan harga seunit yang jelas, kuantiti barang yang tepat, had siling bajet kewangan bawah RM10,000, serta meminta langkah pendaraban ditunjukkan dalam jadual item demi item!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Kira Pesanan Bekalan Makanan Langkah Demi Langkah 🍱
+
+Stesen logistik kita di Aphrodite Terra perlu memesan pek bekalan makanan bernutrisi untuk pasukan angkasawan. Pengurus stesen memerlukan **15 kotak catuan makanan angkasa**, dan setiap kotak berharga **RM120**. Mari bimbing AI menyelesaikan operasi darab 2 digit dengan nombor 3 digit ini secara terperinci langkah demi langkah!
+
+<StepByStep
+  title="Kira Belanja Bekalan Makanan Langkah Demi Langkah"
+  problem="Pengurus stesen memesan 15 kotak catuan makanan berharga RM120 setiap satu. Berapakah jumlah perbelanjaan semuanya?"
+  wrongAnswer="RM1,500 (AI tersilap mengagak tanpa mendarab nilai puluh dan sa secara tersusun!)"
+  steps={[
+    "Langkah 1: Cerakinkan bilangan kotak kepada puluh dan sa: 15 kotak = 10 kotak + 5 kotak",
+    "Langkah 2: Darabkan bahagian puluh: 10 kotak darab RM120 = RM1,200",
+    "Langkah 3: Darabkan bahagian sa: 5 kotak darab RM120 = RM600",
+    "Langkah 4: Jumlahkan hasil darab: RM1,200 tambah RM600 = RM1,800"
+  ]}
+  rightAnswer="15 x RM120 = RM1,800! Pengiraan pendaraban langkah demi langkah memastikan bajet logistik tepat dan terkawal di bawah had RM10,000!"
+  magicWords="Mari fikir langkah demi langkah"
+  successMessage="Hebat! Mengarahkan AI mencerakinkan nombor dan mendarab langkah demi langkah menjamin sifar kesilapan matematik!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Susun Prompt Kekangan Bajet Logistik 🧩
+
+Mari susun formula prompt pengiraan kewangan yang lengkap mengikut urutan: **[Tugasan Utama Bajet] + [Kuantiti & Harga Seunit] + [Langkah Pendaraban Berjadual] + [Kekangan Had Siling Bajet]**.
+
+<DragDropPrompt
+  title="Susun Prompt Belanjawan Logistik Aphrodite Terra"
+  instruction="Susun empat bahagian arahan ini supaya AI membuat pengiraan belanjawan yang tepat tanpa kesilapan:"
+  pieces={[
+    "Kira perbelanjaan pek makanan angkasa",
+    "iaitu 15 kotak berharga RM120 setiap satu,",
+    "tunjukkan langkah pendaraban dalam bentuk jadual,",
+    "dan pastikan jumlahnya tidak melebihi bajet RM10,000."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Luar biasa! Arahan berstruktur dengan harga seunit, kuantiti, jadual pendaraban, dan had bajet menghasilkan pengiraan AI yang sempurna!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Prompt vs Kesilapan — Senarai Barangan Stesen 📋
+
+Stesen Aphrodite Terra memerlukan peralatan penggantian penapis udara. Arahan manakah yang memberikan kekangan matematik dan belanjawan terbaik untuk AI?
+
+<PromptVsMistake
+  question="Arahan manakah yang mengekang AI supaya mengira kos darab dengan senarai harga terperinci dan had bajet yang tepat?"
+  good="Kira jumlah kos pembelian 8 unit penapis udara berharga RM350 setiap unit. Tunjukkan langkah pendaraban 8 x RM350, semak baki daripada bajet stesen RM5,000 dalam jadual ringkas, dan sahkan bahawa perbelanjaan tidak melebihi had siling bajet."
+  bad="Tolong belikan banyak penapis udara yang terbaik untuk stesen Zuhrah dan buat anggaran harga sesuka hati."
+  explanation="Arahan pertama menyatakan kuantiti (8 unit), harga seunit (RM350), had bajet (RM5,000), serta format jadual semakan baki. Arahan kedua terlalu samar tanpa sebarang nombor atau kekangan kewangan!"
+  peromfuMessage="Sentiasa nyatakan harga seunit, bilangan barangan, dan had bajet supaya AI tidak mereka-reka angka perbelanjaan!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Belanjawan Bateri Stesen 🩺
+
+Peromfu mendapati satu arahan pembelian bateri stesen yang sangat ringkas dan mengelirukan: *"Kira kos beli bateri stesen"*. Mari kita rawat arahan ini bersama-sama agar AI mengira operasi darab dan belanjawan secara berdisiplin!
+
+<PromptDoctor
+  title="Rawat Prompt Perolehan Bateri Stesen"
+  brokenPrompt="Kira kos beli bateri stesen"
+  problems={[
+    { issue: "Tiada Kuantiti dan Harga Seunit", symptom: "Berapa buah bateri diperlukan dan apakah harga setiap satu?", fix: "Kira kos perolehan 25 unit bateri solar berharga RM140 setiap unit" },
+    { issue: "Tiada Had Siling Bajet Kewangan", symptom: "Berapakah peruntukan bajet maksimum yang dibenarkan untuk pembelian ini?", fix: "Kira kos perolehan 25 unit bateri solar berharga RM140 setiap unit di bawah peruntukan bajet stesen RM6,000" },
+    { issue: "Tiada Kekangan Format Pengiraan", symptom: "AI memberi anggaran rambang tanpa pecahan pengiraan terperinci", fix: "Kira perbelanjaan 25 unit bateri solar berharga RM140 setiap unit. Tunjukkan langkah pendaraban (20 x RM140 = RM2,800 dan 5 x RM140 = RM700, jumlah RM3,500) dalam jadual perolehan, serta hitung baki daripada bajet RM6,000 iaitu RM2,500." }
+  ]}
+  healedPrompt="Kira perbelanjaan 25 unit bateri solar berharga RM140 setiap unit. Tunjukkan langkah pendaraban (20 x RM140 = RM2,800 dan 5 x RM140 = RM700, jumlah RM3,500) dalam jadual perolehan, serta hitung baki daripada bajet RM6,000 iaitu RM2,500."
+  successMessage="Hebat sekali! Anda merawat prompt menjadi arahan belanjawan berdisiplin tinggi dengan kuantiti, harga seunit, jalan kerja pendaraban, dan pengesahan baki bajet!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Pakar Pengurus Bajet Zuhrah! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah angkasawan pintar! Anda berjaya menguruskan logistik stesen Aphrodite Terra di Zuhrah dengan cemerlang! Kini anda menguasai cara mengekang AI dalam operasi darab nombor pelbagai digit, pengiraan bajet kewangan bawah RM10,000, dan penyusunan jadual perbelanjaan tanpa kesilapan nombor!
+</Panel>
+
+<LevelComplete
+  levelSlug="8-3-matematik-darab-bajet"
+  stars={3}
+  message="Tahniah! Anda menguasai operasi darab dan kekangan bajet kewangan di Zuhrah!"
+/>
+</Section>
