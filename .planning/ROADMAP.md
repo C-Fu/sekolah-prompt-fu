@@ -77,7 +77,10 @@ Plans:
 ### Phase 34: Milestone Verification & Static Release Certification
 **Goal:** Certify full test suites, import closure across all 35 levels, clean vocabulary verification, and 100% static production build export (`out/`).
 **Requirements:** `VERIF-01`, `VERIF-02`
-**Plans:** 0 plans
+**Plans:** 1/1 plan complete
+
+Plans:
+- [x] 34-01-PLAN.md — Multi-tier quality gate certification, static production export, and NFR-2 release verification
 
 **Success Criteria:**
 1. All Vitest unit/integration tests passing (speech engine, HUD routing, 35 lesson stages).
