@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Laut Ketenangan di Bulan, Planet Bahasa Melayu! Saya Peromfu, rakan sekelas anda di Tahun 3. Hari ini kita mendarat di dataran basalt gelap untuk mengemudi rover robotik merentasi gugusan kawah. Kita akan belajar membina arahan prompt gabungan menggunakan Imbuhan Awalan, Imbuhan Akhiran, dan Kata Hubung yang jitu!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Jika kita hanya memberi arahan pendek seperti "Pandu rover", AI tidak tahu arah mahupun aktiviti sampingan rover itu! Tetapi apabila kita menyertai Kata Hubung seperti dan, kerana, serta sambil, bersama imbuhan seperti menjelajah dan mengumpulkan, AI dapat menjalankan pelbagai tugasan penyelidikan saintifik secara serentak dan teratur tanpa kekeliruan!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Kata Hubung Serentak 📡
+
+Rover Peromfu perlu merakam video kawah basalt dan pada masa yang sama mengukur suhu permukaan. Kata hubung manakah yang paling sesuai untuk menggabungkan dua tindakan serentak ini?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Kata Hubung!"
+  instruction="Lengkapkan arahan prompt ini dengan kata hubung tindakan serentak yang tepat:"
+  sentence="Rover robotik merakam video kawah basalt ____ mengukur suhu permukaan bulan."
+  options={["sambil", "tetapi", "kerana", "walaupun"]}
+  correctAnswer="sambil"
+  explanation="'Sambil' ialah kata hubung yang menunjukkan dua perbuatan dilakukan serentak pada masa yang sama. 'Tetapi' menunjukkan pertentangan, manakala 'kerana' menunjukkan sebab!"
+  aiThinking="Kata hubung 'sambil' memberitahu saya untuk menjana visual rover yang merakam video dan mengukur suhu serentak!"
+  successMessage="Tepat sekali! AI kini faham bahawa kedua-dua tindakan saintifik ini berlaku pada masa yang sama!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Kembangan Bersiri 📝
+
+Mari kita susun arahan terperinci rover Laut Ketenangan mengikut susunan: **[Subjek Rover] + [Tindakan Utama & Imbuhan] + [Tindakan Serentak / Kata Hubung] + [Tindakan Susulan & Latar Tempat]**.
+
+<DragDropPrompt
+  title="Susun Arahan Lengkap Rover Bulan"
+  instruction="Susun blok perkataan untuk membina prompt gabungan arahan yang terperinci:"
+  pieces={[
+    "Rover robotik",
+    "mengelilingi kawah basalt",
+    "sambil mengumpul debu bulan,",
+    "lalu menghantar laporan ke pangkalan Laut Ketenangan."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Susunan kata hubung dan kata berimbuhan menghasilkan arahan operasi rover yang sangat teratur!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Kata Berimbuhan Saintifik ✨
+
+Lengkapkan tempat kosong dengan kata kerja berimbuhan awalan dan akhiran yang sesuai untuk mengarahkan rover makmal:
+
+<MagicWords
+  title="Lengkapkan Kata Berimbuhan Rover"
+  sentence="Sila arahkan rover untuk ___ dataran luas, ___ sampel batu kawah, dan ___ isyarat navigasi."
+  blanks={[
+    { hint: "🚀 imbuhan meN- bagi jelajah", answers: ["menjelajah", "meneroka", "meredah", "mengelilingi"] },
+    { hint: "🔬 imbuhan meN-...-kan bagi kumpul", answers: ["mengumpulkan", "mengasingkan", "mengambilkan", "mencatatkan"] },
+    { hint: "📡 imbuhan meN- bagi kesan", answers: ["mengesan", "menghantar", "memancarkan", "menyelaras"] }
+  ]}
+  successMessage="Syabas! Gabungan imbuhan awalan meN- dan imbuhan apitan menjadikan arahan rover bertaraf saintifik!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Arahan Kabur 🩺
+
+Peromfu melihat arahan yang terlalu ringkas dan kabur: *"Kaji batu bulan"*. Mari kita rawat arahan ini dengan menambahkan subjek robotik, imbuhan kata kerja terperinci, kata hubung gabungan, dan stesen pangkalan sasaran!
+
+<PromptDoctor
+  title="Rawat Prompt Penyelidikan Kawah"
+  brokenPrompt="Kaji batu bulan"
+  problems={[
+    { issue: "Terlalu Ringkas", symptom: "Siapakah yang mengkaji dan bagaimana caranya?", fix: "Rover makmal robotik mengimbas permukaan batu kawah basalt" },
+    { issue: "Tiada Kata Hubung dan Imbuhan Gabungan", symptom: "Apakah tindakan serentak yang perlu dilakukan?", fix: "Rover makmal robotik mengimbas permukaan batu kawah basalt sambil merekodkan ketumpatan mineral" },
+    { issue: "Tiada Latar dan Laporan Akhir", symptom: "Di manakah sampel dianalisis dan ke mana laporan dihantar?", fix: "Rover makmal robotik mengimbas permukaan batu kawah basalt sambil merekodkan ketumpatan mineral, lalu menghantar analisis terperinci ke stesen pangkalan Laut Ketenangan." }
+  ]}
+  healedPrompt="Rover makmal robotik mengimbas permukaan batu kawah basalt sambil merekodkan ketumpatan mineral, lalu menghantar analisis terperinci ke stesen pangkalan Laut Ketenangan."
+  successMessage="Luar biasa! Anda berjaya merawat prompt menjadi arahan gabungan pelbagai tindakan yang sangat tepat!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh Tatabahasa Bulan! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Syabas, kadet angkasa! Anda telah menakluki cabaran Bahasa Melayu Tahun 3 di Laut Ketenangan dengan menguasai imbuhan awalan, akhiran, kata hubung serentak, dan pembinaan prompt gabungan yang jitu!
+</Panel>
+
+<LevelComplete
+  levelSlug="6-3-tatabahasa-imbuhan-cerita"
+  stars={3}
+  message="Tahniah! Anda menguasai imbuhan dan kata hubung gabungan di Bulan!"
+/>
+</Section>

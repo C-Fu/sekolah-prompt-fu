@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Sea of Tranquility on the Moon, the Bahasa Melayu Planet! I am Peromfu, your Year 3 classmate. Today, we touch down on the dark basalt plains to guide our robotic rover across the crater cluster. We will learn to craft compound prompt directives using prefixes, suffixes, and conjunctions!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? If we only provide short commands like "Drive rover", the AI does not know the navigation route or secondary scientific tasks! But when we link conjunctions like and, because, as well as while, alongside affix verbs like explore and collecting, the AI executes multiple research directives simultaneously and cleanly without confusion!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose the Simultaneous Conjunction 📡
+
+Peromfu's rover needs to record video footage of the basalt crater and measure surface temperatures at the same time. Which conjunction best connects these two simultaneous actions?
+
+<WordPredictor
+  title="Help Peromfu Choose the Conjunction!"
+  instruction="Complete this prompt with the accurate conjunction for simultaneous actions:"
+  sentence="The robotic rover records video of the basalt crater ____ measuring the lunar surface temperature."
+  options={["while", "but", "because", "although"]}
+  correctAnswer="while"
+  explanation="'While' is a conjunction showing two actions happening simultaneously at the exact same time. 'But' shows contrast, while 'because' indicates cause!"
+  aiThinking="The conjunction 'while' instructs me to generate visuals of the rover recording video and measuring temperature at the same time!"
+  successMessage="Spot on! The AI now understands that both scientific tasks happen concurrently!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Compound Sequence Prompt 📝
+
+Let's assemble a detailed Sea of Tranquility rover command formula: **[Rover Subject] + [Primary Action & Affixes] + [Simultaneous Action / Conjunction] + [Follow-up Task & Base Location]**.
+
+<DragDropPrompt
+  title="Assemble the Lunar Rover Prompt"
+  instruction="Arrange the word blocks to build a comprehensive compound prompt directive:"
+  pieces={[
+    "A robotic rover",
+    "circles the basalt crater",
+    "while gathering lunar dust samples,",
+    "and transmits the telemetry report to the Sea of Tranquility base."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Awesome! The blend of conjunctions and active affixes creates an orderly, multi-task rover command!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Scientific Affix Verbs ✨
+
+Fill in the blanks with the correct action verbs to instruct the mobile laboratory rover:
+
+<MagicWords
+  title="Complete the Scientific Rover Actions"
+  sentence="Please direct the rover to ___ the vast plains, ___ crater rock specimens, and ___ navigation signals."
+  blanks={[
+    { hint: "🚀 exploration verb", answers: ["explore", "traverse", "survey", "navigate"] },
+    { hint: "🔬 collecting verb", answers: ["collect", "gather", "secure", "catalogue"] },
+    { hint: "📡 sensor detection verb", answers: ["detect", "transmit", "broadcast", "coordinate"] }
+  ]}
+  successMessage="Splendid! Precise scientific action verbs empower the AI to depict professional lunar operations!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal the Vague Command 🩺
+
+Peromfu spotted an overly brief prompt: *"Study moon rocks"*. Let's heal this prompt by adding robotic subjects, compound action affixes, simultaneous conjunctions, and destination research stations!
+
+<PromptDoctor
+  title="Heal the Crater Research Prompt"
+  brokenPrompt="Study moon rocks"
+  problems={[
+    { issue: "Too Brief", symptom: "Who is doing the research and through what method?", fix: "A robotic laboratory rover scans the surface of basalt crater rocks" },
+    { issue: "Missing Conjunction and Simultaneous Action", symptom: "What concurrent task must be carried out?", fix: "A robotic laboratory rover scans the surface of basalt crater rocks while recording mineral density" },
+    { issue: "Missing Setting and Final Telemetry", symptom: "Where are samples analyzed and where is data sent?", fix: "A robotic laboratory rover scans the surface of basalt crater rocks while recording mineral density, and transmits a detailed analysis to the Sea of Tranquility base station." }
+  ]}
+  healedPrompt="A robotic laboratory rover scans the surface of basalt crater rocks while recording mineral density, and transmits a detailed analysis to the Sea of Tranquility base station."
+  successMessage="Outstanding! You healed a vague command into a high-precision compound directive!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss: Lunar Grammar Champion! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Fantastic job, space cadet! You conquered the Year 3 Bahasa Melayu challenges at the Sea of Tranquility by mastering affixes, simultaneous conjunctions, and compound prompt directives!
+</Panel>
+
+<LevelComplete
+  levelSlug="6-3-tatabahasa-imbuhan-cerita"
+  stars={3}
+  message="Congratulations! You mastered affixes and compound prompt directives on the Moon!"
+/>
+</Section>
