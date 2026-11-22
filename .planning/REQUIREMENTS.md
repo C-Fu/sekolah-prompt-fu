@@ -25,7 +25,7 @@ Expand Sekolah Prompt-Fu with KSSR Year 2 (Tahun 2) prompt-learning curricula ac
 
 ### Planetary HUD & Navigation Integration
 - [ ] **NAV-01**: Feature 2 (Tahun 2 geological landmark) across all 8 celestial bodies in `planetary-hud.tsx` is wired with active mission launch buttons leading directly to the newly authored lessons with `?origin=planets` tracking.
-- [ ] **NAV-02**: New levels (6.2, 7.2, 8.2, 9.2, 10.2, 11.2, 12.2, 13.2) registered in `levels.ts`, `level-content.ts`, and `section-titles.ts`, expanding total application level count from 27 to 35 with accurate header counters.
+- [x] **NAV-02**: New levels (6.2, 7.2, 8.2, 9.2, 10.2, 11.2, 12.2, 13.2) registered in `levels.ts`, `level-content.ts`, and `section-titles.ts`, expanding total application level count from 27 to 35 with accurate header counters.
 
 ### Quality, Verification & Performance
 - [ ] **VERIF-01**: Unit and integration test suites cover speech engine, voice UI, and all 8 new lessons across all 7 stages with 100% test pass rate.
