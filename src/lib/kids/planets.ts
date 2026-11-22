@@ -192,6 +192,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 1,
         year: 1,
         isFinalBoss: false,
+        hasMission: true,
         name: "Borealis Planitia (Northern Volcanic Plains)",
         nameMs: "Dataran Borealis",
         coordinates: {
@@ -213,6 +214,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 2,
         year: 2,
         isFinalBoss: false,
+        hasMission: true,
+        missionSlug: "9-2-moral-keharmonian-keluarga",
         name: "Rembrandt Basin",
         nameMs: "Lembah Rembrandt",
         coordinates: {
@@ -234,6 +237,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
+        hasMission: false,
         name: "Beethoven Basin",
         nameMs: "Lembah Beethoven",
         coordinates: {
@@ -255,6 +259,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
+        hasMission: false,
         name: "Rachmaninoff Basin",
         nameMs: "Lembah Rachmaninoff",
         coordinates: {
@@ -276,6 +281,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
+        hasMission: false,
         name: "Raditladi Basin",
         nameMs: "Lembah Raditladi",
         coordinates: {
@@ -297,6 +303,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
+        hasMission: false,
         name: "The Antipodal Chaotic Terrain",
         nameMs: "Bentuk Muka Bumi Antipodal",
         coordinates: {
@@ -318,6 +325,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 7,
         year: 6,
         isFinalBoss: true,
+        hasMission: false,
         name: "Caloris Planitia (The Caloris Basin)",
         nameMs: "Lembangan Caloris",
         coordinates: {
@@ -382,6 +390,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 1,
         year: 1,
         isFinalBoss: false,
+        hasMission: true,
         name: "Sedna Planitia (Volcanic Channel Plain)",
         nameMs: "Dataran Sedna",
         coordinates: {
@@ -403,6 +412,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 2,
         year: 2,
         isFinalBoss: false,
+        hasMission: true,
+        missionSlug: "8-2-matematik-darab-bahagi",
         name: "Atalanta Planitia (Deep Lowland Basin)",
         nameMs: "Dataran Atalanta",
         coordinates: {
@@ -424,6 +435,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
+        hasMission: false,
         name: "Aphrodite Terra (Equatorial Highland)",
         nameMs: "Aphrodite Terra",
         coordinates: {
@@ -445,6 +457,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
+        hasMission: false,
         name: "Beta Regio (Volcanic Rise & Rift)",
         nameMs: "Beta Regio",
         coordinates: {
@@ -466,6 +479,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
+        hasMission: false,
         name: "Lada Terra (Southern Coronae Highlands)",
         nameMs: "Lada Terra",
         coordinates: {
@@ -487,6 +501,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
+        hasMission: false,
         name: "Ishtar Terra (Lakshmi Highland Plateau)",
         nameMs: "Ishtar Terra",
         coordinates: {
@@ -508,6 +523,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 7,
         year: 6,
         isFinalBoss: true,
+        hasMission: false,
         name: "Maxwell Montes (Venusian Apex)",
         nameMs: "Pergunungan Maxwell",
         coordinates: {
@@ -762,6 +778,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 1,
         year: 1,
         isFinalBoss: false,
+        hasMission: true,
         name: "Oceanus Procellarum (The Western Ocean)",
         nameMs: "Lautan Procellarum",
         coordinates: {
@@ -806,6 +823,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
+        hasMission: false,
         name: "Eastern Maria (Tranquility Cluster)",
         nameMs: "Laut Ketenangan (Maria Timur)",
         coordinates: {
@@ -827,6 +845,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
+        hasMission: false,
         name: "Near-Side Southern Highlands",
         nameMs: "Tanah Tinggi Sisi Dekat",
         coordinates: {
@@ -848,6 +867,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
+        hasMission: false,
         name: "Far-Side Highlands (Feldspathic Terrane)",
         nameMs: "Tanah Tinggi Sisi Jauh",
         coordinates: {
@@ -869,6 +889,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
+        hasMission: false,
         name: "Near-Side Northern Highlands",
         nameMs: "Tanah Tinggi Utara Sisi Dekat",
         coordinates: {
@@ -890,6 +911,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 7,
         year: 6,
         isFinalBoss: true,
+        hasMission: false,
         name: "South Pole-Aitken Basin",
         nameMs: "Lembangan Kutub Selatan-Aitken",
         coordinates: {
@@ -954,6 +976,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 1,
         year: 1,
         isFinalBoss: false,
+        hasMission: true,
         name: "Elysium Planitia (Eastern Volcanic Plains)",
         nameMs: "Dataran Elysium",
         coordinates: {
@@ -975,6 +998,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 2,
         year: 2,
         isFinalBoss: false,
+        hasMission: true,
+        missionSlug: "7-2-creative-writing-routines",
         name: "Valles Marineris (The Grand Chasm)",
         nameMs: "Lembah Marineris",
         coordinates: {
@@ -996,6 +1021,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
+        hasMission: false,
         name: "Syrtis Major Planum (Basaltic Shield)",
         nameMs: "Dataran Syrtis Major",
         coordinates: {
@@ -1017,6 +1043,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
+        hasMission: false,
         name: "Hellas Planitia (Hellas Impact Basin)",
         nameMs: "Lembangan Hellas Planitia",
         coordinates: {
@@ -1038,6 +1065,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
+        hasMission: false,
         name: "Tharsis Rise (The Great Volcanic Bulge)",
         nameMs: "Dataran Tinggi Tharsis",
         coordinates: {
@@ -1059,6 +1087,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
+        hasMission: false,
         name: "Arabia Terra Highlands",
         nameMs: "Tanah Tinggi Arabia Terra",
         coordinates: {
@@ -1080,6 +1109,7 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 7,
         year: 6,
         isFinalBoss: true,
+        hasMission: false,
         name: "Olympus Mons (The Solar System's Tallest Volcano)",
         nameMs: "Gunung Olympus Mons",
         coordinates: {
@@ -1165,7 +1195,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 2,
         year: 2,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "10-2-sains-deria-tumbesaran",
         name: "Oval BA (Red Spot Jr.)",
         nameMs: "Oval BA (Bintik Merah Muda)",
         coordinates: {
@@ -1361,7 +1392,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 2,
         year: 2,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "11-2-sejarah-sekolah-komuniti",
         name: "Cassini Division",
         nameMs: "Bahagian Cassini",
         coordinates: {
@@ -1557,7 +1589,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 2,
         year: 2,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "12-2-rbt-alatan-cantuman",
         name: "Northern Bright Cap",
         nameMs: "Kubah Cahaya Utara",
         coordinates: {
@@ -1753,7 +1786,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 2,
         year: 2,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "13-2-psv-warna-sekunder-jalinan",
         name: "Small Dark Spot (Wizard's Eye)",
         nameMs: "Mata Penyihir (Bintik Gelap Kecil)",
         coordinates: {

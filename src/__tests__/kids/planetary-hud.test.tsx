@@ -442,14 +442,14 @@ describe('PlanetaryHud Component (THREE-03)', () => {
       });
     });
 
-    it('renders exploratory notice ("Belum ada misi untuk kawasan ini") for Features 2-7 (hasMission: false) across all outer planets', () => {
+    it('renders exploratory notice ("Belum ada misi untuk kawasan ini") for Features 3-7 (hasMission: false) across all outer planets', () => {
       const outerPlanetIds = ['jupiter-sains', 'saturn-sejarah', 'uranus-rbt', 'neptune-psv'] as const;
 
       outerPlanetIds.forEach((pId) => {
         cleanup();
         intlState.locale = 'en';
         const outerPlanet = PLANET_WORLDS.find((w) => w.id === pId)!;
-        const unmappedFeature = outerPlanet.features[1]; // Feature 2, hasMission: false
+        const unmappedFeature = outerPlanet.features[2]; // Feature 3, hasMission: false
         expect(unmappedFeature.hasMission).toBe(false);
 
         const handleLaunch = vi.fn();
@@ -484,6 +484,107 @@ describe('PlanetaryHud Component (THREE-03)', () => {
 
         expect(screen.queryByRole('button', { name: /mula misi/i })).not.toBeInTheDocument();
         expect(screen.getByTestId('no-mission-reason')).toHaveTextContent('Belum ada misi untuk kawasan ini.');
+      });
+    });
+  });
+
+  describe('Full 8-Planet Feature 2 Mission Activation (NAV-01, D-02)', () => {
+    const celestialBodies = [
+      { id: 'moon-bm', slug: '6-2-tatabahasa-kata-adjektif', featureId: 'imbrium-basin' },
+      { id: 'mars-english', slug: '7-2-creative-writing-routines', featureId: 'valles-marineris' },
+      { id: 'venus-matematik', slug: '8-2-matematik-darab-bahagi', featureId: 'atalanta-planitia' },
+      { id: 'mercury-moral', slug: '9-2-moral-keharmonian-keluarga', featureId: 'rembrandt-basin' },
+      { id: 'jupiter-sains', slug: '10-2-sains-deria-tumbesaran', featureId: 'oval-ba' },
+      { id: 'saturn-sejarah', slug: '11-2-sejarah-sekolah-komuniti', featureId: 'cassini-division' },
+      { id: 'uranus-rbt', slug: '12-2-rbt-alatan-cantuman', featureId: 'northern-bright-cap' },
+      { id: 'neptune-psv', slug: '13-2-psv-warna-sekunder-jalinan', featureId: 'small-dark-spot' },
+    ] as const;
+
+    it('configures hasMission: true and valid missionSlug on Feature 2 across all 8 celestial bodies', () => {
+      celestialBodies.forEach(({ id, slug, featureId }) => {
+        const body = PLANET_WORLDS.find((p) => p.id === id)!;
+        expect(body).toBeDefined();
+        const feat2 = body.features[1]; // Feature 2
+        expect(feat2.id).toBe(featureId);
+        expect(feat2.featureNumber).toBe(2);
+        expect(feat2.year).toBe(2);
+        expect(feat2.hasMission).toBe(true);
+        expect(feat2.missionSlug).toBe(slug);
+        expect(resolveMissionRoute(id, feat2)).toBe(`/level/${slug}`);
+      });
+    });
+
+    it('renders active Start Mission button with distinct Year 2 badge for Feature 2 on all 8 celestial bodies', () => {
+      celestialBodies.forEach(({ id }) => {
+        cleanup();
+        intlState.locale = 'en';
+        const body = PLANET_WORLDS.find((p) => p.id === id)!;
+        const feat2 = body.features[1];
+        const handleLaunch = vi.fn();
+
+        const { rerender } = render(
+          <PlanetaryHud
+            planet={body}
+            activeFeature={feat2}
+            onSelectFeature={() => {}}
+            onBackToOrbit={() => {}}
+            onLaunchMission={handleLaunch}
+          />
+        );
+
+        const launchButton = screen.getByRole('button', { name: /start mission/i });
+        expect(launchButton).toBeInTheDocument();
+        const badge = screen.getByTestId('year-2-badge');
+        expect(badge).toBeInTheDocument();
+        expect(badge).toHaveTextContent('Year 2');
+
+        fireEvent.click(launchButton);
+        expect(handleLaunch).toHaveBeenCalledTimes(1);
+        expect(handleLaunch).toHaveBeenCalledWith(feat2);
+
+        // Malay localization
+        intlState.locale = 'ms';
+        rerender(
+          <PlanetaryHud
+            planet={body}
+            activeFeature={feat2}
+            onSelectFeature={() => {}}
+            onBackToOrbit={() => {}}
+            onLaunchMission={handleLaunch}
+          />
+        );
+
+        expect(screen.getByRole('button', { name: /mula misi/i })).toBeInTheDocument();
+        expect(screen.getByTestId('year-2-badge')).toHaveTextContent('Tahun 2');
+      });
+    });
+
+    it('ensures Features 3 through 7 across all 8 celestial bodies strictly remain placeholders with hasMission: false', () => {
+      celestialBodies.forEach(({ id }) => {
+        const body = PLANET_WORLDS.find((p) => p.id === id)!;
+        expect(body.features).toHaveLength(7);
+
+        // Features 3 through 7 correspond to indices 2 through 6
+        for (let idx = 2; idx < 7; idx++) {
+          cleanup();
+          intlState.locale = 'en';
+          const placeholderFeat = body.features[idx];
+          expect(placeholderFeat.hasMission).toBe(false);
+
+          render(
+            <PlanetaryHud
+              planet={body}
+              activeFeature={placeholderFeat}
+              onSelectFeature={() => {}}
+              onBackToOrbit={() => {}}
+              onLaunchMission={() => {}}
+            />
+          );
+
+          expect(screen.queryByRole('button', { name: /start mission/i })).not.toBeInTheDocument();
+          expect(screen.getByTestId('no-mission-reason')).toBeInTheDocument();
+          expect(screen.getByTestId('no-mission-reason')).toHaveTextContent('No mission available for this region yet.');
+        }
       });
     });
   });
