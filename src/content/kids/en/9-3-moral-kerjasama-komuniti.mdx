@@ -1,0 +1,93 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to Mercury, the Moral Education Planet! I am Peromfu, your Year 3 classmate. Today, we have touched down at the Beethoven Basin research station, a gigantic multi-ring impact basin with breathtaking concentric rings. Just like astronauts collaborating closely to run our Mercury station, we will learn how to guide artificial intelligence to foster community cooperation and deep respect for our entire school community!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Our leadership style and word choices shape how everyone around us feels! If we issue bossy or demanding commands, the AI will mirror that arrogant tone and cause hurt feelings. But when we establish an Empathetic Student Leader Persona, friendly greetings, and respect for teachers, security guards, and cleaning staff, the AI models courteous and harmonious collaboration!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose a Courteous Tone with School Staff 🏫
+
+As a caring head student, Peromfu wants to invite classmates to collaborate with the cleaning staff in keeping the school canteen tidy. Which adjective best directs the AI to speak with respect and heartfelt appreciation?
+
+<WordPredictor
+  title="Help Peromfu Choose a Respectful Leadership Tone!"
+  instruction="Complete this prompt instruction with the most courteous leadership tone:"
+  sentence="Act as a caring head student. Deliver a clean-up invitation to the school community in a tone that is ____ to appreciate the hard work of cleaners and teachers."
+  options={["courteous", "arrogant", "demanding", "harsh"]}
+  correctAnswer="courteous"
+  explanation="'Courteous' reflects praiseworthy moral values and sincere respect for all school members. An arrogant or demanding tone destroys the collaborative spirit of the community!"
+  aiThinking="The 'courteous' constraint guides me to generate a warm invitation that honors teachers and school staff while igniting teamwork!"
+  successMessage="Spot on! Setting a courteous tone ensures school staff feel valued and delighted to work together!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Assemble the Empathetic Leadership Formula 🧩
+
+Let's assemble a complete collaborative leadership prompt formula: **[Empathetic Leader Persona] + [Cooperative Action Invitation] + [Friendly Tone & School Respect] + [Appreciation for Helper Contributions]**.
+
+<DragDropPrompt
+  title="Build the Beethoven Basin Clean-Up Prompt"
+  instruction="Arrange the four instruction blocks in order so the AI generates an inspiring, polite community invitation:"
+  pieces={[
+    "Act as a caring head student,",
+    "invite classmates to work together cleaning the classroom,",
+    "use a friendly tone and respect school staff,",
+    "and appreciate the contribution of every friend who helps."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Superb! Structured instructions with a caring persona, cooperative invitation, courteous manners, and appreciation produce compelling leadership prompts!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Prompt vs Mistake — Inclusive Leadership vs Demands 🤝
+
+The student team at Beethoven Basin Station wants to organize a recycling drive for paper and plastic bottles. Which prompt guides the AI to lead the community with inclusive cooperation?
+
+<PromptVsMistake
+  question="Which prompt guides the AI to cultivate school community cooperation respectfully and inclusively?"
+  good="Write a warm announcement inviting the school community to join a recycling campaign. Encourage students to work shoulder-to-shoulder, respect everyone's ideas, and avoid any harsh commands or demanding language."
+  bad="Order everyone to pick up trash right now and punish anyone who refuses to obey."
+  explanation="The first prompt embodies cooperation, mutual respect for school staff and peers, and constrains the AI against harsh commands. The second prompt is authoritarian and creates resentment!"
+  peromfuMessage="True leadership is built on positive role-modeling, courteous words, and heartfelt appreciation for the team's efforts!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Bossy Demands into Community Harmony 🩺
+
+Peromfu noticed an aggressive and bossy clean-up prompt: *"Force everyone to pick up trash now"*. Let's heal this prompt together so the AI acts as a courteous ambassador of school community harmony!
+
+<PromptDoctor
+  title="Heal the School Community Clean-Up Prompt"
+  brokenPrompt="Force everyone to pick up trash now"
+  problems={[
+    { issue: "Missing Courteous and Friendly Tone", symptom: "Using the word 'force' damages relationships across the school community", fix: "Write a clean-up invitation with a friendly and polite tone" },
+    { issue: "Missing School Community Role Recognition", symptom: "Does not mention teamwork with classmates, teachers, or cleaning staff", fix: "Write a friendly clean-up invitation to collaborate alongside classmates, teachers, and cleaning staff" },
+    { issue: "Missing Gratitude and Positive Boundaries", symptom: "The prompt reads like a threat with zero moral appreciation", fix: "Act as a caring head student. Invite classmates to collaborate in cleaning the school environment alongside teachers and cleaners with a warm tone, and thank every school member who contributes their effort." }
+  ]}
+  healedPrompt="Act as a caring head student. Invite classmates to collaborate in cleaning the school environment alongside teachers and cleaners with a warm tone, and thank every school member who contributes their effort."
+  successMessage="Awesome! You transformed an aggressive command into an inspiring community gotong-royong invitation that honors the entire school community!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss: Mercury Community Ambassador! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, noble young leader! You mastered Beethoven Basin on Mercury by leading the community through exemplary teamwork! You now know how to guide AI with caring personas, courteous greetings, cooperative community spirit, and heartfelt respect for the whole school community!
+</Panel>
+
+<LevelComplete
+  levelSlug="9-3-moral-kerjasama-komuniti"
+  stars={3}
+  message="You mastered community cooperation and school respect on Mercury!"
+/>
+</Section>

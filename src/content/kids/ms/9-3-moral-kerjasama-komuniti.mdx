@@ -1,0 +1,93 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Utarid, Planet Pendidikan Moral! Saya Peromfu, rakan sekelas anda di Tahun 3. Hari ini kita telah mendarat di stesen penyelidikan Lembah Beethoven, sebuah lembangan kawah impak gergasi dengan struktur cincin sepusat yang sangat menakjubkan. Seperti kerjasama erat para angkasawan menguruskan stesen Utarid, kita akan belajar membimbing kecerdasan buatan memupuk semangat kerjasama komuniti dan menghormati seluruh warga sekolah!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Gaya kepimpinan dan pilihan kata kita mempengaruhi semangat rakan-rakan sekeliling! Jika kita menggunakan arahan tegas atau memaksa, AI akan meniru nada sombong yang boleh mengguris hati. Namun apabila kita menetapkan Peranan Kepimpinan Prihatin, kata sapaan mesra, serta menghargai guru, pengawal keselamatan, dan pekerja pembersihan, AI akan menjana teladan kerjasama yang harmoni dan beradab!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Nada Santun Bersama Warga Sekolah 🏫
+
+Sebagai ketua murid yang prihatin, Peromfu ingin mengajak rakan-rakan bekerjasama membantu pekerja pembersihan menjaga kebersihan kantin sekolah. Kata sifat manakah yang paling sesuai membimbing AI bercakap dengan penuh adab dan penghargaan?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Nada Kepimpinan Beradab!"
+  instruction="Lengkapkan arahan prompt ini dengan nada ucapan kepimpinan yang paling terpuji:"
+  sentence="Bertindak sebagai ketua murid prihatin. Sampaikan pesanan gotong-royong kepada warga sekolah dengan nada yang ____ untuk menghargai jasa pekerja pembersihan serta guru."
+  options={["santun", "angkuh", "memaksa", "kasar"]}
+  correctAnswer="santun"
+  explanation="'Santun' mencerminkan nilai moral terpuji dan rasa hormat yang mendalam kepada semua warga sekolah. Nada sombong atau memaksa akan merosakkan semangat perpaduan komuniti!"
+  aiThinking="Kekangan nilai 'santun' membimbing saya menghasilkan pesanan ajakan yang lembut, menghormati guru dan pekerja sekolah, serta meniup semangat gotong-royong!"
+  successMessage="Tepat sekali! Menetapkan nada santun memastikan warga sekolah berasa dihargai dan gembira bekerjasama!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Susun Formula Prompt Kepimpinan Prihatin 🧩
+
+Mari susun formula prompt kepimpinan komuniti yang lengkap mengikut urutan: **[Peranan Kepimpinan Prihatin] + [Tindakan Ajakan Kerjasama] + [Nada Mesra & Hormat Warga Sekolah] + [Penghargaan Sumbangan Rakan]**.
+
+<DragDropPrompt
+  title="Susun Prompt Gotong-Royong Sekolah Beethoven Basin"
+  instruction="Susun empat bahagian arahan ini supaya AI membina pesanan gotong-royong yang penuh muafakat dan berhemah:"
+  pieces={[
+    "Bertindak sebagai ketua murid prihatin,",
+    "ajak rakan-rakan bekerjasama membersihkan bilik darjah,",
+    "gunakan nada mesra serta hormati warga sekolah,",
+    "dan hargai sumbangan setiap rakan yang membantu."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Luar biasa! Arahan berstruktur dengan peranan prihatin, ajakan bekerjasama, adab santun, dan penghargaan menghasilkan pesanan kepimpinan yang sangat berkesan!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Prompt vs Kesilapan — Kepimpinan Inklusif vs Paksaan 🤝
+
+Pasukan murid di stesen Beethoven Basin ingin menganjurkan aktiviti mengitar semula kertas dan botol plastik. Arahan manakah yang membimbing AI memimpin komuniti dengan semangat kerjasama inklusif?
+
+<PromptVsMistake
+  question="Arahan manakah yang membimbing AI memupuk kerjasama komuniti sekolah secara hormat dan inklusif?"
+  good="Tulis pengumuman mesra untuk mengajak warga sekolah menyertai kempen kitar semula. Galakkan murid berganding bahu, hormati pandangan setiap peserta, dan jangan gunakan sebarang kata herdikan atau paksaan."
+  bad="Arahkan semua orang kutip sampah sekarang juga dan denda sesiapa yang enggan mendengar kata."
+  explanation="Arahan pertama menerapkan nilai kerjasama, rasa hormat sesama warga sekolah, serta mengekang AI daripada menggunakan nada kasar atau paksaan. Arahan kedua bersikap autokratik dan mencetuskan ketegangan!"
+  peromfuMessage="Kepimpinan sejati berasaskan teladan baik, kesantunan, dan penghargaan ikhlas terhadap usaha komuniti!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Arahan Kasar Menjadi Muafakat Komuniti 🩺
+
+Peromfu melihat satu arahan gotong-royong yang sangat kasar dan menakutkan: *"Paksa semua orang kutip sampah sekarang"*. Mari kita rawat arahan ini bersama-sama agar AI menjadi duta muafakat yang menghormati seluruh warga sekolah!
+
+<PromptDoctor
+  title="Rawat Prompt Gotong-Royong Komuniti Sekolah"
+  brokenPrompt="Paksa semua orang kutip sampah sekarang"
+  problems={[
+    { issue: "Tiada Nada Santun dan Mesra", symptom: "Menggunakan perkataan 'paksa' yang merosakkan perhubungan warga sekolah", fix: "Tulis ajakan gotong-royong dengan nada mesra dan penuh kesantunan" },
+    { issue: "Tiada Pengiktirafan Peranan Warga Sekolah", symptom: "Tidak menyebut kerjasama bersama rakan murid, guru, atau pekerja kebersihan", fix: "Tulis ajakan gotong-royong mesra untuk bekerjasama bersama rakan murid, guru, dan pekerja kebersihan sekolah" },
+    { issue: "Tiada Penghargaan dan Kekangan Positif", symptom: "Arahan berbentuk ancaman tanpa sebarang penghargaan moral", fix: "Bertindak sebagai ketua murid prihatin. Ajak rakan-rakan bekerjasama membersihkan persekitaran sekolah bersama guru dan pekerja kebersihan dengan nada mesra, serta ucapkan terima kasih kepada setiap warga sekolah yang sudi menyumbang tenaga." }
+  ]}
+  healedPrompt="Bertindak sebagai ketua murid prihatin. Ajak rakan-rakan bekerjasama membersihkan persekitaran sekolah bersama guru dan pekerja kebersihan dengan nada mesra, serta ucapkan terima kasih kepada setiap warga sekolah yang sudi menyumbang tenaga."
+  successMessage="Hebat sekali! Anda merawat arahan herdikan menjadi pesanan muafakat komuniti yang murni, inklusif, dan menjunjung rasa hormat kepada seluruh warga sekolah!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Duta Kerjasama Komuniti Utarid! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Syabas wira cilik budiman! Anda telah menguasai lembangan Beethoven Basin di Utarid dengan memimpin komuniti melalui teladan terpuji! Kini anda mahir membimbing AI menggunakan peranan prihatin, kata sapaan santun, semangat muafakat gotong-royong, dan rasa hormat yang mendalam kepada seluruh warga sekolah!
+</Panel>
+
+<LevelComplete
+  levelSlug="9-3-moral-kerjasama-komuniti"
+  stars={3}
+  message="Tahniah! Anda menguasai kerjasama komuniti dan adab warga sekolah di Utarid!"
+/>
+</Section>
