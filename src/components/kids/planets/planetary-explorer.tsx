@@ -98,6 +98,29 @@ export function PlanetaryExplorer({
 
   useEffect(() => {
     setIsMounted(true);
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const worldParam = params.get('world');
+      if (worldParam) {
+        const found = PLANET_WORLDS.find(
+          (p) =>
+            p.id === worldParam ||
+            p.id.toLowerCase() === worldParam.toLowerCase() ||
+            p.celestialBody.toLowerCase() === worldParam.toLowerCase() ||
+            p.celestialBodyMs.toLowerCase() === worldParam.toLowerCase()
+        );
+        if (found) {
+          setActivePlanetId(found.id);
+          setActiveFeatureIndex(0);
+          setMode('planet-cartography');
+          setSelectionStatus({
+            type: 'planet',
+            nameEn: found.celestialBody,
+            nameMs: found.celestialBodyMs,
+          });
+        }
+      }
+    }
   }, []);
 
   // Resolve active planet world object
@@ -149,8 +172,8 @@ export function PlanetaryExplorer({
         onLaunchMission(activePlanet, feature);
       } else {
         const destRoute = resolveMissionRoute(activePlanet.id, feature);
-        // Attach allowlisted planets origin per D-08, CLAR-03
-        router.push(attachOriginToRoute(destRoute, 'planets'));
+        // Attach allowlisted planets origin and world slug per D-08, CLAR-03, D-03
+        router.push(attachOriginToRoute(destRoute, 'planets', activePlanet.id));
       }
     },
     [activePlanet, onLaunchMission, router]

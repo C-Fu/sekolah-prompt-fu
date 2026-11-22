@@ -238,7 +238,7 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     const launchBtn = screen.getByRole('button', { name: /start mission/i });
     fireEvent.click(launchBtn);
 
-    expect(pushMock).toHaveBeenCalledWith('/level/6-1-bm-kucing-peromfu?origin=planets');
+    expect(pushMock).toHaveBeenCalledWith('/level/6-1-bm-kucing-peromfu?origin=planets&world=moon-bm');
   });
 
   it('renders quick action link to Earth Map in HUD when inspecting Earth', () => {
@@ -308,7 +308,7 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     fireEvent.click(launchBtn);
 
     expect(pushMock).toHaveBeenCalledTimes(1);
-    expect(pushMock).toHaveBeenCalledWith('/level/7-1-english-colorful-toys?origin=planets');
+    expect(pushMock).toHaveBeenCalledWith('/level/7-2-creative-writing-routines?origin=planets&world=mars-english');
   });
 
   it('provides bilingual polite announcements and selected words in Bahasa Melayu (D-07, D-16)', () => {
@@ -341,7 +341,7 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     const launchBtn = screen.getByRole('button', { name: /mula misi/i });
     fireEvent.click(launchBtn);
 
-    expect(pushMock).toHaveBeenCalledWith('/level/6-1-bm-kucing-peromfu?origin=planets');
+    expect(pushMock).toHaveBeenCalledWith('/level/6-1-bm-kucing-peromfu?origin=planets&world=moon-bm');
   });
 
   it('preserves focus and state across repeated chooser clicks, neighboring feature selections, and Return to Orbit (D-07, A11Y-03)', () => {
@@ -389,19 +389,27 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     expect(btn1).toHaveAttribute('aria-pressed', 'true');
     expect(btn2).toHaveAttribute('aria-pressed', 'false');
 
-    // Click neighboring feat 2
+    // Click neighboring feat 2 (Feature 3, placeholder without mission)
     btn2.focus();
     fireEvent.click(btn2);
     expect(document.activeElement).toBe(btn2);
     expect(btn1).toHaveAttribute('aria-pressed', 'false');
     expect(btn2).toHaveAttribute('aria-pressed', 'true');
-    expect(status).toHaveTextContent(`Selected: ${feat2.name}. Read the details, then start a mission.`);
+    expect(screen.getByTestId('no-mission-reason')).toBeInTheDocument();
 
-    // Launch mission from last selected feature (feat 2)
+    // Click back to feat 1 (Feature 2, active Year 2 mission)
+    btn1.focus();
+    fireEvent.click(btn1);
+    expect(document.activeElement).toBe(btn1);
+    expect(btn1).toHaveAttribute('aria-pressed', 'true');
+    expect(btn2).toHaveAttribute('aria-pressed', 'false');
+    expect(status).toHaveTextContent(`Selected: ${feat1.name}. Read the details, then start a mission.`);
+
+    // Launch mission from selected feature (feat 1, Feature 2)
     const launchBtn = screen.getByRole('button', { name: /start mission/i });
     fireEvent.click(launchBtn);
     expect(pushMock).toHaveBeenCalledTimes(1);
-    expect(pushMock).toHaveBeenCalledWith('/level/7-1-english-colorful-toys?origin=planets');
+    expect(pushMock).toHaveBeenCalledWith('/level/7-2-creative-writing-routines?origin=planets&world=mars-english');
 
     // Click Return to Orbit
     const backBtn = screen.getByRole('button', { name: /return to orbit/i });
@@ -436,7 +444,7 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
 
     const venusLaunchBtn = screen.getByRole('button', { name: /start mission/i });
     fireEvent.click(venusLaunchBtn);
-    expect(pushMock).toHaveBeenCalledWith('/level/8-1-matematik-tambah-bintang?origin=planets');
+    expect(pushMock).toHaveBeenCalledWith('/level/8-1-matematik-tambah-bintang?origin=planets&world=venus-matematik');
   });
 
   it('renders localized unavailable guidance and completes text journey when WebGLRenderer throws (D-08, E3 error)', () => {
@@ -471,7 +479,7 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
       // Launch mission works and is not rerouted
       const launchBtn = screen.getByRole('button', { name: /start mission/i });
       fireEvent.click(launchBtn);
-      expect(pushMock).toHaveBeenCalledWith('/level/7-1-english-colorful-toys?origin=planets');
+      expect(pushMock).toHaveBeenCalledWith('/level/7-1-english-colorful-toys?origin=planets&world=mars-english');
     } finally {
       threeMockState.shouldThrow = false;
       consoleWarnSpy.mockRestore();
@@ -500,7 +508,7 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
 
       const launchBtn = screen.getByRole('button', { name: /mula misi/i });
       fireEvent.click(launchBtn);
-      expect(pushMock).toHaveBeenCalledWith('/level/6-1-bm-kucing-peromfu?origin=planets');
+      expect(pushMock).toHaveBeenCalledWith('/level/6-1-bm-kucing-peromfu?origin=planets&world=moon-bm');
     } finally {
       threeMockState.shouldThrow = false;
       consoleWarnSpy.mockRestore();
@@ -528,19 +536,19 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     const outerTestCases = [
       {
         id: 'jupiter-sains',
-        expectedRoute: '/level/10-1-sains-benda-hidup?origin=planets',
+        expectedRoute: '/level/10-1-sains-benda-hidup?origin=planets&world=jupiter-sains',
       },
       {
         id: 'saturn-sejarah',
-        expectedRoute: '/level/11-1-sejarah-garis-masa?origin=planets',
+        expectedRoute: '/level/11-1-sejarah-garis-masa?origin=planets&world=saturn-sejarah',
       },
       {
         id: 'uranus-rbt',
-        expectedRoute: '/level/12-1-rbt-bentuk-asas?origin=planets',
+        expectedRoute: '/level/12-1-rbt-bentuk-asas?origin=planets&world=uranus-rbt',
       },
       {
         id: 'neptune-psv',
-        expectedRoute: '/level/13-1-psv-warna-imaginasi?origin=planets',
+        expectedRoute: '/level/13-1-psv-warna-imaginasi?origin=planets&world=neptune-psv',
       },
     ];
 
@@ -560,6 +568,79 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
         expect(pushMock).toHaveBeenCalledTimes(1);
         expect(pushMock).toHaveBeenCalledWith(expectedRoute);
       });
+    });
+  });
+
+  describe('Feature 2 Launch & Bidirectional World Query Tracking (NAV-01, D-03, T-33-04)', () => {
+    it('launches Feature 2 mission directly to Year 2 lesson with ?origin=planets&world=[planetId]', () => {
+      pushMock.mockClear();
+      render(
+        <PlanetaryExplorer
+          initialMode="planet-cartography"
+          initialPlanetId="moon-bm"
+        />
+      );
+
+      // Select Feature 2 (imbrium-basin)
+      const moon = PLANET_WORLDS.find((p) => p.id === 'moon-bm')!;
+      const feat2 = moon.features[1];
+      const feat2Btn = screen.getByTestId(`feature-button-${feat2.id}`);
+      fireEvent.click(feat2Btn);
+
+      const launchBtn = screen.getByRole('button', { name: /start mission/i });
+      expect(launchBtn).toBeInTheDocument();
+      fireEvent.click(launchBtn);
+
+      expect(pushMock).toHaveBeenCalledTimes(1);
+      expect(pushMock).toHaveBeenCalledWith(
+        '/level/6-2-tatabahasa-kata-adjektif?origin=planets&world=moon-bm'
+      );
+    });
+
+    it('initializes directly in planet-cartography mode on Bulan when mounted with ?world=moon-bm in search params', () => {
+      const originalLocation = window.location;
+      try {
+        const mockLocation = new URL('https://example.com/planets?world=moon-bm');
+        Object.defineProperty(window, 'location', {
+          writable: true,
+          value: mockLocation,
+        });
+
+        render(<PlanetaryExplorer />);
+
+        // Should be in planet-cartography mode directly
+        expect(screen.getByTestId('planetary-hud-root')).toBeInTheDocument();
+        const moonPill = screen.getByTestId('planet-pill-moon-bm');
+        expect(moonPill).toHaveAttribute('aria-pressed', 'true');
+      } finally {
+        Object.defineProperty(window, 'location', {
+          writable: true,
+          value: originalLocation,
+        });
+      }
+    });
+
+    it('gracefully falls back to Solar System overview when mounted with an unrecognized world slug (T-33-04)', () => {
+      const originalLocation = window.location;
+      try {
+        const mockLocation = new URL('https://example.com/planets?world=non-existent-world-xyz');
+        Object.defineProperty(window, 'location', {
+          writable: true,
+          value: mockLocation,
+        });
+
+        render(<PlanetaryExplorer />);
+
+        // Should remain in solar-system overview mode
+        expect(screen.queryByTestId('planetary-hud-root')).not.toBeInTheDocument();
+        expect(screen.getByTestId('planet-selector-bar')).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: /solar system explorer/i })).toBeInTheDocument();
+      } finally {
+        Object.defineProperty(window, 'location', {
+          writable: true,
+          value: originalLocation,
+        });
+      }
     });
   });
 });

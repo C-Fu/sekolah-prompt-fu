@@ -47,4 +47,32 @@ describe("Lesson Origin Helper Contract (CLAR-03)", () => {
       "/level/6-1-bm-kucing-peromfu?feature=1&origin=planets"
     );
   });
+
+  it("attaches world parameter when origin is planets and formats safe return routes (D-03, T-33-03)", () => {
+    // resolveOriginRoute with world parameter
+    expect(resolveOriginRoute("planets", "moon-bm")).toBe("/planets?world=moon-bm");
+    expect(resolveOriginRoute("planets", "mars-english")).toBe("/planets?world=mars-english");
+    // World is ignored when origin is map
+    expect(resolveOriginRoute("map", "moon-bm")).toBe("/map");
+    // Malicious or special characters in world parameter are properly encoded
+    expect(resolveOriginRoute("planets", "test world / payload?x=1")).toBe(
+      `/planets?world=${encodeURIComponent("test world / payload?x=1")}`
+    );
+
+    // buildLessonUrl with world parameter
+    expect(buildLessonUrl("6-2-tatabahasa-kata-adjektif", "planets", "moon-bm")).toBe(
+      "/level/6-2-tatabahasa-kata-adjektif?origin=planets&world=moon-bm"
+    );
+    expect(buildLessonUrl("1-1-meet-peromfu", "map", "moon-bm")).toBe(
+      "/level/1-1-meet-peromfu?origin=map"
+    );
+
+    // attachOriginToRoute with world parameter
+    expect(attachOriginToRoute("/level/6-2-tatabahasa-kata-adjektif", "planets", "moon-bm")).toBe(
+      "/level/6-2-tatabahasa-kata-adjektif?origin=planets&world=moon-bm"
+    );
+    expect(
+      attachOriginToRoute("/level/6-2-tatabahasa-kata-adjektif?mode=test", "planets", "moon-bm")
+    ).toBe("/level/6-2-tatabahasa-kata-adjektif?mode=test&origin=planets&world=moon-bm");
+  });
 });

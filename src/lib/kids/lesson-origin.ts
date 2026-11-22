@@ -36,26 +36,59 @@ export function parseLessonOrigin(raw: string | null | undefined): LessonOrigin 
 
 /**
  * Resolves the safe internal return route for an origin.
+ * When origin is "planets" and a world slug is provided, returns "/planets?world=[slug]".
  */
-export function resolveOriginRoute(origin: LessonOrigin | string | null | undefined): string {
+export function resolveOriginRoute(
+  origin: LessonOrigin | string | null | undefined,
+  world?: string | null | undefined
+): string {
   const valid = parseLessonOrigin(origin);
+  if (valid === "planets" && world && typeof world === "string") {
+    const sanitizedWorld = world.trim();
+    if (sanitizedWorld) {
+      return `/planets?world=${encodeURIComponent(sanitizedWorld)}`;
+    }
+  }
   return ORIGIN_ROUTES[valid];
 }
 
 /**
  * Constructs a lesson path with the allowlisted origin query parameter.
- * Preserves the exact /level/{slug} pathname.
+ * Preserves the exact /level/{slug} pathname and appends world when origin is planets.
  */
-export function buildLessonUrl(slug: string, origin: LessonOrigin = "map"): string {
+export function buildLessonUrl(
+  slug: string,
+  origin: LessonOrigin = "map",
+  world?: string | null | undefined
+): string {
   const safeOrigin = parseLessonOrigin(origin);
-  return `/level/${slug}?origin=${safeOrigin}`;
+  let url = `/level/${slug}?origin=${safeOrigin}`;
+  if (safeOrigin === "planets" && world && typeof world === "string") {
+    const sanitizedWorld = world.trim();
+    if (sanitizedWorld) {
+      url += `&world=${encodeURIComponent(sanitizedWorld)}`;
+    }
+  }
+  return url;
 }
 
 /**
  * Appends origin query param to an already existing lesson route.
+ * When origin is planets and world is provided, also appends &world=[slug].
  */
-export function attachOriginToRoute(route: string, origin: LessonOrigin = "map"): string {
+export function attachOriginToRoute(
+  route: string,
+  origin: LessonOrigin = "map",
+  world?: string | null | undefined
+): string {
   const safeOrigin = parseLessonOrigin(origin);
   const separator = route.includes("?") ? "&" : "?";
-  return `${route}${separator}origin=${safeOrigin}`;
+  let result = `${route}${separator}origin=${safeOrigin}`;
+  if (safeOrigin === "planets" && world && typeof world === "string") {
+    const sanitizedWorld = world.trim();
+    if (sanitizedWorld) {
+      result += `&world=${encodeURIComponent(sanitizedWorld)}`;
+    }
+  }
+  return result;
 }
