@@ -11,7 +11,7 @@
     {
       "number": "36",
       "name": "Inner Planets Tahun 3 KSSR Curricula",
-      "status": "pending"
+      "status": "complete"
     },
     {
       "number": "37",
@@ -30,9 +30,9 @@
     }
   ],
   "next": {
-    "command": "/gsd-progress",
-    "label": "Show progress",
-    "reason": "Unsure of state — showing progress"
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step (plan phase 37)",
+    "reason": "Phase 3 of 5 — needs a plan"
   },
-  "updated_at": "2026-11-22T14:23:28.344Z"
+  "updated_at": "2026-11-22T21:26:33.192Z"
 }
