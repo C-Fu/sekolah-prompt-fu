@@ -532,6 +532,26 @@ export const ALL_LESSON_SECTION_TITLES: Record<string, SectionTitleLookup> = {
       "Cabaran Unggul: Jaguh Dialog English",
     ],
   },
+  "7-2-creative-writing-routines": {
+    en: [
+      "Welcome to Mars: English Language Mission",
+      "Chronological Sequence Connectors",
+      "Challenge 1: Choose the Sequence Connector",
+      "Challenge 2: Assemble the Chronological Story Chain",
+      "Challenge 3: Daily Routine Magic Words",
+      "Challenge 4: Prompt Doctor — Fix the Jumbled Story",
+      "Mastery Boss: Mars Storytelling Champion",
+    ],
+    ms: [
+      "Selamat Datang ke Marikh: Misi Bahasa Inggeris",
+      "Kata Penghubung Urutan Kronologi",
+      "Cabaran 1: Pilih Kata Urutan Masa",
+      "Cabaran 2: Susun Rantaian Cerita Mengikut Urutan",
+      "Cabaran 3: Kata Ajaib Rutin Keluarga",
+      "Cabaran 4: Doktor Prompt — Rawat Cerita Bercelaru",
+      "Cabaran Unggul: Jaguh Penceritaan Marikh",
+    ],
+  },
   "8-1-matematik-tambah-bintang": {
     en: [
       "Welcome to Venus: Mathematics Mission",
@@ -550,6 +570,26 @@ export const ALL_LESSON_SECTION_TITLES: Record<string, SectionTitleLookup> = {
       "Cabaran 3: Susun Formula Prompt Matematik",
       "Cabaran 4: Rawat Prompt Matematik Kabur",
       "Cabaran Unggul: Jaguh Matematik Angkasa",
+    ],
+  },
+  "8-2-matematik-darab-bahagi": {
+    en: [
+      "Welcome to Venus: Mathematics Mission",
+      "Multiplication Arrays & Fair Sharing",
+      "Challenge 1: Calculate Battery Packs Step by Step",
+      "Challenge 2: Assemble the Math Prompt Formula",
+      "Challenge 3: Prompt vs Mistake — Equal Sharing Division",
+      "Challenge 4: Prompt Doctor — Heal the Shopping Budget under RM100",
+      "Mastery Boss: Venus Math Champion",
+    ],
+    ms: [
+      "Selamat Datang ke Zuhrah: Misi Matematik",
+      "Konsep Darab & Pembahagian Sama Rata",
+      "Cabaran 1: Kira Sel Bateri Secara Langkah Demi Langkah",
+      "Cabaran 2: Susun Formula Prompt Matematik",
+      "Cabaran 3: Prompt vs Kesilapan — Pembahagian Sama Rata",
+      "Cabaran 4: Doktor Prompt — Rawat Belanjawan Wang Bawah RM100",
+      "Cabaran Unggul: Jaguh Matematik Zuhrah",
     ],
   },
   "9-1-moral-sahabat-prihatin": {
@@ -572,6 +612,26 @@ export const ALL_LESSON_SECTION_TITLES: Record<string, SectionTitleLookup> = {
       "Cabaran Unggul: Duta Sahabat Prihatin",
     ],
   },
+  "9-2-moral-keharmonian-keluarga": {
+    en: [
+      "Welcome to Mercury: Moral Education Mission",
+      "Empathetic Persona & Family Harmony",
+      "Challenge 1: Choose a Respectful Tone for Elders",
+      "Challenge 2: Assemble the Family Assistance Prompt",
+      "Challenge 3: Prompt vs Mistake — Peaceful Conflict Resolution",
+      "Challenge 4: Prompt Doctor — Transform Demands into Loving Cooperation",
+      "Mastery Boss: Mercury Family Harmony Champion",
+    ],
+    ms: [
+      "Selamat Datang ke Utarid: Misi Pendidikan Moral",
+      "Persona Empati & Keharmonian Keluarga",
+      "Cabaran 1: Pilih Nada Santun Bersama Warga Emas",
+      "Cabaran 2: Susun Prompt Bantuan Keluarga",
+      "Cabaran 3: Prompt vs Kesilapan — Selesaikan Perselisihan Faham",
+      "Cabaran 4: Doktor Prompt — Rawat Arahan Kasar Menjadi Kerjasama Mesra",
+      "Cabaran Unggul: Duta Keharmonian Keluarga Utarid",
+    ],
+  },
   "10-1-sains-benda-hidup": {
     en: [
       "Welcome to Jupiter: Science Mission",
@@ -591,6 +651,26 @@ export const ALL_LESSON_SECTION_TITLES: Record<string, SectionTitleLookup> = {
       "Cabaran 3: Rawat Arahan Sains",
       "Cabaran 4: Susun Formula Prompt Sains",
       "Cabaran 5: Kata Ajaib Penerokaan Alam",
+      "Cabaran Unggul: Jaguh Sains Musytari",
+    ],
+  },
+  "10-2-sains-deria-tumbesaran": {
+    en: [
+      "Welcome to Jupiter: Science Mission",
+      "Physical Growth & Sensory Attributes",
+      "Challenge 1: Choose Frog Life Cycle Attributes",
+      "Challenge 2: Comparative Prompt vs Mistake",
+      "Challenge 3: Assemble the Science Prompt Formula",
+      "Challenge 4: Prompt Doctor — Heal the Plant Growth Prompt",
+      "Mastery Boss: Jupiter Science Champion",
+    ],
+    ms: [
+      "Selamat Datang ke Musytari: Misi Sains",
+      "Tumbesaran Fizikal & Sifat Deria",
+      "Cabaran 1: Pilih Atribut Kitaran Hidup Katak",
+      "Cabaran 2: Prompt Perbandingan vs Kesilapan",
+      "Cabaran 3: Susun Formula Perbandingan Sains",
+      "Cabaran 4: Doktor Prompt — Rawat Arahan Tumbesaran",
       "Cabaran Unggul: Jaguh Sains Musytari",
     ],
   },
@@ -616,6 +696,26 @@ export const ALL_LESSON_SECTION_TITLES: Record<string, SectionTitleLookup> = {
       "Cabaran Unggul: Jaguh Sejarah Zuhal",
     ],
   },
+  "11-2-sejarah-sekolah-komuniti": {
+    en: [
+      "Welcome to Saturn: History Mission",
+      "School Identity Symbols & Community Heritage",
+      "Challenge 1: Identify School Identity Symbols",
+      "Challenge 2: Historical Fact vs Myth Prompt",
+      "Challenge 3: Assemble the Community Heritage Formula",
+      "Challenge 4: Prompt Doctor — Heal the School History Prompt",
+      "Mastery Boss: Saturn History Champion",
+    ],
+    ms: [
+      "Selamat Datang ke Zuhal: Misi Sejarah",
+      "Lambang Identiti Sekolah & Warisan Komuniti",
+      "Cabaran 1: Kenal Pasti Lambang Identiti Sekolah",
+      "Cabaran 2: Prompt Sejarah vs Kesilapan",
+      "Cabaran 3: Susun Formula Perbandingan Sejarah",
+      "Cabaran 4: Doktor Prompt — Rawat Sejarah Sekolah",
+      "Cabaran Unggul: Jaguh Sejarah Zuhal",
+    ],
+  },
   "12-1-rbt-bentuk-asas": {
     en: [
       "Welcome to Uranus: Design & Tech Mission",
@@ -638,6 +738,26 @@ export const ALL_LESSON_SECTION_TITLES: Record<string, SectionTitleLookup> = {
       "Cabaran Unggul: Jaguh Reka Bentuk Uranus",
     ],
   },
+  "12-2-rbt-alatan-cantuman": {
+    en: [
+      "Welcome to Uranus: Design & Tech Mission",
+      "Hand Tools & Safe Model Assembly",
+      "Challenge 1: Choose the Right Hand Tool",
+      "Challenge 2: Assembly Prompt vs Mistake",
+      "Challenge 3: Arrange the Sequential Fastening Formula",
+      "Challenge 4: Prompt Doctor — Heal the Model Assembly Prompt",
+      "Mastery Boss: Uranus Design Champion",
+    ],
+    ms: [
+      "Selamat Datang ke Uranus: Misi RBT",
+      "Alatan Tangan & Cantuman Model Selamat",
+      "Cabaran 1: Pilih Alatan Tangan yang Tepat",
+      "Cabaran 2: Prompt Pemasangan vs Kesilapan",
+      "Cabaran 3: Susun Formula Cantuman Berurutan",
+      "Cabaran 4: Doktor Prompt — Rawat Arahan Membina Model",
+      "Cabaran Unggul: Jaguh RBT Uranus",
+    ],
+  },
   "13-1-psv-warna-imaginasi": {
     en: [
       "Welcome to Neptune: Visual Arts Mission",
@@ -657,6 +777,26 @@ export const ALL_LESSON_SECTION_TITLES: Record<string, SectionTitleLookup> = {
       "Cabaran 3: Rawat Arahan Pelukis Cilik",
       "Cabaran 4: Susun Formula Prompt Seni Visual",
       "Cabaran 5: Kata Ajaib Kanvas Ribut Neptun",
+      "Cabaran Unggul: Jaguh Seni Neptun",
+    ],
+  },
+  "13-2-psv-warna-sekunder-jalinan": {
+    en: [
+      "Welcome to Neptune: Visual Arts Mission",
+      "Secondary Color Mixing & Tactile Textures",
+      "Challenge 1: Secondary Color Mixing Formula",
+      "Challenge 2: Visual Descriptive Prompt vs Mistake",
+      "Challenge 3: Arrange the Visual Arts & Texture Formula",
+      "Challenge 4: Prompt Doctor — Heal the Art Painting Prompt",
+      "Mastery Boss: Neptune Visual Arts Champion",
+    ],
+    ms: [
+      "Selamat Datang ke Neptun: Misi Seni Visual",
+      "Campuran Warna Sekunder & Jalinan Sentuh",
+      "Cabaran 1: Campuran Warna Sekunder",
+      "Cabaran 2: Prompt Visual Deskriptif vs Kesilapan",
+      "Cabaran 3: Susun Formula Seni Visual & Jalinan",
+      "Cabaran 4: Doktor Prompt — Rawat Arahan Seni Lukis",
       "Cabaran Unggul: Jaguh Seni Neptun",
     ],
   },
