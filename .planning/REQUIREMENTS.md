@@ -6,9 +6,9 @@ Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula ac
 ## Requirements
 
 ### 3D Cosmic Warp Flight Engine & Procedural Audio
-- [ ] **WARP-01**: User experiences a bidirectional fullscreen Three.js cosmic warp flight transition overlay (`CosmicWarpOverlay`) featuring starfield acceleration, camera FOV expansion (dolly zoom 50° to 105°), destination planet color tinting, and arrival deceleration when launching missions from planetary cartography (`onLaunchMission`) and returning to orbit.
-- [ ] **WARP-02**: User hears real-time procedural Web Audio API sound effects (`src/lib/kids/sound.ts`) synthesizing warp charge, thruster rumble, and hyperdrive whoosh with 0 KB audio downloads, strictly ducking background music to 20% and canceling active speech synthesis.
-- [ ] **WARP-03**: User can immediately skip the warp animation at any time via a prominent visible "Langkau / Skip" button (minimum 44×44px hit target) or `Escape` key, and users with `prefers-reduced-motion` bypass 3D star streaks completely in favor of an instant crossfade.
+- [x] **WARP-01**: User experiences a bidirectional fullscreen Three.js cosmic warp flight transition overlay (`CosmicWarpOverlay`) featuring starfield acceleration, camera FOV expansion (dolly zoom 50° to 105°), destination planet color tinting, and arrival deceleration when launching missions from planetary cartography (`onLaunchMission`) and returning to orbit.
+- [x] **WARP-02**: User hears real-time procedural Web Audio API sound effects (`src/lib/kids/sound.ts`) synthesizing warp charge, thruster rumble, and hyperdrive whoosh with 0 KB audio downloads, strictly ducking background music to 20% and canceling active speech synthesis.
+- [x] **WARP-03**: User can immediately skip the warp animation at any time via a prominent visible "Langkau / Skip" button (minimum 44×44px hit target) or `Escape` key, and users with `prefers-reduced-motion` bypass 3D star streaks completely in favor of an instant crossfade.
 
 ### Inner Planets Tahun 3 KSSR Curriculum
 - [ ] **CURR-IN-01**: User can play Tahun 3 interactive prompt lesson for Bulan (BM: Imbuhan, Kata Hubung & Kembangan Cerita / Connecting Compound Prompt Directives) set in Eastern Maria across 7 canonical stages with rich widgets (`WordPredictor`, `PromptDoctor`, `DragDropPrompt`, `LevelComplete`).
@@ -46,9 +46,9 @@ Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula ac
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| WARP-01 | Phase 35 | Pending |
-| WARP-02 | Phase 35 | Pending |
-| WARP-03 | Phase 35 | Pending |
+| WARP-01 | Phase 35 | Complete |
+| WARP-02 | Phase 35 | Complete |
+| WARP-03 | Phase 35 | Complete |
 | CURR-IN-01 | Phase 36 | Pending |
 | CURR-IN-02 | Phase 36 | Pending |
 | CURR-IN-03 | Phase 36 | Pending |

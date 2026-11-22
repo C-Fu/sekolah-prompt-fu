@@ -19,7 +19,7 @@
 
 ### Phases
 
-- [ ] **Phase 35: 3D Cosmic Warp Flight Engine & Procedural Web Audio** - Fullscreen Three.js starfield warp overlay with procedural audio synthesis and accessible skip
+- [x] **Phase 35: 3D Cosmic Warp Flight Engine & Procedural Web Audio** - Fullscreen Three.js starfield warp overlay with procedural audio synthesis and accessible skip (completed 2026-11-22)
 - [ ] **Phase 36: Inner Planets Tahun 3 KSSR Curricula** - Author 4 complete 7-stage interactive lessons in BM and EN for Bulan, Marikh, Zuhrah, and Utarid
 - [ ] **Phase 37: Outer Planets Tahun 3 KSSR Curricula** - Author 4 complete 7-stage interactive lessons in BM and EN for Musytari, Zuhal, Uranus, and Neptun
 - [ ] **Phase 38: Planetary HUD Feature 3 Activation, Level Registry & Origin Routing** - Wire Feature 3 on all 8 celestial bodies, register levels 6.3–13.3 (43 total levels), and connect flight transitions
@@ -37,10 +37,10 @@
   1. Cadet triggers fullscreen 3D Three.js cosmic warp starfield animation with relativistic camera FOV dilation and destination-tinted particle streaks when launching missions and returning to orbit.
   2. Procedural Web Audio engine synthesizes engine rumble, warp pitch sweep, and arrival thump in real-time with 0 KB audio downloads, immediately canceling active speech synthesis and ducking background music to 20%.
   3. Cadet can instantly bypass or skip the warp animation at any time via a prominent visible "Langkau / Skip" button (≥ 44×44px) or `Escape` key, and users with `prefers-reduced-motion` immediately receive an instantaneous crossfade jump without 3D star streaks or pitch sweeps.
-**Plans**: 2 plans
+**Plans**: 2/2 plans complete
 Plans:
-- [ ] 35-01-PLAN.md — Procedural Web Audio engine & sound synthesis in sound.ts with unit tests
-- [ ] 35-02-PLAN.md — Fullscreen Three.js CosmicWarpOverlay with skip controls and reduced-motion bypass
+- [x] 35-01-PLAN.md — Procedural Web Audio engine & sound synthesis in sound.ts with unit tests
+- [x] 35-02-PLAN.md — Fullscreen Three.js CosmicWarpOverlay with skip controls and reduced-motion bypass
 **UI hint**: yes
 
 ### Phase 36: Inner Planets Tahun 3 KSSR Curricula
@@ -92,7 +92,7 @@ Plans:
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 35. 3D Cosmic Warp Flight Engine & Procedural Web Audio | v1.7 | 0/2 | Not started | - |
+| 35. 3D Cosmic Warp Flight Engine & Procedural Web Audio | v1.7 | 2/2 | Complete    | 2026-11-22 |
 | 36. Inner Planets Tahun 3 KSSR Curricula | v1.7 | 0/2 | Not started | - |
 | 37. Outer Planets Tahun 3 KSSR Curricula | v1.7 | 0/2 | Not started | - |
 | 38. Planetary HUD Feature 3 Activation, Level Registry & Origin Routing | v1.7 | 0/2 | Not started | - |

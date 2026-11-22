@@ -1,12 +1,38 @@
 {
   "contract": "1.0.0",
   "flavor": "core",
-  "milestone": "v1.7",
-  "phases": [],
+  "milestone": "v1.7 — Tahun 3 Curriculum Expansion & Cosmic Flight Transitions",
+  "phases": [
+    {
+      "number": "35",
+      "name": "3D Cosmic Warp Flight Engine & Procedural Web Audio",
+      "status": "complete"
+    },
+    {
+      "number": "36",
+      "name": "Inner Planets Tahun 3 KSSR Curricula",
+      "status": "pending"
+    },
+    {
+      "number": "37",
+      "name": "Outer Planets Tahun 3 KSSR Curricula",
+      "status": "pending"
+    },
+    {
+      "number": "38",
+      "name": "Planetary HUD Feature 3 Activation, Level Registry & Origin Routing",
+      "status": "pending"
+    },
+    {
+      "number": "39",
+      "name": "Milestone v1.7 Verification & Static Release Certification",
+      "status": "pending"
+    }
+  ],
   "next": {
-    "command": "/gsd-discuss-phase",
-    "label": "Discuss the first phase",
-    "reason": "Project initialized — plan your first phase"
+    "command": "/gsd-progress",
+    "label": "Show progress",
+    "reason": "Unsure of state — showing progress"
   },
-  "updated_at": "2026-11-22T13:12:13.482Z"
+  "updated_at": "2026-11-22T14:23:28.344Z"
 }
