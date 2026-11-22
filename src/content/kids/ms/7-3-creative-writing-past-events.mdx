@@ -1,0 +1,93 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Dataran Syrtis Major di Marikh, Planet English! Saya Peromfu, rakan sekelas anda di Tahun 3. Hari ini kita telah mendarat di atas perisai gunung berapi basalt gelap yang purba. Kita akan belajar membimbing kecerdasan buatan menulis log ekspedisi masa lampau menggunakan Past Simple Tense dan kata urutan masa kronologi!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Apabila kita meminta AI menulis tentang peristiwa ekspedisi yang telah berlaku, kita perlu menggunakan kata kerja bentuk lampau seperti discovered, traveled, dan inspected, bersama kata urutan masa seperti First, Next, Suddenly, dan Finally. Jika masa bercelaru, AI mungkin menceritakan rover pulang ke pangkalan sebelum memulakan ekspedisi!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Kata Kerja Bentuk Lampau 🕰️
+
+Peromfu mahu merekodkan penemuan sebuah tiub lava gunung berapi purba di Dataran Syrtis Major semalam. Kata kerja bentuk lampau (Past Simple) manakah yang paling tepat untuk melengkapkan ayat log ekspedisi ini?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Kata Kerja Lampau!"
+  instruction="Lengkapkan log ekspedisi ini dengan kata kerja Past Simple yang tepat:"
+  sentence="Yesterday, our rover ____ an ancient volcanic lava tube beneath the Syrtis Major basalt shield."
+  options={["discovered", "discovering", "discovers", "discover"]}
+  correctAnswer="discovered"
+  explanation="'Discovered' ialah kata kerja bentuk lampau (Past Simple) untuk perbuatan yang telah selesai semalam. Bentuk kata kerja yang lain tidak menunjukkan masa lampau yang tepat!"
+  aiThinking="Kata kerja bentuk lampau 'discovered' memberitahu saya bahawa peristiwa penemuan tiub lava ini telah selamat berlaku semalam!"
+  successMessage="Tepat sekali! AI kini dapat menulis log ekspedisi sejarah dengan garis masa yang betul!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Susun Rantaian Ekspedisi Kronologi 🔗
+
+Mari kita susun 4 fasa ekspedisi merentasi dataran basalt Syrtis Major mengikut urutan: **[First] + [Next] + [Suddenly] + [Finally]**.
+
+<DragDropPrompt
+  title="Susun Kronologi Log Ekspedisi Marikh"
+  instruction="Susun langkah ekspedisi masa lampau daripada awal perjalanan sehingga selamat kembali:"
+  pieces={[
+    "First, the rover crossed the dark basalt shield,",
+    "Next, sensors detected an ancient volcanic tube,",
+    "Suddenly, a swirling dust devil swept past,",
+    "Finally, the team returned safely to the base camp."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Rantaian kronologi dan kata kerja bentuk lampau membimbing AI membina naratif ekspedisi yang kemas!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Bandingkan Ketepatan Kronologi ⚖️
+
+Prompt manakah yang membimbing AI menulis catatan ekspedisi sejarah dengan susunan masa lampau yang teratur dan konsisten?
+
+<PromptVsMistake
+  question="Prompt manakah yang memberikan arahan penceritaan masa lampau yang jelas dan tersusun?"
+  good="Write a 4-step expedition log about discovering a Martian cave yesterday using First, Next, Suddenly, and Finally in past simple tense."
+  bad="Tell me about a Mars cave tomorrow and yesterday, maybe write whatever happens in random order."
+  explanation="Prompt yang bagus menetapkan susunan masa kronologi (First, Next, Suddenly, Finally) dan bentuk kata kerja lampau (past simple tense) supaya garis masa cerita kekal konsisten dan logik!"
+  peromfuMessage="Penetapan kata urutan dan bentuk kata kerja membantu saya menyusun jalan cerita sejarah tanpa kecelaruan!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Log Ekspedisi 🩺
+
+Peromfu membaca prompt rakan sekelas yang sangat kabur: *"Tell story about Mars yesterday"*. Mari kita rawat arahan ini dengan menambah watak rover, lokasi Dataran Syrtis Major, kata penghubung masa kronologi, dan kekangan bentuk Past Simple!
+
+<PromptDoctor
+  title="Rawat Prompt Kisah Ekspedisi Marikh"
+  brokenPrompt="Tell story about Mars yesterday"
+  problems={[
+    { issue: "Tiada Watak dan Lokasi Khusus", symptom: "Siapakah yang meneroka dan di mana peristiwa itu berlaku?", fix: "Write an expedition story about rover Peromfu exploring Syrtis Major Planum yesterday" },
+    { issue: "Tiada Kata Urutan Masa Kronologi", symptom: "Peristiwa berlaku secara bercelaru tanpa urutan masa", fix: "Write an expedition story about rover Peromfu exploring Syrtis Major Planum yesterday using First, Next, Suddenly, and Finally" },
+    { issue: "Tiada Kekangan Tatabahasa dan Had Panjang", symptom: "AI menggunakan pelbagai jenis kata kerja yang tidak konsisten", fix: "Act as an expedition chronicler. Write a short 4-step expedition log about rover Peromfu exploring Syrtis Major Planum yesterday using First, Next, Suddenly, and Finally strictly in past simple tense." }
+  ]}
+  healedPrompt="Act as an expedition chronicler. Write a short 4-step expedition log about rover Peromfu exploring Syrtis Major Planum yesterday using First, Next, Suddenly, and Finally strictly in past simple tense."
+  successMessage="Luar biasa! Anda berjaya merawat prompt menjadi panduan penceritaan masa lampau yang sangat mantap!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh Penceritaan Marikh! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Syabas, penjelajah Marikh! Anda telah menakluki cabaran English Tahun 3 di Dataran Syrtis Major dengan menguasai Past Simple Tense, penyambung urutan kronologi, dan prompt ekspedisi tersusun!
+</Panel>
+
+<LevelComplete
+  levelSlug="7-3-creative-writing-past-events"
+  stars={3}
+  message="Tahniah! Anda menguasai penulisan peristiwa masa lampau di Marikh!"
+/>
+</Section>

@@ -1,0 +1,93 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to Syrtis Major Planum on Mars, the English Language Planet! I am Peromfu, your Year 3 classmate. Today, we touched down on an ancient dark basalt volcanic shield. We will learn to guide artificial intelligence to write past expedition logs using Past Simple Tense and chronological time sequence connectors!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? When we ask the AI to recount past expedition adventures, we need consistent past tense verbs like discovered, traveled, and inspected, combined with chronological sequencing words like First, Next, Suddenly, and Finally. If the timeline is unclear, the AI might narrate the rover returning to camp before the journey even started!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose the Past Simple Verb 🕰️
+
+Peromfu wants to record the discovery of an ancient volcanic lava tube beneath Syrtis Major yesterday. Which past simple verb accurately completes this expedition log entry?
+
+<WordPredictor
+  title="Help Peromfu Pick the Past Simple Verb!"
+  instruction="Complete this expedition log with the correct Past Simple verb:"
+  sentence="Yesterday, our rover ____ an ancient volcanic lava tube beneath the Syrtis Major basalt shield."
+  options={["discovered", "discovering", "discovers", "discover"]}
+  correctAnswer="discovered"
+  explanation="'Discovered' is the past simple form indicating an action completed yesterday. Other verb forms do not express a finished past event!"
+  aiThinking="The past simple verb 'discovered' indicates that this geological discovery safely took place yesterday!"
+  successMessage="Spot on! The AI can now chronicle historical expedition logs with an accurate timeline!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Assemble the Chronological Expedition Chain 🔗
+
+Let's organize the 4 stages of our expedition across the Syrtis Major basalt shield: **[First] + [Next] + [Suddenly] + [Finally]**.
+
+<DragDropPrompt
+  title="Order the Mars Expedition Chronology"
+  instruction="Arrange the past expedition steps from departure to safe return:"
+  pieces={[
+    "First, the rover crossed the dark basalt shield,",
+    "Next, sensors detected an ancient volcanic tube,",
+    "Suddenly, a swirling dust devil swept past,",
+    "Finally, the team returned safely to the base camp."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Awesome! Chronological sequencing and consistent past tense verbs guide the AI to generate a cohesive expedition narrative!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Compare Chronological Precision ⚖️
+
+Which prompt guides the AI to write a historical expedition record with an orderly, consistent past timeline?
+
+<PromptVsMistake
+  question="Which prompt provides clear chronological instructions in the past tense?"
+  good="Write a 4-step expedition log about discovering a Martian cave yesterday using First, Next, Suddenly, and Finally in past simple tense."
+  bad="Tell me about a Mars cave tomorrow and yesterday, maybe write whatever happens in random order."
+  explanation="The effective prompt specifies chronological time connectors (First, Next, Suddenly, Finally) and past simple tense constraints so the storyline stays consistent and logical!"
+  peromfuMessage="Clear time sequence words and tense constraints help me organize historical narratives without any confusion!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal the Expedition Log 🩺
+
+A classmate wrote an ambiguous prompt: *"Tell story about Mars yesterday"*. Let's heal this prompt by adding rover characters, the Syrtis Major setting, chronological connectors, and past simple grammatical constraints!
+
+<PromptDoctor
+  title="Heal the Mars Expedition Prompt"
+  brokenPrompt="Tell story about Mars yesterday"
+  problems={[
+    { issue: "Missing Specific Character and Location", symptom: "Who explored the area and where did the mission take place?", fix: "Write an expedition story about rover Peromfu exploring Syrtis Major Planum yesterday" },
+    { issue: "No Chronological Sequence Markers", symptom: "Events occur haphazardly without chronological order", fix: "Write an expedition story about rover Peromfu exploring Syrtis Major Planum yesterday using First, Next, Suddenly, and Finally" },
+    { issue: "No Grammar and Length Constraint", symptom: "The AI mixes future and present tenses unpredictably", fix: "Act as an expedition chronicler. Write a short 4-step expedition log about rover Peromfu exploring Syrtis Major Planum yesterday using First, Next, Suddenly, and Finally strictly in past simple tense." }
+  ]}
+  healedPrompt="Act as an expedition chronicler. Write a short 4-step expedition log about rover Peromfu exploring Syrtis Major Planum yesterday using First, Next, Suddenly, and Finally strictly in past simple tense."
+  successMessage="Outstanding! You transformed a vague prompt into a disciplined chronological expedition chronicle!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss: Mars Storytelling Champion! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Spectacular work, space explorer! You conquered the Year 3 English challenges at Syrtis Major Planum on Mars by mastering Past Simple Tense, chronological sequence connectors, and multi-step expedition prompts!
+</Panel>
+
+<LevelComplete
+  levelSlug="7-3-creative-writing-past-events"
+  stars={3}
+  message="Congratulations! You mastered past events writing and chronological prompts on Mars!"
+/>
+</Section>
