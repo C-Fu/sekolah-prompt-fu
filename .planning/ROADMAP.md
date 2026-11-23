@@ -93,7 +93,9 @@ Plans:
   1. Complete automated test suite passes with 100% success rate (~550+ tests covering WebGL warp overlay, procedural audio synthesizer, HUD year-3 badges, routing, and all 43 lesson stage structures).
   2. `npm run check:vocab` passes cleanly across all 43 Malay MDX files with zero prohibited loanwords or English residual terms.
   3. `npm run verify` certifies 0 TypeScript diagnostics, 0 ESLint warnings, module import closure across all 43 levels, and 100% static production build export (`out/`).
-**Plans**: TBD
+**Plans**: 1 plan
+Plans:
+- [ ] 39-01-PLAN.md — Comprehensive automated quality verification gates & static production release certification
 
 ---
 
