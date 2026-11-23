@@ -21,7 +21,7 @@
 
 - [x] **Phase 35: 3D Cosmic Warp Flight Engine & Procedural Web Audio** - Fullscreen Three.js starfield warp overlay with procedural audio synthesis and accessible skip (completed 2026-11-22)
 - [x] **Phase 36: Inner Planets Tahun 3 KSSR Curricula** - Author 4 complete 7-stage interactive lessons in BM and EN for Bulan, Marikh, Zuhrah, and Utarid (completed 2026-11-23)
-- [ ] **Phase 37: Outer Planets Tahun 3 KSSR Curricula** - Author 4 complete 7-stage interactive lessons in BM and EN for Musytari, Zuhal, Uranus, and Neptun
+- [x] **Phase 37: Outer Planets Tahun 3 KSSR Curricula** - Author 4 complete 7-stage interactive lessons in BM and EN for Musytari, Zuhal, Uranus, and Neptun (completed 2026-11-23)
 - [ ] **Phase 38: Planetary HUD Feature 3 Activation, Level Registry & Origin Routing** - Wire Feature 3 on all 8 celestial bodies, register levels 6.3–13.3 (43 total levels), and connect flight transitions
 - [ ] **Phase 39: Milestone v1.7 Verification & Static Release Certification** - Certify unit/integration test suites, static build export, closure check, vocabulary guard, and zero regressions
 
@@ -65,10 +65,10 @@ Plans:
   1. Cadets can play 4 complete Tahun 3 lessons for Musytari (Sains: Tabiat Pemakanan Haiwan & Struktur Gigi), Zuhal (Sejarah: Sejarah Kawasan Setempat & Tokoh Pemimpin), Uranus (RBT: Algoritma, Carta Alir & Litar Elektrik), and Neptun (PSV: Media Campuran, Kolaj & Montaj).
   2. Each lesson spans at least 7 canonical `<Section>` stages with rich interactive prompt widgets reinforcing STEM, humanities, and arts domain reasoning with KBAT constraints.
   3. All 4 outer planet lessons are authored symmetrically in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) with zero untranslated residuals and 100% clean pass against `scripts/check-ms-vocabulary.js`.
-**Plans**: 2 plans
+**Plans**: 2/2 plans complete
 Plans:
-- [ ] 37-01-PLAN.md — Musytari Sains (10.3) & Zuhal Sejarah (11.3) Tahun 3 lessons in ms and en + test harness expansion
-- [ ] 37-02-PLAN.md — Uranus RBT (12.3) & Neptun PSV (13.3) Tahun 3 lessons in ms and en + test harness expansion
+- [x] 37-01-PLAN.md — Musytari Sains (10.3) & Zuhal Sejarah (11.3) Tahun 3 lessons in ms and en + test harness expansion
+- [x] 37-02-PLAN.md — Uranus RBT (12.3) & Neptun PSV (13.3) Tahun 3 lessons in ms and en + test harness expansion
 **UI hint**: yes
 
 ### Phase 38: Planetary HUD Feature 3 Activation, Level Registry & Origin Routing
@@ -100,7 +100,7 @@ Plans:
 |-------|-----------|----------------|--------|-----------|
 | 35. 3D Cosmic Warp Flight Engine & Procedural Web Audio | v1.7 | 2/2 | Complete    | 2026-11-22 |
 | 36. Inner Planets Tahun 3 KSSR Curricula | v1.7 | 2/2 | Complete    | 2026-11-23 |
-| 37. Outer Planets Tahun 3 KSSR Curricula | v1.7 | 0/2 | Not started | - |
+| 37. Outer Planets Tahun 3 KSSR Curricula | v1.7 | 2/2 | Complete    | 2026-11-23 |
 | 38. Planetary HUD Feature 3 Activation, Level Registry & Origin Routing | v1.7 | 0/2 | Not started | - |
 | 39. Milestone v1.7 Verification & Static Release Certification | v1.7 | 0/1 | Not started | - |
 
