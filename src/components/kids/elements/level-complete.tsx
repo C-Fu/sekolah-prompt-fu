@@ -37,6 +37,12 @@ export function LevelComplete({
     ? t("levelComplete.backToMap")
     : resolvedReturn;
 
+  // Append warp=arrival when returning to cartography from planets origin per NAV-02
+  const formattedReturnRoute =
+    origin === "planets"
+      ? `${returnRoute}${returnRoute.includes("?") ? "&" : "?"}warp=arrival`
+      : returnRoute;
+
   const isGraduationCapstone = levelSlug === "5-4-graduation-day";
 
   useEffect(() => {
@@ -142,7 +148,7 @@ export function LevelComplete({
             </Link>
           ) : (
             <Link 
-              href={returnRoute}
+              href={formattedReturnRoute}
               className="pixel-btn pixel-btn-green px-8 py-3 text-xl text-center"
             >
               {returnLabel}
@@ -150,7 +156,7 @@ export function LevelComplete({
           )}
           
           <Link 
-            href={returnRoute}
+            href={formattedReturnRoute}
             className="pixel-btn pixel-btn-amber px-8 py-3 text-xl text-center"
           >
             <span className="flex items-center justify-center gap-2">

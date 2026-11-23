@@ -26,6 +26,7 @@ import {
   raycastSolarSystem,
 } from './planetary-interaction';
 import { JourneyTip } from '@/components/kids/elements/journey-tip';
+import { CosmicWarpOverlay } from '@/components/kids/transitions/cosmic-warp-overlay';
 
 export interface PlanetaryExplorerProps {
   initialMode?: ExplorerMode;
@@ -85,6 +86,18 @@ export function PlanetaryExplorer({
   // SSR-safe client mount guard per D-04
   const [isMounted, setIsMounted] = useState<boolean>(false);
 
+  // Cosmic Warp Overlay State (NAV-02)
+  const [warpConfig, setWarpConfig] = useState<{
+    isOpen: boolean;
+    direction: 'departure' | 'arrival';
+    destinationName?: string;
+    destinationColor?: string;
+    pendingRoute?: string;
+  }>({
+    isOpen: false,
+    direction: 'departure',
+  });
+
   // WebGL renderer failure state (D-08, E3 error)
   const [webglError, setWebglError] = useState<boolean>(false);
   const handleRendererError = useCallback((_err: unknown) => {
@@ -101,6 +114,9 @@ export function PlanetaryExplorer({
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const worldParam = params.get('world');
+      const warpParam = params.get('warp');
+      let targetPlanet: Planet | undefined;
+
       if (worldParam) {
         const found = PLANET_WORLDS.find(
           (p) =>
@@ -110,6 +126,7 @@ export function PlanetaryExplorer({
             p.celestialBodyMs.toLowerCase() === worldParam.toLowerCase()
         );
         if (found) {
+          targetPlanet = found;
           setActivePlanetId(found.id);
           setActiveFeatureIndex(0);
           setMode('planet-cartography');
@@ -120,8 +137,27 @@ export function PlanetaryExplorer({
           });
         }
       }
+
+      if (warpParam === 'arrival') {
+        const arrivalPlanet = targetPlanet || (initialPlanetId ? getPlanetWorld(initialPlanetId) : undefined) || PLANET_WORLDS[0];
+        setWarpConfig({
+          isOpen: true,
+          direction: 'arrival',
+          destinationName: isMs ? arrivalPlanet.celestialBodyMs : arrivalPlanet.celestialBody,
+          destinationColor: arrivalPlanet.accentColor || arrivalPlanet.themeColor,
+        });
+
+        // Clean up warp param from URL without trigger reload
+        try {
+          const newUrl = new URL(window.location.href);
+          newUrl.searchParams.delete('warp');
+          window.history.replaceState({}, '', newUrl.toString());
+        } catch {
+          // ignore in testing environments without full window.history
+        }
+      }
     }
-  }, []);
+  }, [initialPlanetId, isMs]);
 
   // Resolve active planet world object
   const activePlanet: Planet =
@@ -173,11 +209,34 @@ export function PlanetaryExplorer({
       } else {
         const destRoute = resolveMissionRoute(activePlanet.id, feature);
         // Attach allowlisted planets origin and world slug per D-08, CLAR-03, D-03
-        router.push(attachOriginToRoute(destRoute, 'planets', activePlanet.id));
+        const targetUrl = attachOriginToRoute(destRoute, 'planets', activePlanet.id);
+        const featName = isMs ? feature.nameMs : feature.name;
+        const planetColor = activePlanet.accentColor || activePlanet.themeColor;
+
+        setWarpConfig({
+          isOpen: true,
+          direction: 'departure',
+          destinationName: featName,
+          destinationColor: planetColor,
+          pendingRoute: targetUrl,
+        });
       }
     },
-    [activePlanet, onLaunchMission, router]
+    [activePlanet, isMs, onLaunchMission]
   );
+
+  const handleWarpComplete = useCallback(() => {
+    setWarpConfig((prev) => {
+      if (prev.pendingRoute) {
+        router.push(prev.pendingRoute);
+      }
+      return {
+        isOpen: false,
+        direction: 'departure',
+        pendingRoute: undefined,
+      };
+    });
+  }, [router]);
 
   // Compute polite announcer message
   let statusMessage = '';
@@ -438,6 +497,15 @@ export function PlanetaryExplorer({
           onLaunchMission={handleLaunchMission}
         />
       )}
+
+      {/* Cosmic Warp Overlay for departure flight and arrival crossfade (NAV-02) */}
+      <CosmicWarpOverlay
+        isOpen={warpConfig.isOpen}
+        direction={warpConfig.direction}
+        destinationName={warpConfig.destinationName}
+        destinationColor={warpConfig.destinationColor}
+        onComplete={handleWarpComplete}
+      />
     </div>
   );
 }
