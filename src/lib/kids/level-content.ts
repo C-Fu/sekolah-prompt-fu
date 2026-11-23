@@ -128,20 +128,28 @@ const L_en__5_3_prompt_remix = () => import("@/content/kids/en/5-3-prompt-remix.
 const L_en__5_4_graduation_day = () => import("@/content/kids/en/5-4-graduation-day.mdx");
 const L_en__6_1_bm_kucing_peromfu = () => import("@/content/kids/en/6-1-bm-kucing-peromfu.mdx");
 const L_en__6_2_tatabahasa_kata_adjektif = () => import("@/content/kids/en/6-2-tatabahasa-kata-adjektif.mdx");
+const L_en__6_3_tatabahasa_imbuhan_cerita = () => import("@/content/kids/en/6-3-tatabahasa-imbuhan-cerita.mdx");
 const L_en__7_1_english_colorful_toys = () => import("@/content/kids/en/7-1-english-colorful-toys.mdx");
 const L_en__7_2_creative_writing_routines = () => import("@/content/kids/en/7-2-creative-writing-routines.mdx");
+const L_en__7_3_creative_writing_past_events = () => import("@/content/kids/en/7-3-creative-writing-past-events.mdx");
 const L_en__8_1_matematik_tambah_bintang = () => import("@/content/kids/en/8-1-matematik-tambah-bintang.mdx");
 const L_en__8_2_matematik_darab_bahagi = () => import("@/content/kids/en/8-2-matematik-darab-bahagi.mdx");
+const L_en__8_3_matematik_darab_bajet = () => import("@/content/kids/en/8-3-matematik-darab-bajet.mdx");
 const L_en__9_1_moral_sahabat_prihatin = () => import("@/content/kids/en/9-1-moral-sahabat-prihatin.mdx");
 const L_en__9_2_moral_keharmonian_keluarga = () => import("@/content/kids/en/9-2-moral-keharmonian-keluarga.mdx");
+const L_en__9_3_moral_kerjasama_komuniti = () => import("@/content/kids/en/9-3-moral-kerjasama-komuniti.mdx");
 const L_en__10_1_sains_benda_hidup = () => import("@/content/kids/en/10-1-sains-benda-hidup.mdx");
 const L_en__10_2_sains_deria_tumbesaran = () => import("@/content/kids/en/10-2-sains-deria-tumbesaran.mdx");
+const L_en__10_3_sains_haiwan_gigi_tumbuhan = () => import("@/content/kids/en/10-3-sains-haiwan-gigi-tumbuhan.mdx");
 const L_en__11_1_sejarah_garis_masa = () => import("@/content/kids/en/11-1-sejarah-garis-masa.mdx");
 const L_en__11_2_sejarah_sekolah_komuniti = () => import("@/content/kids/en/11-2-sejarah-sekolah-komuniti.mdx");
+const L_en__11_3_sejarah_kawasan_pemimpin = () => import("@/content/kids/en/11-3-sejarah-kawasan-pemimpin.mdx");
 const L_en__12_1_rbt_bentuk_asas = () => import("@/content/kids/en/12-1-rbt-bentuk-asas.mdx");
 const L_en__12_2_rbt_alatan_cantuman = () => import("@/content/kids/en/12-2-rbt-alatan-cantuman.mdx");
+const L_en__12_3_rbt_algoritma_litar_elektrik = () => import("@/content/kids/en/12-3-rbt-algoritma-litar-elektrik.mdx");
 const L_en__13_1_psv_warna_imaginasi = () => import("@/content/kids/en/13-1-psv-warna-imaginasi.mdx");
 const L_en__13_2_psv_warna_sekunder_jalinan = () => import("@/content/kids/en/13-2-psv-warna-sekunder-jalinan.mdx");
+const L_en__13_3_psv_media_campuran_corak = () => import("@/content/kids/en/13-3-psv-media-campuran-corak.mdx");
 const L_es__1_1_meet_peromfu = () => import("@/content/kids/es/1-1-meet-peromfu.mdx");
 const L_es__1_2_first_words = () => import("@/content/kids/es/1-2-first-words.mdx");
 const L_es__1_3_being_clear = () => import("@/content/kids/es/1-3-being-clear.mdx");
@@ -372,20 +380,28 @@ const L_ms__5_3_prompt_remix = () => import("@/content/kids/ms/5-3-prompt-remix.
 const L_ms__5_4_graduation_day = () => import("@/content/kids/ms/5-4-graduation-day.mdx");
 const L_ms__6_1_bm_kucing_peromfu = () => import("@/content/kids/ms/6-1-bm-kucing-peromfu.mdx");
 const L_ms__6_2_tatabahasa_kata_adjektif = () => import("@/content/kids/ms/6-2-tatabahasa-kata-adjektif.mdx");
+const L_ms__6_3_tatabahasa_imbuhan_cerita = () => import("@/content/kids/ms/6-3-tatabahasa-imbuhan-cerita.mdx");
 const L_ms__7_1_english_colorful_toys = () => import("@/content/kids/ms/7-1-english-colorful-toys.mdx");
 const L_ms__7_2_creative_writing_routines = () => import("@/content/kids/ms/7-2-creative-writing-routines.mdx");
+const L_ms__7_3_creative_writing_past_events = () => import("@/content/kids/ms/7-3-creative-writing-past-events.mdx");
 const L_ms__8_1_matematik_tambah_bintang = () => import("@/content/kids/ms/8-1-matematik-tambah-bintang.mdx");
 const L_ms__8_2_matematik_darab_bahagi = () => import("@/content/kids/ms/8-2-matematik-darab-bahagi.mdx");
+const L_ms__8_3_matematik_darab_bajet = () => import("@/content/kids/ms/8-3-matematik-darab-bajet.mdx");
 const L_ms__9_1_moral_sahabat_prihatin = () => import("@/content/kids/ms/9-1-moral-sahabat-prihatin.mdx");
 const L_ms__9_2_moral_keharmonian_keluarga = () => import("@/content/kids/ms/9-2-moral-keharmonian-keluarga.mdx");
+const L_ms__9_3_moral_kerjasama_komuniti = () => import("@/content/kids/ms/9-3-moral-kerjasama-komuniti.mdx");
 const L_ms__10_1_sains_benda_hidup = () => import("@/content/kids/ms/10-1-sains-benda-hidup.mdx");
 const L_ms__10_2_sains_deria_tumbesaran = () => import("@/content/kids/ms/10-2-sains-deria-tumbesaran.mdx");
+const L_ms__10_3_sains_haiwan_gigi_tumbuhan = () => import("@/content/kids/ms/10-3-sains-haiwan-gigi-tumbuhan.mdx");
 const L_ms__11_1_sejarah_garis_masa = () => import("@/content/kids/ms/11-1-sejarah-garis-masa.mdx");
 const L_ms__11_2_sejarah_sekolah_komuniti = () => import("@/content/kids/ms/11-2-sejarah-sekolah-komuniti.mdx");
+const L_ms__11_3_sejarah_kawasan_pemimpin = () => import("@/content/kids/ms/11-3-sejarah-kawasan-pemimpin.mdx");
 const L_ms__12_1_rbt_bentuk_asas = () => import("@/content/kids/ms/12-1-rbt-bentuk-asas.mdx");
 const L_ms__12_2_rbt_alatan_cantuman = () => import("@/content/kids/ms/12-2-rbt-alatan-cantuman.mdx");
+const L_ms__12_3_rbt_algoritma_litar_elektrik = () => import("@/content/kids/ms/12-3-rbt-algoritma-litar-elektrik.mdx");
 const L_ms__13_1_psv_warna_imaginasi = () => import("@/content/kids/ms/13-1-psv-warna-imaginasi.mdx");
 const L_ms__13_2_psv_warna_sekunder_jalinan = () => import("@/content/kids/ms/13-2-psv-warna-sekunder-jalinan.mdx");
+const L_ms__13_3_psv_media_campuran_corak = () => import("@/content/kids/ms/13-3-psv-media-campuran-corak.mdx");
 
 const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLevelContent }>>> = {
   ar: {
@@ -494,20 +510,28 @@ const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLe
     "5-4-graduation-day": L_en__5_4_graduation_day,
     "6-1-bm-kucing-peromfu": L_en__6_1_bm_kucing_peromfu,
     "6-2-tatabahasa-kata-adjektif": L_en__6_2_tatabahasa_kata_adjektif,
+    "6-3-tatabahasa-imbuhan-cerita": L_en__6_3_tatabahasa_imbuhan_cerita,
     "7-1-english-colorful-toys": L_en__7_1_english_colorful_toys,
     "7-2-creative-writing-routines": L_en__7_2_creative_writing_routines,
+    "7-3-creative-writing-past-events": L_en__7_3_creative_writing_past_events,
     "8-1-matematik-tambah-bintang": L_en__8_1_matematik_tambah_bintang,
     "8-2-matematik-darab-bahagi": L_en__8_2_matematik_darab_bahagi,
+    "8-3-matematik-darab-bajet": L_en__8_3_matematik_darab_bajet,
     "9-1-moral-sahabat-prihatin": L_en__9_1_moral_sahabat_prihatin,
     "9-2-moral-keharmonian-keluarga": L_en__9_2_moral_keharmonian_keluarga,
+    "9-3-moral-kerjasama-komuniti": L_en__9_3_moral_kerjasama_komuniti,
     "10-1-sains-benda-hidup": L_en__10_1_sains_benda_hidup,
     "10-2-sains-deria-tumbesaran": L_en__10_2_sains_deria_tumbesaran,
+    "10-3-sains-haiwan-gigi-tumbuhan": L_en__10_3_sains_haiwan_gigi_tumbuhan,
     "11-1-sejarah-garis-masa": L_en__11_1_sejarah_garis_masa,
     "11-2-sejarah-sekolah-komuniti": L_en__11_2_sejarah_sekolah_komuniti,
+    "11-3-sejarah-kawasan-pemimpin": L_en__11_3_sejarah_kawasan_pemimpin,
     "12-1-rbt-bentuk-asas": L_en__12_1_rbt_bentuk_asas,
     "12-2-rbt-alatan-cantuman": L_en__12_2_rbt_alatan_cantuman,
+    "12-3-rbt-algoritma-litar-elektrik": L_en__12_3_rbt_algoritma_litar_elektrik,
     "13-1-psv-warna-imaginasi": L_en__13_1_psv_warna_imaginasi,
     "13-2-psv-warna-sekunder-jalinan": L_en__13_2_psv_warna_sekunder_jalinan,
+    "13-3-psv-media-campuran-corak": L_en__13_3_psv_media_campuran_corak,
   },
   es: {
     "1-1-meet-peromfu": L_es__1_1_meet_peromfu,
@@ -762,20 +786,28 @@ const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLe
     "5-4-graduation-day": L_ms__5_4_graduation_day,
     "6-1-bm-kucing-peromfu": L_ms__6_1_bm_kucing_peromfu,
     "6-2-tatabahasa-kata-adjektif": L_ms__6_2_tatabahasa_kata_adjektif,
+    "6-3-tatabahasa-imbuhan-cerita": L_ms__6_3_tatabahasa_imbuhan_cerita,
     "7-1-english-colorful-toys": L_ms__7_1_english_colorful_toys,
     "7-2-creative-writing-routines": L_ms__7_2_creative_writing_routines,
+    "7-3-creative-writing-past-events": L_ms__7_3_creative_writing_past_events,
     "8-1-matematik-tambah-bintang": L_ms__8_1_matematik_tambah_bintang,
     "8-2-matematik-darab-bahagi": L_ms__8_2_matematik_darab_bahagi,
+    "8-3-matematik-darab-bajet": L_ms__8_3_matematik_darab_bajet,
     "9-1-moral-sahabat-prihatin": L_ms__9_1_moral_sahabat_prihatin,
     "9-2-moral-keharmonian-keluarga": L_ms__9_2_moral_keharmonian_keluarga,
+    "9-3-moral-kerjasama-komuniti": L_ms__9_3_moral_kerjasama_komuniti,
     "10-1-sains-benda-hidup": L_ms__10_1_sains_benda_hidup,
     "10-2-sains-deria-tumbesaran": L_ms__10_2_sains_deria_tumbesaran,
+    "10-3-sains-haiwan-gigi-tumbuhan": L_ms__10_3_sains_haiwan_gigi_tumbuhan,
     "11-1-sejarah-garis-masa": L_ms__11_1_sejarah_garis_masa,
     "11-2-sejarah-sekolah-komuniti": L_ms__11_2_sejarah_sekolah_komuniti,
+    "11-3-sejarah-kawasan-pemimpin": L_ms__11_3_sejarah_kawasan_pemimpin,
     "12-1-rbt-bentuk-asas": L_ms__12_1_rbt_bentuk_asas,
     "12-2-rbt-alatan-cantuman": L_ms__12_2_rbt_alatan_cantuman,
+    "12-3-rbt-algoritma-litar-elektrik": L_ms__12_3_rbt_algoritma_litar_elektrik,
     "13-1-psv-warna-imaginasi": L_ms__13_1_psv_warna_imaginasi,
     "13-2-psv-warna-sekunder-jalinan": L_ms__13_2_psv_warna_sekunder_jalinan,
+    "13-3-psv-media-campuran-corak": L_ms__13_3_psv_media_campuran_corak,
   },
 };
 
