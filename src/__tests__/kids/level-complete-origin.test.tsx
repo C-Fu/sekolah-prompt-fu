@@ -97,23 +97,34 @@ describe("LevelComplete Origin-Aware Routing & Progression (CLAR-03)", () => {
     expect(screen.getByText("Return to Earth map")).toBeInTheDocument();
   });
 
-  it("returns to /planets and carries planets origin to next level when origin is planets", () => {
+  it("returns to /planets with warp=arrival and carries planets origin to next level when origin is planets", () => {
     render(
       <LessonOriginProvider initialOrigin="planets">
         <LevelComplete levelSlug="1-1-meet-peromfu" stars={3} />
       </LessonOriginProvider>
     );
 
-    // Return link goes to /planets
+    // Return link goes to /planets?warp=arrival per NAV-02
     const planetReturnLink = screen.getByRole("link", { name: /Return to Planets/i });
-    expect(planetReturnLink).toHaveAttribute("href", "/planets");
+    expect(planetReturnLink).toHaveAttribute("href", "/planets?warp=arrival");
 
     // Next Level link propagates ?origin=planets
     const nextLevelLink = screen.getByRole("link", { name: /Next Level/i });
     expect(nextLevelLink).toHaveAttribute("href", "/level/1-2-first-words?origin=planets");
   });
 
-  it("renders localized return copy in Bahasa Melayu", () => {
+  it("returns to /planets?world=[worldId]&warp=arrival when world is provided", () => {
+    render(
+      <LessonOriginProvider initialOrigin="planets" initialWorld="moon-bm">
+        <LevelComplete levelSlug="1-1-meet-peromfu" stars={3} />
+      </LessonOriginProvider>
+    );
+
+    const planetReturnLink = screen.getByRole("link", { name: /Return to Planets/i });
+    expect(planetReturnLink).toHaveAttribute("href", "/planets?world=moon-bm&warp=arrival");
+  });
+
+  it("renders localized return copy in Bahasa Melayu with warp=arrival", () => {
     currentLocale = "ms";
     render(
       <LessonOriginProvider initialOrigin="planets">
@@ -121,6 +132,6 @@ describe("LevelComplete Origin-Aware Routing & Progression (CLAR-03)", () => {
       </LessonOriginProvider>
     );
 
-    expect(screen.getByRole("link", { name: /Kembali ke Planet/i })).toHaveAttribute("href", "/planets");
+    expect(screen.getByRole("link", { name: /Kembali ke Planet/i })).toHaveAttribute("href", "/planets?warp=arrival");
   });
 });

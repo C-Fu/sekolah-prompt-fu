@@ -50,6 +50,21 @@ vi.mock('next/navigation', () => ({
   }),
 }));
 
+// Mock CosmicWarpOverlay for PlanetaryExplorer test harness
+vi.mock('@/components/kids/transitions/cosmic-warp-overlay', () => ({
+  CosmicWarpOverlay: ({ isOpen, direction, destinationName, onComplete }: any) => {
+    if (!isOpen) return null;
+    return (
+      <div data-testid="cosmic-warp-overlay" data-direction={direction} data-destination={destinationName}>
+        <span>Warp Overlay</span>
+        <button data-testid="warp-skip-button" onClick={onComplete}>
+          Skip
+        </button>
+      </div>
+    );
+  },
+}));
+
 // Dynamic mock state for Three.js WebGLRenderer testing
 const threeMockState = vi.hoisted(() => ({
   shouldThrow: false,
@@ -238,6 +253,11 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     const launchBtn = screen.getByRole('button', { name: /start mission/i });
     fireEvent.click(launchBtn);
 
+    // Warp overlay appears and completing it triggers router navigation
+    expect(screen.getByTestId('cosmic-warp-overlay')).toBeInTheDocument();
+    const skipBtn = screen.getByTestId('warp-skip-button');
+    fireEvent.click(skipBtn);
+
     expect(pushMock).toHaveBeenCalledWith('/level/6-1-bm-kucing-peromfu?origin=planets&world=moon-bm');
   });
 
@@ -306,6 +326,8 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     // 3. Launch mission without canvas interaction
     const launchBtn = screen.getByRole('button', { name: /start mission/i });
     fireEvent.click(launchBtn);
+    expect(screen.getByTestId('cosmic-warp-overlay')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('warp-skip-button'));
 
     expect(pushMock).toHaveBeenCalledTimes(1);
     expect(pushMock).toHaveBeenCalledWith('/level/7-2-creative-writing-routines?origin=planets&world=mars-english');
@@ -340,6 +362,8 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
 
     const launchBtn = screen.getByRole('button', { name: /mula misi/i });
     fireEvent.click(launchBtn);
+    expect(screen.getByTestId('cosmic-warp-overlay')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('warp-skip-button'));
 
     expect(pushMock).toHaveBeenCalledWith('/level/6-1-bm-kucing-peromfu?origin=planets&world=moon-bm');
   });
@@ -369,10 +393,12 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     const feat0 = marsWorld.features[0];
     const feat1 = marsWorld.features[1];
     const feat2 = marsWorld.features[2];
+    const feat3 = marsWorld.features[3];
 
     const btn0 = screen.getByTestId(`feature-button-${feat0.id}`);
     const btn1 = screen.getByTestId(`feature-button-${feat1.id}`);
     const btn2 = screen.getByTestId(`feature-button-${feat2.id}`);
+    const btn3 = screen.getByTestId(`feature-button-${feat3.id}`);
 
     // Click feat 0
     btn0.focus();
@@ -389,12 +415,12 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     expect(btn1).toHaveAttribute('aria-pressed', 'true');
     expect(btn2).toHaveAttribute('aria-pressed', 'false');
 
-    // Click neighboring feat 2 (Feature 3, placeholder without mission)
-    btn2.focus();
-    fireEvent.click(btn2);
-    expect(document.activeElement).toBe(btn2);
+    // Click neighboring feat 3 (Feature 4, placeholder without mission)
+    btn3.focus();
+    fireEvent.click(btn3);
+    expect(document.activeElement).toBe(btn3);
     expect(btn1).toHaveAttribute('aria-pressed', 'false');
-    expect(btn2).toHaveAttribute('aria-pressed', 'true');
+    expect(btn3).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('no-mission-reason')).toBeInTheDocument();
 
     // Click back to feat 1 (Feature 2, active Year 2 mission)
@@ -402,12 +428,14 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     fireEvent.click(btn1);
     expect(document.activeElement).toBe(btn1);
     expect(btn1).toHaveAttribute('aria-pressed', 'true');
-    expect(btn2).toHaveAttribute('aria-pressed', 'false');
+    expect(btn3).toHaveAttribute('aria-pressed', 'false');
     expect(status).toHaveTextContent(`Selected: ${feat1.name}. Read the details, then start a mission.`);
 
     // Launch mission from selected feature (feat 1, Feature 2)
     const launchBtn = screen.getByRole('button', { name: /start mission/i });
     fireEvent.click(launchBtn);
+    expect(screen.getByTestId('cosmic-warp-overlay')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('warp-skip-button'));
     expect(pushMock).toHaveBeenCalledTimes(1);
     expect(pushMock).toHaveBeenCalledWith('/level/7-2-creative-writing-routines?origin=planets&world=mars-english');
 
@@ -444,6 +472,8 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
 
     const venusLaunchBtn = screen.getByRole('button', { name: /start mission/i });
     fireEvent.click(venusLaunchBtn);
+    expect(screen.getByTestId('cosmic-warp-overlay')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('warp-skip-button'));
     expect(pushMock).toHaveBeenCalledWith('/level/8-1-matematik-tambah-bintang?origin=planets&world=venus-matematik');
   });
 
@@ -479,6 +509,8 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
       // Launch mission works and is not rerouted
       const launchBtn = screen.getByRole('button', { name: /start mission/i });
       fireEvent.click(launchBtn);
+      expect(screen.getByTestId('cosmic-warp-overlay')).toBeInTheDocument();
+      fireEvent.click(screen.getByTestId('warp-skip-button'));
       expect(pushMock).toHaveBeenCalledWith('/level/7-1-english-colorful-toys?origin=planets&world=mars-english');
     } finally {
       threeMockState.shouldThrow = false;
@@ -508,6 +540,8 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
 
       const launchBtn = screen.getByRole('button', { name: /mula misi/i });
       fireEvent.click(launchBtn);
+      expect(screen.getByTestId('cosmic-warp-overlay')).toBeInTheDocument();
+      fireEvent.click(screen.getByTestId('warp-skip-button'));
       expect(pushMock).toHaveBeenCalledWith('/level/6-1-bm-kucing-peromfu?origin=planets&world=moon-bm');
     } finally {
       threeMockState.shouldThrow = false;
@@ -565,6 +599,9 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
         expect(launchBtn).toBeInTheDocument();
         fireEvent.click(launchBtn);
 
+        expect(screen.getByTestId('cosmic-warp-overlay')).toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('warp-skip-button'));
+
         expect(pushMock).toHaveBeenCalledTimes(1);
         expect(pushMock).toHaveBeenCalledWith(expectedRoute);
       });
@@ -590,6 +627,9 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
       const launchBtn = screen.getByRole('button', { name: /start mission/i });
       expect(launchBtn).toBeInTheDocument();
       fireEvent.click(launchBtn);
+
+      expect(screen.getByTestId('cosmic-warp-overlay')).toBeInTheDocument();
+      fireEvent.click(screen.getByTestId('warp-skip-button'));
 
       expect(pushMock).toHaveBeenCalledTimes(1);
       expect(pushMock).toHaveBeenCalledWith(
@@ -635,6 +675,64 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
         expect(screen.queryByTestId('planetary-hud-root')).not.toBeInTheDocument();
         expect(screen.getByTestId('planet-selector-bar')).toBeInTheDocument();
         expect(screen.getByRole('heading', { name: /solar system explorer/i })).toBeInTheDocument();
+      } finally {
+        Object.defineProperty(window, 'location', {
+          writable: true,
+          value: originalLocation,
+        });
+      }
+    });
+
+    it('launches Feature 3 mission with CosmicWarpOverlay departure flight routing to Year 3 lesson', () => {
+      pushMock.mockClear();
+      render(
+        <PlanetaryExplorer
+          initialMode="planet-cartography"
+          initialPlanetId="mars-english"
+        />
+      );
+
+      // Select Feature 3 (syrtis-major)
+      const mars = PLANET_WORLDS.find((p) => p.id === 'mars-english')!;
+      const feat3 = mars.features[2];
+      const feat3Btn = screen.getByTestId(`feature-button-${feat3.id}`);
+      fireEvent.click(feat3Btn);
+
+      const launchBtn = screen.getByRole('button', { name: /start mission/i });
+      expect(launchBtn).toBeInTheDocument();
+      fireEvent.click(launchBtn);
+
+      const warpOverlay = screen.getByTestId('cosmic-warp-overlay');
+      expect(warpOverlay).toBeInTheDocument();
+      expect(warpOverlay).toHaveAttribute('data-direction', 'departure');
+
+      fireEvent.click(screen.getByTestId('warp-skip-button'));
+
+      expect(pushMock).toHaveBeenCalledTimes(1);
+      expect(pushMock).toHaveBeenCalledWith(
+        '/level/7-3-creative-writing-past-events?origin=planets&world=mars-english'
+      );
+    });
+
+    it('triggers CosmicWarpOverlay arrival flight when mounted with ?origin=planets&world=moon-bm&warp=arrival', () => {
+      const originalLocation = window.location;
+      try {
+        const mockLocation = new URL('https://example.com/planets?origin=planets&world=moon-bm&warp=arrival');
+        Object.defineProperty(window, 'location', {
+          writable: true,
+          value: mockLocation,
+        });
+
+        render(<PlanetaryExplorer />);
+
+        const warpOverlay = screen.getByTestId('cosmic-warp-overlay');
+        expect(warpOverlay).toBeInTheDocument();
+        expect(warpOverlay).toHaveAttribute('data-direction', 'arrival');
+        expect(warpOverlay).toHaveAttribute('data-destination', 'Moon');
+
+        // Skip/complete arrival warp
+        fireEvent.click(screen.getByTestId('warp-skip-button'));
+        expect(screen.queryByTestId('cosmic-warp-overlay')).toBeNull();
       } finally {
         Object.defineProperty(window, 'location', {
           writable: true,
