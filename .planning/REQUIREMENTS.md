@@ -24,7 +24,7 @@ Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula ac
 - [ ] **CURR-OUT-05**: All 8 new lessons are symmetrically authored in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) with zero silent fallbacks and strict compliance with `scripts/check-ms-vocabulary.js`.
 
 ### Planetary HUD & Level Routing
-- [ ] **NAV-01**: Feature 3 (Tahun 3 geological landmark) across all 8 celestial bodies in `planetary-hud.tsx` is wired with active mission launch buttons, destination-tinted flight triggers, and "Tahun 3 / Year 3" visual badges.
+- [x] **NAV-01**: Feature 3 (Tahun 3 geological landmark) across all 8 celestial bodies in `planetary-hud.tsx` is wired with active mission launch buttons, destination-tinted flight triggers, and "Tahun 3 / Year 3" visual badges.
 - [ ] **NAV-02**: New levels (6.3, 7.3, 8.3, 9.3, 10.3, 11.3, 12.3, 13.3) registered in `levels.ts`, `level-content.ts`, and `section-titles.ts`, expanding total application level count from 35 to 43 with bidirectional origin tracking (`?origin=planets&world=[slug]`).
 
 ### Quality, Verification & Performance
@@ -58,7 +58,7 @@ Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula ac
 | CURR-OUT-03 | Phase 37 | Pending |
 | CURR-OUT-04 | Phase 37 | Pending |
 | CURR-OUT-05 | Phase 36, Phase 37 | Pending |
-| NAV-01 | Phase 38 | Pending |
+| NAV-01 | Phase 38 | Complete |
 | NAV-02 | Phase 38 | Pending |
 | VERIF-01 | Phase 39 | Pending |
 | VERIF-02 | Phase 39 | Pending |

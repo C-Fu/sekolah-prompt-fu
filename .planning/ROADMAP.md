@@ -79,9 +79,9 @@ Plans:
   1. Telemetry HUD activates Feature 3 across all 8 celestial bodies with dynamic "Tahun 3 / Year 3" badges, mission previews, and active launch triggers initiating the cosmic warp departure flight.
   2. Total application level count expands from 35 to 43 in `levels.ts`, `level-content.ts`, and `section-titles.ts`, with synchronized ordinal level progress counters in `KidsHeader`.
   3. Completing a Tahun 3 lesson or exiting returns the cadet to their originating planetary cartography view via bidirectional origin tracking (`?origin=planets&world=[slug]`) with arrival cosmic warp flight.
-**Plans**: 2 plans
+**Plans**: 1/2 plans executed
 Plans:
-- [ ] 38-01-PLAN.md — Planetary Feature 3 activation, Level Registry (6.3-13.3), section titles, and test harness updates
+- [x] 38-01-PLAN.md — Planetary Feature 3 activation, Level Registry (6.3-13.3), section titles, and test harness updates
 - [ ] 38-02-PLAN.md — Planetary HUD Year 3 badge, CosmicWarpOverlay departure/arrival transitions, and origin routing
 **UI hint**: yes
 
@@ -104,7 +104,7 @@ Plans:
 | 35. 3D Cosmic Warp Flight Engine & Procedural Web Audio | v1.7 | 2/2 | Complete    | 2026-11-22 |
 | 36. Inner Planets Tahun 3 KSSR Curricula | v1.7 | 2/2 | Complete    | 2026-11-23 |
 | 37. Outer Planets Tahun 3 KSSR Curricula | v1.7 | 2/2 | Complete    | 2026-11-23 |
-| 38. Planetary HUD Feature 3 Activation, Level Registry & Origin Routing | v1.7 | 0/2 | Not started | - |
+| 38. Planetary HUD Feature 3 Activation, Level Registry & Origin Routing | v1.7 | 1/2 | In Progress | - |
 | 39. Milestone v1.7 Verification & Static Release Certification | v1.7 | 0/1 | Not started | - |
 
 ---
