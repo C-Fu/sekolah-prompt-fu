@@ -1,5 +1,14 @@
 # Milestones
 
+## v1.7 v1.7 (Shipped: 2026-11-24)
+
+**Phases completed:** 5 phases, 9 plans, 0 tasks
+
+**Key accomplishments:**
+- (none recorded)
+
+---
+
 ## v1.6 Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration (Shipped: 2026-11-22)
 
 **Phases completed:** 5 phases (Phases 30–34), 9 plans, 18 tasks  
