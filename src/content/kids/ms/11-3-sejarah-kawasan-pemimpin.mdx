@@ -1,0 +1,93 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Zuhal, planet gelang permata yang mempesonakan! Saya Peromfu, rakan sejarawan cilik Tahun 3 anda. Hari ini kita meneroka Jurang Encke, lintasan orbit yang bersih dan tenang di Gelang A luar. Dari anjung arkib orbit ini, kita akan membimbing kecerdasan buatan menyusun sejarah kawasan setempat, menghargai jasa tokoh pemimpin tempatan, dan mendalami lambang kemegahan negeri menggunakan prompt sejarah yang berdisiplin dan bebas daripada anakronisme!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Sejarah Tahun 3 mengajar kita bahawa setiap kawasan tempat tinggal mempunyai asal usul nama yang berkait rapat dengan bentuk muka bumi atau peristiwa penting! Tokoh pemimpin tempatan seperti ketua kampung atau penghulu memainkan peranan murni dalam menjaga keamanan, menyelesaikan masalah penduduk, dan memupuk perpaduan. Negeri kita pula dimegahkan dengan lambang identiti seperti bendera negeri, jata negeri, dan lagu negeri. Apabila membimbing AI, kita perlu menetapkan garis masa zaman dahulu dan masa kini secara tepat agar peristiwa moden tidak dicampuradukkan ke dalam kisah silam!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Kenal Pasti Peranan Pemimpin Tempatan 🏛️
+
+Peromfu sedang merekodkan arkib kepimpinan komuniti dari Jurang Encke. Bantu AI melengkapkan pernyataan sejarah tentang peranan murni ketua kampung atau penghulu dalam pentadbiran setempat.
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Fakta Kepimpinan!"
+  instruction="Lengkapkan arahan sejarah ini dengan peranan tokoh pemimpin tempatan yang tepat:"
+  sentence="Bantu sejarawan cilik: Ketua kampung zaman dahulu dan kini bertindak sebagai jambatan perhubungan antara penduduk dengan pihak pentadbir untuk ____ masyarakat setempat."
+  options={["menjaga kebajikan dan keharmonian", "membeli peralatan permainan arked", "menjual tiket penerbangan orbit", "membina taman tema air komersial"]}
+  correctAnswer="menjaga kebajikan dan keharmonian"
+  explanation="Ketua kampung dan penghulu bertanggungjawab memastikan kebajikan, perpaduan, dan keharmonian hidup seluruh penduduk kampung terpelihara!"
+  aiThinking="Pilihan 'menjaga kebajikan dan keharmonian' menepati huraian sukatan Sejarah Tahun 3 mengenai jasa tokoh pemimpin tempatan!"
+  successMessage="Tepat sekali! AI kini memahami amanah dan sumbangan murni tokoh pemimpin tempatan!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Prompt Sejarah Tulen vs Kesilapan Anakronisme 📜
+
+Bandingkan dua arahan di bawah. Arahan manakah yang membimbing AI membina naratif sejarah tempatan yang tulen tanpa mencampurkan teknologi moden ke zaman lampau?
+
+<PromptVsMistake
+  question="Arahan manakah yang menetapkan kekangan garis masa dan mengelakkan anakronisme dalam sejarah tempatan?"
+  good="Huraikan cara penghulu memanggil mesyuarat penduduk kampung pada awal abad ke-20 dengan menggunakan pukulan beduk atau ketukan kentung di balai raya. Tetapkan batasan tegas tanpa menyebut penggunaan telefon pintar, siaran televisyen, atau kenderaan bermotor moden."
+  bad="Ceritakan ketua kampung zaman dahulu menghantar mesej pesanan ringkas telefon bimbit kepada semua penduduk untuk bergotong-royong."
+  explanation="Arahan pertama membimbing AI dengan fakta alat komunikasi tradisional yang tepat dan melarang penggunaan teknologi moden pada era lampau!"
+  peromfuMessage="Sentiasa elakkan anakronisme iaitu meletakkan benda moden ke dalam peristiwa zaman dahulu agar kisah sejarah kekal sahih!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Susun Formula Prompt Sejarah Tempatan 🧩
+
+Mari bantu Peromfu menyusun formula penyelidikan sejarah lengkap: **[Peranan Sejarawan Tempatan] + [Asal Usul & Mercu Tanda] + [Tokoh Pemimpin & Lambang Negeri] + [Garis Masa Zaman Dahulu vs Kini]**.
+
+<DragDropPrompt
+  title="Susun Formula Prompt Sejarah Tempatan"
+  instruction="Susun bahagian arahan mengikut urutan yang paling teratur untuk panduan AI:"
+  pieces={[
+    "Bertindak sebagai penyelidik sejarah cilik Tahun 3,",
+    "terangkan asal usul nama mukim dan mercu tanda geografi semula jadi kawasan setempat,",
+    "perihalkan jasa ketua kampung serta makna warna pada bendera dan jata negeri,",
+    "kemudian bandingkan cara hidup zaman dahulu dan masa kini dalam naratif berfakta tanpa unsur dongeng."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Cemerlang! Formula sejarah anda menghubungkan asal usul nama tempat, kepimpinan, dan lambang kedaulatan negeri dengan garis masa yang kukuh!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Sejarah Kawasan Setempat 🩺
+
+Peromfu melihat arahan sejarah yang terlalu ringkas dan keliru: *"Ceritakan kampung saya dan orang ketuanya"*. Mari kita rawat arahan ini menjadi kajian sejarah komuniti Tahun 3 yang berwibawa!
+
+<PromptDoctor
+  title="Rawat Prompt Sejarah Tempat Tinggal dan Tokoh"
+  brokenPrompt="Ceritakan kampung saya dan orang ketuanya"
+  problems={[
+    { issue: "Tiada Peranan Sejarawan", symptom: "Siapakah AI dan apakah nada penceritaannya?", fix: "Bertindak sebagai sejarawan cilik Tahun 3 yang santun dan berwibawa." },
+    { issue: "Tiada Asal Usul & Mercu Tanda", symptom: "Apakah nama tempat dan latar geografi yang dikaji?", fix: "Bertindak sebagai sejarawan cilik Tahun 3 yang santun. Catatkan asal usul nama Kampung Teluk Intan berdasarkan sejarah pokok intan dan aliran sungai perak sebagai mercu tanda utama." },
+    { issue: "Tiada Tokoh Pemimpin & Lambang Negeri", symptom: "Bagaimanakah sumbangan tokoh dan lambang negeri dihuraikan?", fix: "Bertindak sebagai sejarawan cilik Tahun 3 yang santun. Catatkan asal usul nama Kampung Teluk Intan dan aliran sungainya. Huraikan kepimpinan penghulu dalam perpaduan penduduk serta terangkan makna warna bendera negeri dalam garis masa dahulu dan kini tanpa tokok tambah." }
+  ]}
+  healedPrompt="Bertindak sebagai sejarawan cilik Tahun 3 yang santun. Catatkan asal usul nama Kampung Teluk Intan dan aliran sungainya. Huraikan kepimpinan penghulu dalam perpaduan penduduk serta terangkan makna warna bendera negeri dalam garis masa dahulu dan kini tanpa tokok tambah."
+  successMessage="Syabas! Arahan sejarah berjaya dirawat dengan etika penyelidikan, perincian mercu tanda, jasa pemimpin, dan lambang kemegahan negeri!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh Sejarah Jurang Encke! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Syabas sejarawan hebat! Anda telah meneroka Jurang Encke di Zuhal dengan menguasai asal usul kawasan tempat tinggal, peranan tokoh pemimpin tempatan, lambang kemegahan negeri, serta disiplin membina prompt sejarah yang bebas daripada anakronisme!
+</Panel>
+
+<LevelComplete
+  levelSlug="11-3-sejarah-kawasan-pemimpin"
+  stars={3}
+  message="Tahniah! Anda menguasai warisan kawasan setempat dan kepimpinan di Planet Zuhal!"
+/>
+</Section>
