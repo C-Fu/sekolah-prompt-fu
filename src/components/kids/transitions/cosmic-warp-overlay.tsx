@@ -103,20 +103,29 @@ export function CosmicWarpOverlay({
     const container = containerRef.current;
     if (!container) return;
 
-    // 1. Setup Three.js Scene, Camera, Renderer
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x020617); // Deep cosmic void
-
     const width = window.innerWidth || 1280;
     const height = window.innerHeight || 720;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x020617); // Deep cosmic void
 
     const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 2000);
     camera.position.set(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: false,
-      powerPreference: "high-performance",
-    });
+    // 1. Setup Three.js Scene, Camera, Renderer
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: false,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      // If WebGL creation fails, complete gracefully
+      const timer = setTimeout(() => {
+        onComplete();
+      }, 50);
+      return () => clearTimeout(timer);
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
