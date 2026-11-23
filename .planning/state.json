@@ -26,13 +26,13 @@
     {
       "number": "39",
       "name": "Milestone v1.7 Verification & Static Release Certification",
-      "status": "pending"
+      "status": "complete"
     }
   ],
   "next": {
-    "command": "/gsd-progress --next",
-    "label": "Advance to the next step (plan phase 39)",
-    "reason": "Phase 5 of 5 — needs a plan"
+    "command": "/gsd-new-milestone",
+    "label": "Start a new milestone",
+    "reason": "All phases complete — start a new milestone"
   },
-  "updated_at": "2026-11-23T13:40:37.262Z"
+  "updated_at": "2026-11-23T17:05:58.024Z"
 }

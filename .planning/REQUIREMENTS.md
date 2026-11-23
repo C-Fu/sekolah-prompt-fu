@@ -28,8 +28,8 @@ Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula ac
 - [x] **NAV-02**: New levels (6.3, 7.3, 8.3, 9.3, 10.3, 11.3, 12.3, 13.3) registered in `levels.ts`, `level-content.ts`, and `section-titles.ts`, expanding total application level count from 35 to 43 with bidirectional origin tracking (`?origin=planets&world=[slug]`).
 
 ### Quality, Verification & Performance
-- [ ] **VERIF-01**: Unit and integration test suites cover cosmic warp engine, procedural sound synthesis, HUD routing, and all 8 new lessons across all 7 stages with 100% test pass rate (~550+ tests).
-- [ ] **VERIF-02**: `npm run verify` certifies TypeScript (0 errors), ESLint (0 errors), vocabulary checks (scanned across all 43 MDX files), import closure across all modules, and 100% static production build export (`out/`).
+- [x] **VERIF-01**: Unit and integration test suites cover cosmic warp engine, procedural sound synthesis, HUD routing, and all 8 new lessons across all 7 stages with 100% test pass rate (~550+ tests).
+- [x] **VERIF-02**: `npm run verify` certifies TypeScript (0 errors), ESLint (0 errors), vocabulary checks (scanned across all 43 MDX files), import closure across all modules, and 100% static production build export (`out/`).
 
 ## Future Requirements
 - **FUTR-01**: Author Year 4 to Year 6 (Tahun 4–6) curriculum lessons for all 8 celestial subject worlds.
@@ -60,5 +60,5 @@ Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula ac
 | CURR-OUT-05 | Phase 36, Phase 37 | Pending |
 | NAV-01 | Phase 38 | Complete |
 | NAV-02 | Phase 38 | Complete |
-| VERIF-01 | Phase 39 | Pending |
-| VERIF-02 | Phase 39 | Pending |
+| VERIF-01 | Phase 39 | Complete |
+| VERIF-02 | Phase 39 | Complete |
