@@ -237,7 +237,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "9-3-moral-kerjasama-komuniti",
         name: "Beethoven Basin",
         nameMs: "Lembah Beethoven",
         coordinates: {
@@ -435,7 +436,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "8-3-matematik-darab-bajet",
         name: "Aphrodite Terra (Equatorial Highland)",
         nameMs: "Aphrodite Terra",
         coordinates: {
@@ -823,7 +825,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "6-3-tatabahasa-imbuhan-cerita",
         name: "Eastern Maria (Tranquility Cluster)",
         nameMs: "Laut Ketenangan (Maria Timur)",
         coordinates: {
@@ -1021,7 +1024,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "7-3-creative-writing-past-events",
         name: "Syrtis Major Planum (Basaltic Shield)",
         nameMs: "Dataran Syrtis Major",
         coordinates: {
@@ -1218,7 +1222,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "10-3-sains-haiwan-gigi-tumbuhan",
         name: "North Temperate Belt",
         nameMs: "Jalur Suhu Utara",
         coordinates: {
@@ -1415,7 +1420,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "11-3-sejarah-kawasan-pemimpin",
         name: "Encke Gap Horizon",
         nameMs: "Jurang Encke",
         coordinates: {
@@ -1612,7 +1618,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "12-3-rbt-algoritma-litar-elektrik",
         name: "Retrograde Cloud Belt",
         nameMs: "Jalur Awan Retrograd",
         coordinates: {
@@ -1809,7 +1816,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 3,
         year: 3,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "13-3-psv-media-campuran-corak",
         name: "Scooter Cirrus Clouds",
         nameMs: "Awan Sirus Pantas",
         coordinates: {

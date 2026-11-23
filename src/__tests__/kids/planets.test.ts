@@ -265,6 +265,30 @@ describe("Planetary Schema & Cartography", () => {
     });
   });
 
+  describe("Feature 3 Mission Activation (NAV-01)", () => {
+    it("activates Feature 3 with hasMission: true and canonical Year 3 missionSlug on all 8 celestial bodies", () => {
+      const expectedMissions: Record<string, string> = {
+        "moon-bm": "6-3-tatabahasa-imbuhan-cerita",
+        "mars-english": "7-3-creative-writing-past-events",
+        "venus-matematik": "8-3-matematik-darab-bajet",
+        "mercury-moral": "9-3-moral-kerjasama-komuniti",
+        "jupiter-sains": "10-3-sains-haiwan-gigi-tumbuhan",
+        "saturn-sejarah": "11-3-sejarah-kawasan-pemimpin",
+        "uranus-rbt": "12-3-rbt-algoritma-litar-elektrik",
+        "neptune-psv": "13-3-psv-media-campuran-corak",
+      };
+
+      for (const planet of PLANET_WORLDS) {
+        if (planet.id === "earth-prompting") continue;
+        const feat3 = planet.features[2];
+        expect(feat3.featureNumber).toBe(3);
+        expect(feat3.year).toBe(3);
+        expect(feat3.hasMission).toBe(true);
+        expect(feat3.missionSlug).toBe(expectedMissions[planet.id]);
+      }
+    });
+  });
+
   describe('Milestone v1.4 Astronomical Telemetry and Outer Planets', () => {
     it('contains all 9 solar system celestial bodies in PLANET_WORLDS', () => {
       expect(PLANET_WORLDS.length).toBe(9);
