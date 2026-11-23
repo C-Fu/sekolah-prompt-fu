@@ -23,8 +23,10 @@ const SUBJECT_SLUGS = [
   "11-3-sejarah-kawasan-pemimpin",
   "12-1-rbt-bentuk-asas",
   "12-2-rbt-alatan-cantuman",
+  "12-3-rbt-algoritma-litar-elektrik",
   "13-1-psv-warna-imaginasi",
   "13-2-psv-warna-sekunder-jalinan",
+  "13-3-psv-media-campuran-corak",
 ];
 
 const LOCALES = ["en", "ms"];
