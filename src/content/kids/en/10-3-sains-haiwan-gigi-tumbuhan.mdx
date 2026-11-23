@@ -1,0 +1,93 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to Jupiter, the magnificent gas giant planet! I am Peromfu, your Year 3 science companion. Today we explore the North Temperate Belt, a dynamic atmospheric zone where high-speed jet streams power our orbital science outpost. Together, we will guide artificial intelligence to investigate animal dietary habits, specialized dental structures, and plant characteristics using precise multi-attribute classification prompts!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Year 3 Science teaches us that animals are classified into herbivores that eat plants, carnivores that eat other animals, and omnivores that eat both plants and meat! Each group features specialized teeth: incisors for cutting, sharp canines for tearing flesh, and molars for grinding food. Plants also showcase traits like reticulate or parallel leaf veins and taproots or fibrous roots. When guiding AI, we must include negative constraints so that AI never mixes up distinct biological adaptations!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Identify Carnivore Dental Function 🐯
+
+Peromfu is calibrating the biological analyzer at the North Temperate Belt research station. Help the AI complete the scientific fact about the role of canine teeth in carnivores such as tigers.
+
+<WordPredictor
+  title="Help Peromfu Select the Dental Function!"
+  instruction="Complete this science prompt with the most accurate dental structure function:"
+  sentence="Help a young scientist: A tiger is a carnivore that has longer and sharper canine teeth compared to other animals to ____ before chewing."
+  options={["tear the flesh of prey", "cut dry fallen leaves", "sip sweet flower nectar", "grind coral rocks"]}
+  correctAnswer="tear the flesh of prey"
+  explanation="Carnivores rely on sharp, curved canine teeth specifically designed to pierce and tear the flesh of their prey!"
+  aiThinking="The choice 'tear the flesh of prey' completes the carnivore dental structure analysis in Year 3 Science!"
+  successMessage="Spot on! The AI now understands the link between sharp canine teeth and carnivore dietary habits!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Scientific Classification Prompt vs Mistake 🔬
+
+Compare the two instructions below. Which prompt guides the AI to produce a structured, multi-attribute animal and plant classification table without factual confusion?
+
+<PromptVsMistake
+  question="Which prompt provides comprehensive multi-attribute biological classification criteria to the AI?"
+  good="Construct a comparative table classifying animals into three dietary groups (herbivores, carnivores, omnivores) across three columns: example species, primary food source, and specialized dental adaptations. Enforce a strict negative constraint without mixing herbivore traits into meat-eating predators."
+  bad="Tell what animals eat and what their teeth look like in a random way."
+  explanation="The first prompt is crystal clear because it specifies three target groups, three scientific attribute columns, and a negative constraint forbidding factual confusion!"
+  peromfuMessage="Always specify clear attribute columns and negative constraints so AI answers stay neat and biologically accurate!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Assemble the Jupiter Biology Prompt Formula 🧩
+
+Let us help Peromfu assemble a complete scientific classification formula: **[Zoologist Role] + [Species & Dietary Habit] + [Dental Anatomy & Plant Traits] + [Table Format & Negative Constraint]**.
+
+<DragDropPrompt
+  title="Assemble the Multi-Attribute Science Prompt"
+  instruction="Arrange the prompt blocks in the best sequence to guide the AI:"
+  pieces={[
+    "Act as a Year 3 zoology and botany specialist,",
+    "classify cows, eagles, and monkeys according to their dietary habits and the roles of incisors, canines, and molars,",
+    "link these habits to plant examples with net veins and taproots eaten by herbivores,",
+    "then present the findings in a neat table without mixing feeding traits between species."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Outstanding! Your science prompt formula connects zoology, dental anatomy, and botany with solid negative constraints!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal the Biology Prompt 🩺
+
+Peromfu noticed a classmate wrote an overly vague science prompt: *"Tell animals that eat grass and meat"*. Let us heal this prompt into a rigorous Year 3 biological classification guide!
+
+<PromptDoctor
+  title="Heal the Animal and Teeth Classification Prompt"
+  brokenPrompt="Tell animals that eat grass and meat"
+  problems={[
+    { issue: "Missing Zoologist Role", symptom: "Who is the AI and what is its analytical perspective?", fix: "Act as a young Year 3 zoological scientist." },
+    { issue: "Missing Classification & Teeth Structure", symptom: "Which dietary categories and dental functions should be analyzed?", fix: "Act as a young Year 3 zoological scientist. Classify three animals (goat, lion, and chicken) into herbivore, carnivore, and omnivore categories along with the functions of their incisors, canines, and molars." },
+    { issue: "Missing Plant Attributes & Table Format", symptom: "How should plant dietary traits and table structure be formatted?", fix: "Act as a young Year 3 zoological scientist. Classify three animals (goat, lion, and chicken) into herbivore, carnivore, and omnivore categories along with their dental adaptations. Include plant traits like fibrous roots eaten by herbivores in a structured table without false claims." }
+  ]}
+  healedPrompt="Act as a young Year 3 zoological scientist. Classify three animals (goat, lion, and chicken) into herbivore, carnivore, and omnivore categories along with their dental adaptations. Include plant traits like fibrous roots eaten by herbivores in a structured table without false claims."
+  successMessage="Brilliant! You healed the biological prompt with an expert role, three-tier dental classification, and precise botanical criteria!"
+/>
+</Section>
+
+<Section>
+## Mastery Boss Challenge: North Temperate Belt Science Champion! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Magnificent achievement on Jupiter! You have conquered the North Temperate Belt research station by mastering animal diets, specialized teeth functions, plant traits, and engineering high-precision multi-attribute classification prompts!
+</Panel>
+
+<LevelComplete
+  levelSlug="10-3-sains-haiwan-gigi-tumbuhan"
+  stars={3}
+  message="Congratulations! You mastered biological classification and dental structures on Jupiter!"
+/>
+</Section>

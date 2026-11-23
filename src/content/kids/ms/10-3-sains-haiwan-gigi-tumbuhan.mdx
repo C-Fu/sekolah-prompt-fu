@@ -1,0 +1,93 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Musytari, planet gergasi gas yang menakjubkan! Saya Peromfu, rakan sains Tahun 3 anda. Hari ini kita meneroka Jalur Suhu Utara, zon atmosfera bergelora dengan arus angin kencang yang memacu stesen penyelidikan kita. Bersama-sama, kita akan membimbing kecerdasan buatan mengkaji tabiat pemakanan haiwan, struktur kegigian yang unik, dan ciri tumbuhan menggunakan prompt pengelasan multi-atribut yang sangat jitu!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Sains Tahun 3 mengajar kita bahawa haiwan dikelaskan kepada herbivor yang makan tumbuhan, karnivor yang makan daging haiwan lain, dan omnivor yang makan tumbuhan serta daging! Setiap kumpulan mempunyai struktur gigi khas: gigi kacip untuk memotong, gigi taring tajam untuk mengoyak daging, dan gigi geraham untuk melumatkan makanan. Tumbuhan pula mempunyai ciri seperti urat daun jejala atau selari serta akar tunjang atau akar serabut. Apabila membimbing AI, kita perlu menyertakan batasan negatif agar AI tidak mencampuradukkan ciri biologi yang berlainan!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Fungsi Struktur Kegigian Karnivor 🐯
+
+Peromfu sedang menentukur sistem penganalisis biologi di stesen Jalur Suhu Utara. Bantu AI melengkapkan pernyataan sains tentang kegunaan gigi taring pada haiwan karnivor seperti harimau.
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Fungsi Gigi!"
+  instruction="Lengkapkan arahan sains ini dengan fungsi struktur gigi yang paling tepat:"
+  sentence="Bantu saintis cilik: Harimau ialah karnivor yang mempunyai gigi taring lebih tajam dan panjang berbanding haiwan lain untuk ____ sebelum dikunyah."
+  options={["mengoyak daging mangsa", "memotong daun kering", "menyedut madu bunga", "mengisar batu karang"]}
+  correctAnswer="mengoyak daging mangsa"
+  explanation="Haiwan karnivor memerlukan gigi taring yang tajam dan melengkung khusus untuk mencengkam serta mengoyak daging mangsa!"
+  aiThinking="Pilihan 'mengoyak daging mangsa' melengkapkan analisis struktur kegigian karnivor mengikut sukatan Sains Tahun 3!"
+  successMessage="Tepat sekali! AI kini memahami hubungan antara bentuk gigi taring dengan tabiat pemakanan karnivor!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Prompt Pengelasan Sains vs Kesilapan 🔬
+
+Bandingkan dua arahan di bawah. Arahan manakah yang membimbing AI menghasilkan jadual pengelasan haiwan dan tumbuhan multi-atribut yang saintifik tanpa percampuran fakta?
+
+<PromptVsMistake
+  question="Arahan manakah yang memberikan panduan pengelasan biologi multi-atribut yang lengkap kepada AI?"
+  good="Bina jadual perbandingan tiga kumpulan tabiat pemakanan haiwan (herbivor, karnivor, omnivor) mengikut tiga lajur: contoh spesies, jenis makanan utama, dan penyesuaian struktur gigi khusus. Tetapkan batasan tegas tanpa mencampurkan ciri herbivor kepada pemangsa daging."
+  bad="Ceritakan haiwan makan apa dan macam mana rupa gigi mereka secara rawak."
+  explanation="Arahan pertama sangat jitu kerana menetapkan tiga kumpulan sasaran, tiga lajur atribut saintifik, dan batasan negatif yang melarang kekeliruan fakta!"
+  peromfuMessage="Sentiasa gunakan batasan negatif dan lajur atribut yang jelas agar jawapan AI kemas serta sahih dari segi sains!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Susun Formula Prompt Biologi Musytari 🧩
+
+Mari bantu Peromfu menyusun formula pengelasan sains lengkap: **[Peranan Saintis Zoologi] + [Spesies & Tabiat Pemakanan] + [Struktur Gigi & Ciri Tumbuhan] + [Format Jadual & Batasan Negatif]**.
+
+<DragDropPrompt
+  title="Susun Formula Prompt Sains Multi-Atribut"
+  instruction="Susun blok arahan mengikut urutan terbaik untuk membimbing AI:"
+  pieces={[
+    "Bertindak sebagai pakar zoologi dan botani Tahun 3,",
+    "kelaskan lembu, helang, dan monyet berdasarkan tabiat makan serta fungsi gigi kacip, taring, dan geraham,",
+    "hubungkaitkan juga dengan contoh tumbuhan urat daun jejala berakar tunjang yang dimakan oleh herbivor,",
+    "kemudian paparkan dalam jadual kemas tanpa mencampurkan ciri pemakanan antara spesies."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Cemerlang! Formula prompt sains anda menggabungkan zoologi, kegigian, dan botani dengan batasan negatif yang kukuh!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Arahan Biologi 🩺
+
+Peromfu melihat rakan menulis arahan sains yang sangat kabur: *"Ceritakan haiwan makan rumput dan daging"*. Mari kita rawat arahan ini menjadi pengelasan biologi Tahun 3 yang mantap!
+
+<PromptDoctor
+  title="Rawat Prompt Pengelasan Haiwan dan Kegigian"
+  brokenPrompt="Ceritakan haiwan makan rumput dan daging"
+  problems={[
+    { issue: "Tiada Peranan Saintis Zoologi", symptom: "Siapakah AI dan apakah perspektif pemerhatiannya?", fix: "Bertindak sebagai saintis zoologi cilik Tahun 3." },
+    { issue: "Tiada Pengelasan & Struktur Gigi", symptom: "Apakah kumpulan tabiat makan dan fungsi gigi yang perlu dihuraikan?", fix: "Bertindak sebagai saintis zoologi cilik Tahun 3. Kelaskan tiga haiwan (kambing, singa, dan ayam) ke dalam kategori herbivor, karnivor, dan omnivor berserta fungsi gigi kacip, taring, dan geraham." },
+    { issue: "Tiada Ciri Tumbuhan & Format Jadual", symptom: "Bagaimanakah maklumat tumbuhan pemakanan dan format dipersembahkan?", fix: "Bertindak sebagai saintis zoologi cilik Tahun 3. Kelaskan tiga haiwan (kambing, singa, dan ayam) ke dalam kategori herbivor, karnivor, dan omnivor berserta fungsi gigi masing-masing. Sertakan perbandingan ciri tumbuhan berakar serabut yang dimakan dalam jadual berstruktur tanpa maklumat palsu." }
+  ]}
+  healedPrompt="Bertindak sebagai saintis zoologi cilik Tahun 3. Kelaskan tiga haiwan (kambing, singa, dan ayam) ke dalam kategori herbivor, karnivor, dan omnivor berserta fungsi gigi masing-masing. Sertakan perbandingan ciri tumbuhan berakar serabut yang dimakan dalam jadual berstruktur tanpa maklumat palsu."
+  successMessage="Syabas! Arahan biologi telah dirawat dengan peranan pakar, pengelasan gigi tiga kategori, dan kriteria botani yang sangat terperinci!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh Sains Jalur Suhu Utara! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Kejayaan luar biasa di Musytari! Anda telah menakluki stesen penyelidikan Jalur Suhu Utara dengan menguasai tabiat pemakanan haiwan, fungsi struktur gigi, ciri-ciri tumbuhan, dan membina prompt pengelasan multi-atribut berfakta tinggi!
+</Panel>
+
+<LevelComplete
+  levelSlug="10-3-sains-haiwan-gigi-tumbuhan"
+  stars={3}
+  message="Tahniah! Anda menguasai pengelasan biologi dan struktur kegigian di Musytari!"
+/>
+</Section>
