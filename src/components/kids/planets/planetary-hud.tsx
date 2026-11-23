@@ -210,6 +210,8 @@ export function PlanetaryHud({
                     className={`text-[9px] sm:text-[10px] font-mono px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full shrink-0 whitespace-nowrap ${
                       activeFeature.isFinalBoss
                         ? 'bg-amber-500/25 text-amber-300 border border-amber-500/40 font-bold'
+                        : activeFeature.year === 3
+                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold'
                         : activeFeature.year === 2
                         ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold'
                         : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-semibold'
@@ -279,6 +281,14 @@ export function PlanetaryHud({
                       className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-normal normal-case bg-slate-900/85 text-amber-300 border border-amber-400/50 shadow-sm"
                     >
                       {isMs ? 'Tahun 2' : 'Year 2'}
+                    </span>
+                  )}
+                  {activeFeature.year === 3 && (
+                    <span
+                      data-testid="year-3-badge"
+                      className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-normal normal-case bg-slate-900/85 text-emerald-300 border border-emerald-400/50 shadow-sm"
+                    >
+                      {isMs ? 'Tahun 3' : 'Year 3'}
                     </span>
                   )}
                 </button>
