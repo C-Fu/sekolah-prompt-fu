@@ -7,7 +7,7 @@ import {
   getAllSectionTitles,
 } from "@/lib/kids/section-titles";
 
-const ALL_35_LESSON_SLUGS = [
+const ALL_43_LESSON_SLUGS = [
   // World 1
   "1-1-meet-peromfu",
   "1-2-first-words",
@@ -32,24 +32,32 @@ const ALL_35_LESSON_SLUGS = [
   "5-2-fix-it-up",
   "5-3-prompt-remix",
   "5-4-graduation-day",
-  // Worlds 6-9 (Planetary Missions - Year 1 & Year 2)
+  // Worlds 6-9 (Planetary Missions - Year 1, 2, 3)
   "6-1-bm-kucing-peromfu",
   "6-2-tatabahasa-kata-adjektif",
+  "6-3-tatabahasa-imbuhan-cerita",
   "7-1-english-colorful-toys",
   "7-2-creative-writing-routines",
+  "7-3-creative-writing-past-events",
   "8-1-matematik-tambah-bintang",
   "8-2-matematik-darab-bahagi",
+  "8-3-matematik-darab-bajet",
   "9-1-moral-sahabat-prihatin",
   "9-2-moral-keharmonian-keluarga",
-  // Worlds 10-13 (Outer Planet Missions - Year 1 & Year 2)
+  "9-3-moral-kerjasama-komuniti",
+  // Worlds 10-13 (Outer Planet Missions - Year 1, 2, 3)
   "10-1-sains-benda-hidup",
   "10-2-sains-deria-tumbesaran",
+  "10-3-sains-haiwan-gigi-tumbuhan",
   "11-1-sejarah-garis-masa",
   "11-2-sejarah-sekolah-komuniti",
+  "11-3-sejarah-kawasan-pemimpin",
   "12-1-rbt-bentuk-asas",
   "12-2-rbt-alatan-cantuman",
+  "12-3-rbt-algoritma-litar-elektrik",
   "13-1-psv-warna-imaginasi",
   "13-2-psv-warna-sekunder-jalinan",
+  "13-3-psv-media-campuran-corak",
 ];
 
 function countMdxSections(locale: "en" | "ms", slug: string): number {
@@ -59,16 +67,16 @@ function countMdxSections(locale: "en" | "ms", slug: string): number {
   return matches ? matches.length : 0;
 }
 
-describe("Complete Lesson Section Titles Registry (Plan 14-08, 28-02 & 33-01)", () => {
-  it("covers all 35 registered lesson slugs across Earth and Planetary missions", () => {
-    expect(ALL_35_LESSON_SLUGS).toHaveLength(35);
-    for (const slug of ALL_35_LESSON_SLUGS) {
+describe("Complete Lesson Section Titles Registry (Plan 14-08, 28-02, 33-01 & 38-01)", () => {
+  it("covers all 43 registered lesson slugs across Earth and Planetary missions", () => {
+    expect(ALL_43_LESSON_SLUGS).toHaveLength(43);
+    for (const slug of ALL_43_LESSON_SLUGS) {
       expect(ALL_LESSON_SECTION_TITLES[slug]).toBeDefined();
     }
   });
 
-  it("matches MDX section count exactly for both EN and MS in all 35 lessons", () => {
-    for (const slug of ALL_35_LESSON_SLUGS) {
+  it("matches MDX section count exactly for both EN and MS in all 43 lessons", () => {
+    for (const slug of ALL_43_LESSON_SLUGS) {
       const enMdxCount = countMdxSections("en", slug);
       const msMdxCount = countMdxSections("ms", slug);
 
