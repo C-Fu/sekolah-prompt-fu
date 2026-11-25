@@ -1,496 +1,317 @@
-# Architecture Patterns
+# Architecture Patterns & Integration: KSSR Primary Curriculum (Tahun 4–6) & Celestial Cartography
 
-**Domain:** Bilingual gamified prompt engineering & KSSR curriculum educational web app for primary school students (Ages 7–12)  
-**Project:** Sekolah Prompt-Fu  
-**Milestone:** v1.7 (3D Cosmic Warp Flight Transitions & KSSR Tahun 3 Curricula)  
-**Researched:** 2026-11-22  
-**Overall Confidence:** HIGH (Verified against existing codebase, Three.js runtime, Web Audio API specs, and Next.js 16 static export)
+**Domain:** Gamified KSSR Primary Education Web App (Next.js 16 Static Export + Three.js 3D Cartography)  
+**Researched:** 2026-11-25  
+**Scope:** Scaling 8 celestial subject worlds with 24 new lessons (Tahun 4, 5, 6), Feature 4–6 planetary HUD activation, static registries, and data flow architecture.
 
 ---
 
-## Recommended Architecture
+## Executive Architectural Summary
 
-Milestone v1.7 integrates two major architectural additions into the existing 100% static Next.js export architecture:
-1. **Kinesthetic 3D Cosmic Warp Transition Subsystem (`CosmicWarpOverlay` + `sound.ts`):** A lightweight, self-contained Three.js starfield warp animation with procedural Web Audio synthesis that bridges planetary cartography (`/planets`) and individual lesson journeys (`/level/[slug]`).
-2. **KSSR Tahun 3 Curriculum Expansion Subsystem:** An extension of the static content pipeline registering 8 new interactive subject lessons (scaling from 35 to 43 levels), activating Feature 3 landmarks across all 8 celestial bodies, and expanding bilingual MDX loaders and section title lookup tables.
+Sekolah Prompt-Fu operates as a **100% static, client-side, zero-database application** (`output: 'export'`) hosted on GitHub Pages. The curriculum scales along two orthogonal dimensions:
+1. **Vertical Celestial Bodies (Worlds 6–13):** 8 primary school subjects (Bulan/BM, Marikh/English, Zuhrah/Matematik, Utarid/Moral, Musytari/Sains, Zuhal/Sejarah, Uranus/RBT, Neptun/PSV).
+2. **Horizontal Academic Years (Tahun 1–6):** 6 progressive primary education levels plus Feature 7 Capstone Boss ("Cabaran Unggul").
 
-The architectural north star is: **Zero-runtime-overhead static generation with ephemeral, accessible visual enhancements.** The 3D warp transition is an ephemeral overlay that unmounts cleanly without risking WebGL context exhaustion, while procedural Web Audio eliminates heavyweight audio assets.
+Expanding the curriculum to Tahun 4, 5, and 6 introduces **24 new lesson units** (8 subjects × 3 years), scaling the lesson registry from **43 lessons** (19 Earth + 24 Tahun 1–3) to **67 total lessons** (each authored symmetrically in Bahasa Melayu and English, totaling 48 new MDX files).
 
-```mermaid
-flowchart TD
-    subgraph Hub ["Planetary Explorer (/planets)"]
-        PE[PlanetaryExplorer] --> PC[PlanetaryCanvas - Three.js Globe]
-        PE --> PH[PlanetaryHud - Telemetry & Missions]
-        PH --> |Launch Mission Feature 3| CWO1[CosmicWarpOverlay - Departure]
-    end
+This architectural blueprint outlines how the 24 new lessons integrate into existing subsystems without regressions, documents the data flow, specifies all modified and new files, and establishes an optimal phase-by-phase build order.
 
-    subgraph AudioEngine ["Unified Audio Coordination"]
-        MP[MusicProvider - HTMLAudioElement]
-        SP[SpeechProvider - Web Speech API]
-        SND[Sound Engine - Web Audio API sound.ts]
-        CWO1 -.-> |1. Cancel Speech| SP
-        CWO1 -.-> |2. Duck Music to 20%| MP
-        CWO1 -.-> |3. Play Procedural Warp SFX| SND
-    end
+---
 
-    subgraph Navigation ["Static Router & Origin Tracker"]
-        CWO1 --> |Complete or Skip| Router[Next.js Router Push]
-        Router --> |?origin=planets&world=slug| LCW[LevelContentWrapper]
-    end
+## 1. System Structure & Component Boundaries
 
-    subgraph LessonJourney ["Lesson Journey (/level/[slug])"]
-        LCW --> LCT[level-content.ts - Bounded MDX Selector]
-        LCT --> MDX[43 Compiled MDX Levels - BM / EN]
-        LCW --> LCOMP[LevelComplete - Final Celebration]
-        LCOMP --> |Return to Orbit| CWO2[CosmicWarpOverlay - Arrival]
-        CWO2 --> |Return Navigation| PE
-    end
+```
+                             ┌───────────────────────────────────────┐
+                             │       User Navigates /planets         │
+                             └──────────────────┬────────────────────┘
+                                                │
+                                                ▼
+                             ┌───────────────────────────────────────┐
+                             │    PlanetaryExplorer Orchestrator     │
+                             │ (Solar System Orbit ↔ Cartography)    │
+                             └──────────┬─────────────────┬──────────┘
+                                        │                 │
+                Raycasts Mesh Pin       │                 │ Clicks Province Sidebar Button
+                                        ▼                 ▼
+                             ┌───────────────────────────────────────┐
+                             │    Three.js Cartography Scene         │
+                             │       & Planetary HUD                 │
+                             │  (Features 1–3 Active, 4–6 TO BE ADDED)│
+                             └──────────────────┬────────────────────┘
+                                                │
+                                                │ User clicks "Launch Mission 🚀"
+                                                ▼
+                             ┌───────────────────────────────────────┐
+                             │    Cosmic Warp Transition Engine      │
+                             │  (Three.js Starfield + Web Audio SFX) │
+                             └──────────────────┬────────────────────┘
+                                                │ router.push(`/level/${slug}?origin=planets&world=${planetId}`)
+                                                ▼
+                             ┌───────────────────────────────────────┐
+                             │        /level/[slug] Page             │
+                             └──────────────────┬────────────────────┘
+                                                │
+                       ┌────────────────────────┴────────────────────────┐
+                       ▼                                                 ▼
+        ┌─────────────────────────────┐                   ┌─────────────────────────────┐
+        │     Client MDX Loader       │                   │    Lesson Layout & Engine   │
+        │ (`src/lib/kids/level-       │                   │  - Section Title Registry   │
+        │   content.ts` via dynamic   │                   │  - Audio & Speech Synthesis │
+        │   static imports)           │                   │  - LocalStorage Progress    │
+        └─────────────────────────────┘                   └─────────────────────────────┘
 ```
 
----
+### Component Boundaries & Responsibilities
 
-### Component Boundaries
-
-| Component / Module | Responsibility | Communicates With | v1.7 Boundary & Invariants |
-|-------------------|----------------|-------------------|----------------------------|
-| `CosmicWarpOverlay` | Ephemeral fullscreen Three.js starfield warp drive cutscene. Manages hyperspace particle streaks, camera FOV dolly-zoom, destination hue tinting, 1-click skip, and `prefers-reduced-motion` bypass. | `PlanetaryExplorer`, `LevelComplete`, `SoundProvider`, `MusicProvider`, `SpeechProvider`, Next.js `useRouter` | Mounted conditionally (`isOpen={true}`). Must completely dispose WebGL renderer, geometries, materials, and cancel RAF on unmount to prevent WebGL context loss. |
-| `src/lib/kids/sound.ts` | Zero-bandwidth procedural Web Audio SFX synthesis. Generates warp pitch bend ramps, thruster noise, and arrival thumps without downloading external audio files. | `CosmicWarpOverlay`, UI event emitters, `AudioContext` | Lazily initializes a single global `AudioContext` upon user interaction. Respects `kids-sfx-enabled` and `kids-sfx-volume` in `localStorage`. |
-| `SoundProvider` & `useSound` | React context providing declarative SFX triggers (`playWarpSound`, `playClick`, `playSuccess`) and volume state across components. | App layout tree (`src/app/layout.tsx`), `SettingsModal`, `CosmicWarpOverlay` | Positioned adjacent to `MusicProvider` and `SpeechProvider`. Coordinates ducking and priority states. |
-| `PlanetaryExplorer` | Root 3D planetary explorer orchestrating Solar System overview and deep planetary cartography. | `PlanetaryCanvas`, `PlanetaryHud`, `CosmicWarpOverlay` | Triggers departure `CosmicWarpOverlay` on mission launch instead of immediate route push. |
-| `PlanetaryHud` | Glassmorphic telemetry HUD displaying province features, Year badges, and mission launch button. | `PlanetaryExplorer`, `planets.ts` | Activates Feature 3 on all 8 planetary bodies with active launch button and "Tahun 3 / Year 3" badge. |
-| `src/lib/kids/planets.ts` | Planetary schema, physical constants, coordinates, and feature mission registrations. | `PlanetaryExplorer`, `PlanetaryHud`, `levels.ts` | Activates Feature 3 across all 8 planets (`hasMission: true`, `missionSlug: "..."`). |
-| `src/lib/kids/levels.ts` | Canonical level and world registry. Defines titles, i18n keys, concepts, and ordering. | `level-content.ts`, `section-titles.ts`, navigation | Expands registry from 35 to 43 levels (adding levels 6.3 to 13.3). |
-| `src/lib/kids/level-content.ts` | Bounded static MDX import selector. Enforces closed locale/slug inventories. | MDX content files (`src/content/kids/{ms,en}/*.mdx`), `LevelContentWrapper` | Registers 16 new lazy compiled MDX loaders (8 BM + 8 EN). |
-| `src/lib/kids/section-titles.ts` | Ordered bilingual title registry for all lesson `<Section>` slides. | `LevelContentWrapper`, progress navigation | Adds 8 new entries with exact 7-stage title maps for both BM and EN (no silent fallback). |
-| `LevelComplete` | Interactive celebratory end-of-stage card. Displays stars, confetti, and navigation options. | `RocketLaunchOverlay`, `CosmicWarpOverlay`, `lesson-origin.ts` | Offers cosmic warp return flight back to planetary orbit when origin is `"planets"`. |
+| Component / Subsystem | Path / Location | Responsibility | Communicates With |
+|-----------------------|-----------------|----------------|-------------------|
+| **Planetary Schema & Geo Features** | `src/lib/kids/planets.ts` | Defines the 8 subject worlds and their 7 geological features each. Controls `hasMission`, `missionSlug`, coordinates, badges, and colors. | `planetary-hud.tsx`, `planetary-explorer.tsx`, `planet-cartography-scene.ts` |
+| **Static Level Registry** | `src/lib/kids/levels.ts` | Canonical list of worlds (1–13) and registered level objects (`slug`, `titleKey`, `concepts`, `world`, `levelNumber`). Derived by verification scripts and static build generator. | `app/level/[slug]/page.tsx`, `scripts/verify-project.js`, `progress.ts` |
+| **MDX Dynamic Content Loader** | `src/lib/kids/level-content.ts` | Statically analyzable client module with discrete lazy `import()` mappings for every `(locale, slug)` pair. Safeguards boundary with zero silent fallbacks. | `app/level/[slug]/page.tsx`, MDX compiler |
+| **Section Title Registry** | `src/lib/kids/section-titles.ts` | Explicit, ordered BM and EN titles for each of the 7 stages/sections within MDX lessons. Powers stage indicators and voiceover narration. | `level-content-view.tsx`, `speech.ts`, stage breadcrumbs |
+| **Planetary HUD & Mission Launcher** | `src/components/kids/planets/planetary-hud.tsx` | Glassmorphic overlay displaying telemetry, year badges (Tahun 1–6), coordinates, and Launch Mission CTA. | `planetary-explorer.tsx`, `planets.ts`, `next-intl` |
+| **Lesson Origin & Return Navigation** | `src/lib/kids/lesson-origin.ts` | Preserves query parameters (`?origin=planets&world=...`) so lesson completion returns child to the exact celestial body. | `planetary-explorer.tsx`, `level-nav.tsx`, `level-complete.tsx` |
 
 ---
 
-### Data Flow
+## 2. Integration Points: Existing Subsystems vs. 24 New Lessons
 
-```text
-1. User clicks "Mula Misi" (Launch Mission) on Feature 3 in PlanetaryHud:
-   PlanetaryHud.onLaunchMission(activeFeature)
-     │
-     ▼
-2. PlanetaryExplorer intercepts launch intent:
-   - Sets warpState = { isOpen: true, direction: 'departure', destination: '/level/6-3-...', accent: '#38BDF8' }
-   - CosmicWarpOverlay mounts into DOM (z-50)
-     │
-     ├─► [Accessibility Check]: If prefersReducedMotion === true:
-     │     Immediately calls router.push(destination) with subtle 150ms opacity fade. No WebGL canvas mounted.
-     │
-     ├─► [Audio Coordination]:
-     │     1. speech.stop() (cancels any active TTS voiceover)
-     │     2. music.setDucked(true) (ducks background music to 20% volume)
-     │     3. sound.playWarp(direction='departure', accentColor) (procedural frequency ramp + filtered noise)
-     │
-     └─► [Visual Three.js Loop]:
-           - Starfield particle streaks accelerate from 1x to 25x velocity
-           - PerspectiveCamera FOV dollies from 45° to 100°
-           - Particle vertices tint toward target planet's accentColor
-           - At t = 1.8s (or on user "Skip" / Escape):
-               - sound.stopWarp()
-               - music.setDucked(false)
-               - Three.js renderer.dispose(), geometries disposed, RAF cancelled
-               - router.push(attachOriginToRoute(destRoute, 'planets', activePlanet.id))
-
-3. Browser navigates to /level/[slug]?origin=planets&world=[slug]:
-   - LevelPage resolves static params (1 of 43 levels)
-   - LevelContentWrapper mounts and loads compiled MDX via level-content.ts
-   - User plays through 7 canonical stages with Peromfu TTS and interactive prompt widgets
-   - Final stage displays LevelComplete
-
-4. User completes lesson and clicks "Kembali ke Orbit" (Return to Orbit):
-   - LevelComplete detects origin === 'planets'
-   - Triggers CosmicWarpOverlay with direction='arrival'
-   - Warp animation plays decelerating arrival into planet orbit
-   - Navigates back to /planets?world=[slug]
+### A. Level Naming & Slug Convention
+All new lessons follow the established canonical slug format:
 ```
+{worldNumber}-{yearNumber}-{subjectKey}-{pedagogicalTopic}
+```
+Where:
+- `worldNumber`: 6 (Bulan/BM), 7 (Marikh/English), 8 (Zuhrah/Matematik), 9 (Utarid/Moral), 10 (Musytari/Sains), 11 (Zuhal/Sejarah), 12 (Uranus/RBT), 13 (Neptun/PSV).
+- `yearNumber`: 4 (Tahun 4), 5 (Tahun 5), 6 (Tahun 6).
+
+| World | Celestial Body | Subject | Tahun 4 Slug (`*.4`) | Tahun 5 Slug (`*.5`) | Tahun 6 Slug (`*.6`) |
+|-------|----------------|---------|----------------------|----------------------|----------------------|
+| **World 6** | Bulan (Moon) | Bahasa Melayu | `6-4-bm-tatabahasa-peribahasa-kreatif` | `6-5-bm-wacana-penulisan-deskriptif` | `6-6-bm-kbat-ulasan-kritis` |
+| **World 7** | Marikh (Mars) | English | `7-4-english-complex-narratives` | `7-5-english-opinion-persuasion` | `7-6-english-kbat-synthesis-debate` |
+| **World 8** | Zuhrah (Venus) | Matematik | `8-4-matematik-perpuluhan-peratus` | `8-5-matematik-kordinat-nisbah` | `8-6-matematik-kbat-pengurusan-data` |
+| **World 9** | Utarid (Mercury) | Pendidikan Moral | `9-4-moral-keberanian-kejujuran` | `9-5-moral-menghormati-hak-individu` | `9-6-moral-kbat-etika-global` |
+| **World 10** | Musytari (Jupiter) | Sains | `10-4-sains-sifat-cahaya-tenaga` | `10-5-sains-elektronik-kitaran-air` | `10-6-sains-kbat-daya-mikroorganisma` |
+| **World 11** | Zuhal (Saturn) | Sejarah | `11-4-sejarah-zaman-air-batu` | `11-5-sejarah-kedaulatan-negeri` | `11-6-sejarah-kbat-kemakmuran-negara` |
+| **World 12** | Uranus | RBT | `12-4-rbt-reka-bentuk-pengaturcaraan` | `12-5-rbt-tenaga-boleh-baharu` | `12-6-rbt-kbat-projek-mekatronik` |
+| **World 13** | Neptun | PSV | `13-4-psv-seni-catan-imbangan` | `13-5-psv-rekaan-grafik-arca` | `13-6-psv-kbat-apresiasi-seni-kreatif` |
 
 ---
 
-## Detailed Subsystem Design
+### B. Registry Scaling Architecture
 
-### Subsystem A: 3D Cosmic Warp Flight Transition (`CosmicWarpOverlay`)
+#### 1. `src/lib/kids/planets.ts`
+Currently, Features 1, 2, and 3 have `hasMission: true` with defined `missionSlug` entries. Features 4, 5, and 6 have `hasMission: false` without `missionSlug`.
+- **Change Required:**
+  - For all 8 celestial bodies (Moon, Mars, Venus, Mercury, Jupiter, Saturn, Uranus, Neptune), flip:
+    - Feature 4 (`featureNumber: 4`, `year: 4`): Set `hasMission: true`, attach corresponding `missionSlug: "<world>-4-..."`.
+    - Feature 5 (`featureNumber: 5`, `year: 5`): Set `hasMission: true`, attach corresponding `missionSlug: "<world>-5-..."`.
+    - Feature 6 (`featureNumber: 6`, `year: 6`): Set `hasMission: true`, attach corresponding `missionSlug: "<world>-6-..."`.
+  - Feature 7 remains `hasMission: false` (reserved for Capstone Boss / Cabaran Unggul).
 
-#### 1. Preventing WebGL Context Loss & Mounting Flicker
-Mobile browsers (Safari iOS, Chrome Android) enforce strict limits on concurrent WebGL contexts (often 8 to 16 maximum). Furthermore, creating and destroying WebGL contexts frequently can leak GPU memory if not torn down meticulously.
+#### 2. `src/lib/kids/levels.ts`
+Worlds 6 through 13 currently contain 3 level entries each (`levelNumber: 1`, `2`, `3`).
+- **Change Required:**
+  - Append 3 new level objects to each of Worlds 6 through 13 (`levelNumber: 4`, `5`, `6`).
+  - Total level count escalates from **43** to **67** (19 Earth + 48 Planetary).
+  - Update `getAllLevels()` return set automatically.
 
-**Design Rules:**
-- **Overlay Decoupling:** `CosmicWarpOverlay` is an independent, conditionally-rendered React portal/overlay (`isOpen ? <CosmicWarpOverlay ... /> : null`). It does **not** replace or unmount `PlanetaryCanvas`.
-- **Zero Asset Loading:** The warp scene uses procedurally generated geometry (`THREE.BufferGeometry` with `Float32Array` positions and colors) rendered with `THREE.Points` or `THREE.LineSegments`. No textures (PNG/JPEG) are loaded over the network. Memory footprint is < 80 KB.
-- **Strict Disposal Protocol:** Upon animation complete, skip, or unmount, the component must execute:
-  ```typescript
-  // Cancel animation loop
-  cancelAnimationFrame(animationFrameId);
-  // Dispose particle geometry & material
-  geometry.dispose();
-  material.dispose();
-  // Force WebGL context release
-  renderer.dispose();
-  renderer.forceContextLoss();
-  if (renderer.domElement && container.contains(renderer.domElement)) {
-    container.removeChild(renderer.domElement);
-  }
-  ```
-- **Flicker Elimination:** The canvas background is set to `#030712` (matching app background) with CSS opacity transition. The overlay starts at `opacity-0` and transitions to `opacity-100` within 100ms, preventing any white flashes during WebGL context initialization.
+#### 3. `src/lib/kids/level-content.ts`
+- **Change Required:**
+  - Define 48 new discrete lazy import declarations for each locale (`L_en__6_4_...`, `L_ms__6_4_...`).
+  - Wire all 48 new keys into both `loaders.en` and `loaders.ms` tables.
+  - Zero modifications to the resolution algorithm: strict module check, English fallback only if requested non-default locale is missing, throwing if English fallback is absent.
 
-#### 2. Dual Flight Choreography (Departure vs Arrival)
-- **Departure (`direction="departure"`):**
-  - Starts at rest (`speed = 1.0`, `camera.fov = 45°`).
-  - Accelerates exponentially over 1.2s to `speed = 30.0`, `camera.fov = 100°` (hyperdrive elongation).
-  - Screen flashes with soft destination chromatic flare at peak velocity.
-- **Arrival (`direction="arrival"`):**
-  - Starts at maximum hyperdrive speed (`speed = 30.0`, `camera.fov = 100°`).
-  - Decelerates with smooth cubic ease-out over 1.4s down to orbital cruising speed (`speed = 0.5`, `camera.fov = 45°`).
-  - Particle streaks contract back into gentle ambient stars.
+#### 4. `src/lib/kids/section-titles.ts`
+- **Change Required:**
+  - Add 24 new dictionary entries under `ALL_LESSON_SECTION_TITLES`.
+  - Each entry provides 7 exact strings for `en` and 7 exact strings for `ms` matching the 7 `<Section>` headers within the lesson MDX.
 
 ---
 
-### Subsystem B: Procedural Web Audio Engine & Audio Coordination
+### C. Planetary HUD & Navigation Activation
 
-#### 1. Zero-Bandwidth Procedural SFX Architecture (`src/lib/kids/sound.ts`)
-Rather than shipping bulky audio samples (which risk 404s, CORS issues, or slow load times on static exports), the cosmic warp transition synthesizes sound procedurally using the native Web Audio API.
+#### 1. Planetary HUD Badge Display (`src/components/kids/planets/planetary-hud.tsx`)
+Currently, `planetary-hud.tsx` contains styling conditions for years 2 and 3:
+```tsx
+activeFeature.isFinalBoss
+  ? 'bg-amber-500/25 text-amber-300 border border-amber-500/40 font-bold'
+  : activeFeature.year === 3
+  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold'
+  : activeFeature.year === 2
+  ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold'
+  : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-semibold'
+```
+And on the Mission Launch button:
+```tsx
+{activeFeature.year === 2 && (...)}
+{activeFeature.year === 3 && (...)}
+```
+- **Changes Required:**
+  - Generalize or extend year badge colors for Tahun 4, 5, 6:
+    - **Tahun 4:** Indigo/Blue theme (`bg-blue-500/20 text-blue-300 border-blue-400/40`)
+    - **Tahun 5:** Purple/Violet theme (`bg-purple-500/20 text-purple-300 border-purple-400/40`)
+    - **Tahun 6:** Rose/Crimson theme (`bg-rose-500/20 text-rose-300 border-rose-400/40`)
+  - Update `messages/en.json` and `messages/ms.json` if additional year label formatting is required (existing `t('yearBadge', { year: activeFeature.year })` dynamically supports `{year}`).
+  - Add Launch Mission button sub-badges for Tahun 4, 5, 6 with matching test IDs (`year-4-badge`, `year-5-badge`, `year-6-badge`).
 
-```typescript
-/**
- * Procedural Hyperdrive Audio Synthesizer
- * Components:
- * 1. Low-frequency thruster rumble (Brownian noise buffer + lowpass filter with LFO)
- * 2. Hyperspace charge-up pitch ramp (Dual sawtooth/sine oscillators with exponential frequency ramp)
- * 3. High-velocity whoosh (Bandpass-filtered white noise with sweeping center frequency)
- */
-export class ProceduralSoundEngine {
-  private ctx: AudioContext | null = null;
-  private masterGain: GainNode | null = null;
-
-  private initContext() {
-    if (!this.ctx && typeof window !== "undefined") {
-      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      this.ctx = new AudioCtx();
-      this.masterGain = this.ctx.createGain();
-      this.masterGain.connect(this.ctx.destination);
-    }
-    if (this.ctx && this.ctx.state === "suspended") {
-      this.ctx.resume();
-    }
-  }
-
-  public playWarpDrive(durationMs = 1800, isArrival = false): () => void {
-    this.initContext();
-    if (!this.ctx || !this.masterGain) return () => {};
-
-    const now = this.ctx.currentTime;
-    const duration = durationMs / 1000;
-
-    // 1. Oscillator Pitch Bend (Charge up or Decelerate)
-    const osc = this.ctx.createOscillator();
-    const oscGain = this.ctx.createGain();
-    osc.type = "sawtooth";
-
-    if (!isArrival) {
-      // Departure: Ramp from 80 Hz up to 880 Hz
-      osc.frequency.setValueAtTime(80, now);
-      osc.frequency.exponentialRampToValueAtTime(880, now + duration * 0.7);
-      oscGain.gain.setValueAtTime(0.01, now);
-      oscGain.gain.linearRampToValueAtTime(0.25, now + duration * 0.5);
-      oscGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-    } else {
-      // Arrival: Ramp down from 880 Hz down to 60 Hz
-      osc.frequency.setValueAtTime(880, now);
-      osc.frequency.exponentialRampToValueAtTime(60, now + duration * 0.8);
-      oscGain.gain.setValueAtTime(0.25, now);
-      oscGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-    }
-
-    // 2. Resonant Filtered Noise Whoosh
-    const noiseNode = this.createNoiseBufferNode();
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.Q.value = 3.5;
-    filter.frequency.setValueAtTime(isArrival ? 2400 : 200, now);
-    filter.frequency.exponentialRampToValueAtTime(isArrival ? 200 : 2400, now + duration * 0.75);
-
-    const noiseGain = this.ctx.createGain();
-    noiseGain.gain.setValueAtTime(0.01, now);
-    noiseGain.gain.linearRampToValueAtTime(0.2, now + duration * 0.4);
-    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-    // Wire graph
-    osc.connect(oscGain);
-    oscGain.connect(this.masterGain);
-    noiseNode.connect(filter);
-    filter.connect(noiseGain);
-    noiseGain.connect(this.masterGain);
-
-    osc.start(now);
-    noiseNode.start(now);
-    osc.stop(now + duration);
-    noiseNode.stop(now + duration);
-
-    // Return instant cancellation function
-    return () => {
-      try {
-        oscGain.gain.cancelScheduledValues(0);
-        noiseGain.gain.cancelScheduledValues(0);
-        oscGain.gain.value = 0;
-        noiseGain.gain.value = 0;
-        osc.stop();
-        noiseNode.stop();
-      } catch {
-        // Safe disposal
-      }
-    };
-  }
-
-  private createNoiseBufferNode(): AudioBufferSourceNode {
-    const bufferSize = this.ctx!.sampleRate * 2;
-    const buffer = this.ctx!.createBuffer(1, bufferSize, this.ctx!.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      data[i] = Math.random() * 2 - 1;
-    }
-    const noise = this.ctx!.createBufferSource();
-    noise.buffer = buffer;
-    noise.loop = true;
-    return noise;
-  }
+#### 2. Mission Launching & Cosmic Warp Transition
+In `planetary-explorer.tsx`, mission launching calls:
+```ts
+const destRoute = resolveMissionRoute(activePlanet.id, feature);
+const targetUrl = attachOriginToRoute(destRoute, 'planets', activePlanet.id);
+```
+Since `resolveMissionRoute` in `planets.ts` first checks:
+```ts
+if (feature?.missionSlug) {
+  return `/level/${feature.missionSlug}`;
 }
 ```
-
-#### 2. Master Audio Priority Protocol
-The application has three concurrent audio producers:
-1. `SpeechProvider`: Web Speech API voice synthesis (Peromfu narration).
-2. `MusicProvider`: Ambient background music (`kids-music.mp3` via `<audio>` tag).
-3. `SoundEngine`: Procedural Web Audio SFX (Cosmic warp, UI clicks, completion chimes).
-
-**Coordination Matrix:**
-
-| Event | Speech Synthesis | Background Music | Procedural SFX | Rationale |
-|-------|------------------|------------------|----------------|-----------|
-| **Warp Transition Start** | **Cancel immediately** (`speech.stop()`) | **Duck to 20%** (`setDucked(true)`) | **Play warp sequence** (0.25 gain) | Avoids auditory clutter; kids hear dramatic hyperdrive sound without cacophony. |
-| **Warp Skip / End** | Idle | **Restore to 100%** (`setDucked(false)`) | **Stop instantly** (gain ramp to 0) | Clean handoff to lesson screen. |
-| **Lesson Narration Start** | Active speech | **Duck to 20%** (`setDucked(true)`) | Idle | Existing v1.6 contract (D-10). |
-| **Lesson Narration End** | Idle | **Restore to 100%** (`setDucked(false)`) | Idle | Existing v1.6 contract. |
-| **Reduced Motion Active** | Idle | No ducking | **Muted** (0 gain) | Accessible sensory reduction. |
+Setting `missionSlug` on Features 4, 5, and 6 instantly enables dynamic mission routing and warp launching without changing the core explorer routing mechanism.
 
 ---
 
-### Subsystem C: Curriculum Scaling Pipeline (35 to 43 Levels)
+### D. Quality Gates & Certification Scaling
 
-#### 1. Level Inventory Expansion
-Milestone v1.7 introduces 8 new Year 3 (Tahun 3) levels, expanding the total curriculum from 35 to 43 levels:
-
-| World Number | Celestial Body | Subject | Feature 3 Landmark | Level Slug | Core KSSR Tahun 3 Concepts |
-|:------------:|:--------------:|:-------:|:------------------:|:----------:|:--------------------------:|
-| **6** | Bulan (Moon) | Bahasa Melayu | Eastern Maria | `6-3-bm-soalan-pemahaman` | Kata tanya (5W1H), soalan pemahaman, imbuhan awalan & akhiran |
-| **7** | Marikh (Mars) | English | Syrtis Major | `7-3-english-questions-weather` | 5W1H interrogatives, weather conditions, animal traits & adjectives |
-| **8** | Zuhrah (Venus) | Matematik | Aphrodite Terra | `8-3-matematik-operasi-wang` | Nombor hingga 10,000, tambah/tolak wang hingga RM10,000, bajet harian |
-| **9** | Utarid (Mercury) | Pendidikan Moral | Beethoven Basin | `9-3-moral-kebersihan-sekolah` | Kebersihan sekolah, tanggungjawab sivik warga sekolah, kerjasama komuniti |
-| **10** | Musytari (Jupiter) | Sains | North Temperate Belt | `10-3-sains-kelas-haiwan-tumbuhan` | Pengelasan tabiat pemakanan haiwan (herbivor/karnivor/omnivor), ciri tumbuhan |
-| **11** | Zuhal (Saturn) | Sejarah | Encke Gap Horizon | `11-3-sejarah-negeri-pemimpin` | Sejarah penubuhan negeri di Malaysia, gelaran pemimpin tempatan, warisan negeri |
-| **12** | Uranus | RBT | Retrograde Cloud Belt | `12-3-rbt-litar-elektronik-mudah` | Komponen litar elektrik/elektronik, sel kering, mentol, suis, lakaran litar |
-| **13** | Neptun | PSV | Scooter Cirrus Clouds | `13-3-psv-imbangan-irama-pergerakan` | Prinsip rekaan: imbangan simetri/tidak simetri, irama corak, garisan pergerakan |
-
-#### 2. Registration & Code Splitting Scale
-To scale cleanly without breaking Next.js static export:
-1. `src/lib/kids/planets.ts`:
-   - Toggle `hasMission: true` for Feature 3 on all 8 celestial bodies.
-   - Populate `missionSlug` on Feature 3 pointing to the corresponding new level slug.
-2. `src/lib/kids/levels.ts`:
-   - Append the 8 new `Level` items to `worlds[5]` through `worlds[12]`.
-   - Update `getAllLevels()` and `getTotalLevels()` (now returns 43).
-3. `src/lib/kids/level-content.ts`:
-   - Declare 16 discrete lazy import functions (`L_ms__6_3_...`, `L_en__6_3_...`).
-   - Add mappings in `loaders.ms` and `loaders.en`.
-   - Webpack/Turbopack splits each level into an isolated JS chunk loaded on demand.
-4. `src/lib/kids/section-titles.ts`:
-   - Register 8 new keys in `ALL_LESSON_SECTION_TITLES` with exact 7-stage title arrays for `ms` and `en`.
-5. Static Export Guarantee:
-   - `src/app/level/[slug]/page.tsx`'s `generateStaticParams()` queries `getAllLevels()`.
-   - `next build` emits 43 static pages in `out/level/*/index.html`.
-   - Verification script `scripts/verify-project.js` asserts all 43 directories exist.
+| Gate / Verification Script | Behavior with 67 Lessons | Action Required |
+|----------------------------|--------------------------|-----------------|
+| `scripts/verify-project.js` | Dynamically derives slugs from `src/lib/kids/levels.ts`. Checks `out/level/${slug}/index.html` for all derived slugs. | Automatically verifies all 67 routes upon `npm run build`. |
+| `scripts/check-kids-import-closure.js` | Scans root imports and ensures all referenced lesson components and assets are closed. | Must verify all 48 new MDX files do not import unapproved external libraries. |
+| `scripts/check-ms-vocabulary.js` | Strict Malay vocabulary check across all `src/content/kids/ms/*.mdx` files against glossary terms. | All 24 new Malay MDX lessons must comply with the approved KSSR terminology. |
+| `npm run test` (Vitest) | Runs unit tests across HUD, planets schema, and level registries. | Add tests for Feature 4–6 activation and year 4–6 badge rendering. |
 
 ---
 
-## Patterns to Follow
+## 3. Data Flow Architecture
 
-### Pattern 1: Ephemeral Overlay with Strict GPU Resource Tear-Down
-**What:** Render transitions in a dedicated portal/overlay that isolates its WebGL context and completely destroys it on unmount.  
-**When:** Whenever rendering short-lived 3D cutscenes, warp sequences, or mini-games.  
-**Example:**
-```typescript
-export function CosmicWarpOverlay({ isOpen, onComplete, destination, direction, accentColor }: WarpProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
-  const prefersReducedMotion = useReducedMotion();
+The data flow remains strictly unidirectional and client-bound:
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    // Accessibility Fast Path: Zero WebGL overhead
-    if (prefersReducedMotion) {
-      onComplete?.();
-      router.push(destination);
-      return;
-    }
-
-    const container = containerRef.current;
-    if (!container) return;
-
-    // 1. Initialize Scene & Renderer
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    container.appendChild(renderer.domElement);
-
-    // 2. Procedural Particles (no external textures)
-    const { mesh, update } = createWarpStars(direction, accentColor);
-    scene.add(mesh);
-
-    let rafId: number;
-    let startTime = performance.now();
-    const duration = 1800;
-
-    const animate = (time: number) => {
-      const elapsed = time - startTime;
-      const progress = Math.min(elapsed / duration, 1.0);
-      update(progress, camera);
-      renderer.render(scene, camera);
-
-      if (progress < 1.0) {
-        rafId = requestAnimationFrame(animate);
-      } else {
-        teardown();
-        onComplete?.();
-        router.push(destination);
-      }
-    };
-
-    rafId = requestAnimationFrame(animate);
-
-    const teardown = () => {
-      cancelAnimationFrame(rafId);
-      mesh.geometry.dispose();
-      (mesh.material as THREE.Material).dispose();
-      renderer.dispose();
-      renderer.forceContextLoss();
-      if (renderer.domElement && container.contains(renderer.domElement)) {
-        container.removeChild(renderer.domElement);
-      }
-    };
-
-    return teardown;
-  }, [isOpen, destination, direction, accentColor, prefersReducedMotion, onComplete, router]);
-
-  if (!isOpen || prefersReducedMotion) return null;
-
-  return (
-    <div className="fixed inset-0 z-50 bg-[#030712] flex items-center justify-center">
-      <div ref={containerRef} className="absolute inset-0" />
-      <button
-        onClick={() => { onComplete?.(); router.push(destination); }}
-        className="absolute bottom-6 right-6 z-10 px-4 py-2 min-h-[44px] min-w-[44px] pixel-btn pixel-btn-amber"
-      >
-        Langkau / Skip ⏭
-      </button>
-    </div>
-  );
-}
 ```
-
-### Pattern 2: Audio Priority Ducking via React Ref Coordination
-**What:** Manage background audio ducking and speech cancellation through synchronized React context refs to prevent race conditions during route unmounting.  
-**When:** Triggering loud game events or cutscenes while background music is playing.  
-**Example:**
-```typescript
-const music = useMusicContext();
-const speech = useSpeech();
-const sound = useSound();
-
-const handleTriggerWarp = useCallback(() => {
-  // 1. Terminate speech immediately
-  speech.stop();
-  // 2. Duck music to 20%
-  music?.setDucked(true);
-  // 3. Play Web Audio procedural hyperdrive sound
-  const cancelSfx = sound.playWarpDrive();
-
-  // On transition end or cancel:
-  return () => {
-    cancelSfx();
-    music?.setDucked(false);
-  };
-}, [speech, music, sound]);
-```
-
-### Pattern 3: Closed-Registry Static MDX Code Splitting
-**What:** Expose an immutable mapping of `import()` promises indexed strictly by supported locale and validated level slug.  
-**When:** Adding new curriculum levels in Next.js static exports (`output: 'export'`).  
-**Example:**
-```typescript
-// Strict bounded import declaration
-const L_ms__6_3_bm_soalan_pemahaman = () =>
-  import("@/content/kids/ms/6-3-bm-soalan-pemahaman.mdx");
-const L_en__6_3_bm_soalan_pemahaman = () =>
-  import("@/content/kids/en/6-3-bm-soalan-pemahaman.mdx");
-
-// Registered in loaders dictionary
-loaders.ms["6-3-bm-soalan-pemahaman"] = L_ms__6_3_bm_soalan_pemahaman;
-loaders.en["6-3-bm-soalan-pemahaman"] = L_en__6_3_bm_soalan_pemahaman;
+[User Action]
+      │
+      ▼
+[PlanetaryHud: Click Feature 4/5/6] ──► Sets activeFeature in PlanetaryExplorer state
+      │
+      ▼
+[Click "Launch Mission 🚀"]
+      │
+      ▼
+[resolveMissionRoute(planetId, feature)] ──► Extracts feature.missionSlug
+      │
+      ▼
+[attachOriginToRoute(route, 'planets', planetId)] ──► Constructs `/level/<slug>?origin=planets&world=<planetId>`
+      │
+      ▼
+[CosmicWarpOverlay] ──► Procedural Web Audio warp sound + 3D Three.js warp starfield (1.2s or skip)
+      │
+      ▼
+[router.push(targetUrl)] ──► Loads Next.js SSG page `/level/[slug]`
+      │
+      ├──────────────────────────────────────────────┐
+      ▼                                              ▼
+[loadLevelContent(locale, slug)]           [useLessonProgress(slug)]
+      │                                              │
+      ▼                                              ▼
+[Discrete Lazy MDX Import]                 [Hydrates stars & completed sections from localStorage]
+      │                                              │
+      ▼                                              ▼
+[Renders 7 Canonical <Section> Stages]     [Renders Step Indicators with section-titles.ts]
+      │
+      ▼
+[User Completes Stage 7 / Capstone Task]
+      │
+      ▼
+[LevelComplete Celebration Modal]
+      │
+      ▼
+[Click "Return to Celestial World 🚀"] ──► Reads query param `origin=planets&world=<planetId>`
+      │
+      ▼
+[Navigates back to /planets with activePlanetId intact]
 ```
 
 ---
 
-## Anti-Patterns to Avoid
+## 4. Detailed File Modification Inventory
 
-### Anti-Pattern 1: Persistent Unbounded WebGL Canvases
-**What:** Leaving the Three.js warp transition canvas permanently in the DOM or maintaining multiple un-disposed WebGL renderers across page navigations.  
-**Why bad:** Exceeds mobile GPU context limits (8–16 contexts), triggering `webglcontextlost` on the main `PlanetaryCanvas`, crashing rendering or creating black screens.  
-**Instead:** Conditionally mount the warp canvas only when `isOpen={true}`, and execute full context loss (`renderer.forceContextLoss()`) and geometry disposal immediately upon completion.
+### Modified Files (Infrastructure & Registries)
+1. `src/lib/kids/planets.ts`
+   - Activate `hasMission: true` and specify `missionSlug` for `featureNumber` 4, 5, 6 across Moon, Mars, Venus, Mercury, Jupiter, Saturn, Uranus, Neptune (24 features total).
+2. `src/lib/kids/levels.ts`
+   - Add 24 level objects to Worlds 6–13 (3 per world).
+3. `src/lib/kids/level-content.ts`
+   - Add 48 dynamic imports (`L_en__*` and `L_ms__*`) and map them into the `loaders` record.
+4. `src/lib/kids/section-titles.ts`
+   - Add 24 lesson title configurations with 7 stages each for both `en` and `ms`.
+5. `src/components/kids/planets/planetary-hud.tsx`
+   - Add year 4, 5, and 6 visual badge styling, telemetry tag handling, and test IDs.
+6. `messages/en.json` & `messages/ms.json`
+   - Add localization strings for any new UI telemetry keys or level-specific badges if needed.
+7. `src/__tests__/kids/planetary-hud.test.tsx` & `src/__tests__/kids/planets.test.ts`
+   - Update tests to assert 6 active missions per planet (Features 1–6) and verify Tahun 4–6 badge rendering.
 
-### Anti-Pattern 2: Uncoordinated Audio Cacophony
-**What:** Playing procedural warp sound effects simultaneously over full-volume background music and ongoing Peromfu speech synthesis.  
-**Why bad:** Creates harsh acoustic dissonance and sensory overload for young learners.  
-**Instead:** Enforce the single-audio rule: immediately cancel speech synthesis, duck background music to 20%, and restore smoothly when the transition concludes.
-
-### Anti-Pattern 3: Dynamic Runtime Glob / String Interpolation for Content Imports
-**What:** Loading MDX using runtime dynamic imports like `import(\`@/content/\${locale}/\${slug}.mdx\`)`.  
-**Why bad:** Breaks Next.js static asset tracing, compromises bundle isolation, and causes compilation failure during `next build` static export.  
-**Instead:** Use explicit discrete loader functions registered in a closed type-safe map in `src/lib/kids/level-content.ts`.
-
-### Anti-Pattern 4: Mandatory or Unskippable Motion Sequences
-**What:** Forcing students to watch a 2.5-second camera shake/warp animation on every level launch without skip or reduced-motion alternatives.  
-**Why bad:** Violates WCAG 2.2 SC 2.3.3 (Animation from Interactions), causes motion sickness or vestibular triggers, and frustrates classroom educators.  
-**Instead:** Always provide a prominent `≥44×44px` "Skip" button, listen for `Escape`, and bypass the animation completely when `useReducedMotion()` is active.
-
----
-
-## Scalability Considerations
-
-| Dimension | Current (v1.6) | Milestone v1.7 Target | Future Expansion (v1.8+ / Tahun 4–6) |
-|---|:---:|:---:|:---:|
-| **Total Playable Levels** | 35 levels (19 Earth + 16 Planets) | **43 levels** (19 Earth + 24 Planets) | 67 levels (19 Earth + 48 Planets) |
-| **Static HTML Pages** | 43 static pages | **51 static pages** in `out/` | 75 static pages |
-| **Three.js Asset Budget** | 7 textures (< 750 KB total) | **Zero added texture overhead** (Procedural warp particles) | Unchanged |
-| **Audio Bandwidth Overhead** | 1 MP3 asset (~1.2 MB) | **0 KB added download footprint** (Native procedural Web Audio) | Optional sound sprite pack (< 200 KB) |
-| **Build Time (`npm run build`)** | ~14.2 seconds | **~17.5 seconds** (Static export of 8 new MDX routes) | ~25 seconds |
-| **Client Memory Footprint** | ~48 MB VRAM peak | **~52 MB VRAM peak** (Ephemeral 4 MB warp buffer cleanly released) | ~55 MB VRAM |
+### New Files (MDX Curriculum Content)
+A total of **48 MDX files** (24 in `src/content/kids/ms/` and 24 in `src/content/kids/en/`):
+- `src/content/kids/ms/6-4-bm-*.mdx` to `13-6-psv-*.mdx` (24 files)
+- `src/content/kids/en/6-4-bm-*.mdx` to `13-6-psv-*.mdx` (24 files)
 
 ---
 
-## Sources & Verification
+## 5. Optimal Build & Phase Ordering Strategy
 
-- **Codebase Truth:**
-  - `src/lib/kids/planets.ts`: Feature 3 schemas, planetary telemetry, and coordinates verified (`HIGH`).
-  - `src/lib/kids/levels.ts`: World 1–13 registry and level slug naming conventions verified (`HIGH`).
-  - `src/lib/kids/level-content.ts`: Lazy MDX loader pattern verified (`HIGH`).
-  - `src/components/kids/planets/planetary-explorer.tsx` & `planetary-canvas.tsx`: Three.js lifecycle, OrbitControls damping, and WebGL disposal verified (`HIGH`).
-  - `src/components/kids/layout/background-music.tsx` & `speech-context.tsx`: Ducking contract (20% volume) and voice cancellation verified (`HIGH`).
-- **Specifications & Standards:**
-  - W3C Web Audio API (AudioContext, OscillatorNode, BiquadFilterNode) specification (`HIGH`).
-  - WCAG 2.2 Success Criterion 2.3.3 Animation from Interactions (`HIGH`).
-  - Three.js WebGLRenderer disposal guidelines and context management (`HIGH`).
-  - Malaysian Ministry of Education KSSR Semakan Year 3 Curriculum and Assessment Standard Document (DSKP) for Bahasa Melayu, English, Matematik, Sains, Pendidikan Moral, Sejarah, RBT, and PSV (`HIGH`).
+To avoid cognitive overload, guarantee continuous test passing, and maintain clean atomic PRs/commits, the implementation should be grouped into **logical, dependency-ordered phases**:
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│ Phase A: Architecture & HUD Activation (Features 4, 5, 6)              │
+│ - Update planets.ts schema, planetary-hud.tsx badges & tests           │
+│ - Verification: Vitest passes, HUD reflects active Tahun 4-6 features  │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ Phase B: Tahun 4 Curriculum Expansion (8 Lessons, 16 MDX Files)        │
+│ - Author BM & EN lessons for Worlds 6–13 (Tahun 4)                     │
+│ - Wire into levels.ts, level-content.ts, section-titles.ts             │
+│ - Verification: Vocab check passes, closure check passes, tests pass   │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ Phase C: Tahun 5 Curriculum Expansion (8 Lessons, 16 MDX Files)        │
+│ - Author BM & EN lessons for Worlds 6–13 (Tahun 5)                     │
+│ - Wire into levels.ts, level-content.ts, section-titles.ts             │
+│ - Verification: Vocab check passes, closure check passes, tests pass   │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ Phase D: Tahun 6 Curriculum Expansion (8 Lessons, 16 MDX Files)        │
+│ - Author BM & EN lessons for Worlds 6–13 (Tahun 6 - UPSR/KBAT Mastery) │
+│ - Wire into levels.ts, level-content.ts, section-titles.ts             │
+│ - Verification: Vocab check passes, closure check passes, tests pass   │
+└───────────────────────────────────┬────────────────────────────────────┘
+                                    │
+                                    ▼
+┌────────────────────────────────────────────────────────────────────────┐
+│ Phase E: Full Static Export & Milestone Release Certification          │
+│ - Run verify-project.js across all 67 static routes                    │
+│ - Full regression audit: speech synthesis, cosmic warp, mobile layout  │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### Phase Rationale
+- **Phase A First:** Unblocks navigation and sets the visual contract in `planetary-hud.tsx`. Validates HUD styling for Years 4, 5, and 6 before authoring high volumes of MDX.
+- **Year-by-Year Slicing (Phases B, C, D):** Rather than grouping by subject (which leaves years partially implemented across worlds), grouping by **Academic Year (Tahun 4, then 5, then 6)** ensures consistent pedagogical complexity progression. Tahun 4 introduces complex structured prompt engineering; Tahun 5 introduces multi-variable constraints and role-play; Tahun 6 culminates in high-order thinking skills (KBAT), critical evaluation, and synthesis.
+- **Phase E Final Certification:** Validates `out/` static build generation for all 67 level routes and executes `npm run verify` as the ultimate release gate.
+
+---
+
+## 6. Architectural Risk Assessment & Mitigations
+
+| Risk / Pitfall | Impact | Mitigation Strategy |
+|----------------|--------|---------------------|
+| **MDX Bundle Size & Memory Spikes** | Next.js SSG build crashing or exceeding memory limits with 67 static level routes and 134 MDX imports. | `src/lib/kids/level-content.ts` utilizes discrete lazy `import()` functions per `(locale, slug)`. The client bundle splits each MDX file individually. Keep embedded assets lightweight. |
+| **Silent Missing Content Fallbacks** | A child requesting Malay seeing untranslated English or blank screen without errors. | `loadLevelContent` strictly validates against `supportedLocales` and throws explicit errors if required content is missing. Verified by `npm run check:closure`. |
+| **Malay Vocabulary Non-Compliance** | Inconsistent Indonesian or non-KSSR terminology creeping into lessons. | Run `npm run check:vocab` on all 24 new `src/content/kids/ms/*.mdx` files during each phase. |
+| **Planetary HUD Overflow on Mobile (320px–375px)** | Telemetry card or province list overflowing the screen when 6 active features are selectable. | Province sidebar in `planetary-hud.tsx` already features `max-h-40 sm:max-h-52 md:max-h-80 overflow-y-auto` and unclamped scroll-safe cards. Confirm responsive touch targets (`>=44px`) remain unobstructed. |

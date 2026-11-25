@@ -1,407 +1,355 @@
-# Domain Pitfalls
+# Domain Pitfalls: KSSR Primary Curriculum (Tahun 4–6) & Celestial Cartography Scaling
 
-**Domain:** 3D WebGL Transitions, Procedural Web Audio Synthesis, and KSSR Year 3 Curriculum Expansion (Milestone v1.7)  
-**Researched:** 2026-11-22  
-**Overall Confidence:** HIGH (Verified against Three.js WebGL specs, Web Audio API standard, W3C WCAG 2.3.3, Next.js static export architecture, and existing Sekolah Prompt-Fu codebase contracts)
+**Domain:** High-Volume Bilingual MDX Authoring, Static Route Scaling, and Planetary Cartography Activation (Tahun 4–6 / 24 Lessons / 48 MDX Files)  
+**Researched:** 2026-11-25  
+**Overall Confidence:** HIGH (Verified against Next.js static export build contracts, MDX AST parser limits, Three.js 3D cartography math, Vitest test execution times, and automated Malay vocabulary / closure guards)
 
 ---
 
 ## Executive Overview
 
-Milestone v1.7 introduces dynamic cinematic features into an otherwise deterministic static educational web application:
-1. **Bidirectional 3D Cosmic Warp Flight Transitions** (launching from cartography to lessons and returning to planetary orbit).
-2. **Procedural Web Audio Sound Synthesis** (dynamic synth warp sound effects without static audio asset bloat).
-3. **KSSR Tahun 3 Curriculum Expansion** (8 new interactive prompt-engineering lessons across 8 celestial worlds in Bahasa Melayu and English).
+Scaling Sekolah Prompt-Fu to complete the upper primary KSSR curriculum (Tahun 4, 5, and 6) across all 8 celestial worlds requires authoring **24 new prompt-learning lessons** (8 worlds $\times$ 3 years) delivered as **48 individual MDX files** (24 in English `en`, 24 in Bahasa Melayu `ms`). This milestone scales total registered lesson routes from 43 to 67, activates Features 4, 5, and 6 across all planetary bodies, and integrates advanced upper-primary KBAT prompt-engineering competencies (data tables, step-by-step algorithms, historical debate framing, ethical constraints).
 
-Adding WebGL animation loops, low-level Web Audio nodes, client-side route transitions, and bilingual educational copy to a Next.js `output: 'export'` architecture creates severe failure modes if not defensively isolated. This document details the architectural traps, hardware constraints, browser policy tripwires, and curriculum quality gates for Milestone v1.7.
+While lower-primary content (Tahun 1–3) focused on basic words, simple categorization, and single-turn prompt tweaks, Tahun 4–6 introduces systemic complexity:
+1. **High-Volume MDX Parsing & Static Generation Bottlenecks:** Tripling the MDX asset surface tests Next.js static page compilation limits, memory usage during `next build`, and client dynamic chunk splitting.
+2. **Pedagogical Shift to Upper Primary KBAT & Prompt Complexity:** Older students engage in complex multi-constraint prompting, which tempts authors into writing long passive reading passages or un-evaluatable open text inputs that break gamified progression.
+3. **Rigid Registry & Type Synchronization Cascades:** Each new lesson must be synchronously registered across 6 separate TypeScript tables (`levels.ts`, `level-content.ts`, `section-titles.ts`, `planets.ts`, `en.json`, `ms.json`). A single missed entry breaks runtime hydration or throws unhandled `undefined` exceptions during 3D HUD inspection.
+4. **Automated Malay Vocabulary Guard & Loanword Collision:** Upper primary subjects (Sains, RBT, Sejarah) introduce dozens of technical English loanwords (e.g., "algoritma", "reka bentuk", "mikrofon", "sumber primer", "sudut") which risk triggering CI guard rules or slipping into illicit English residuals.
 
 ---
 
 ## Critical Pitfalls
 
-Mistakes that cause runtime crashes, browser freezing, severe vestibular motion sickness, audio lockouts, or broken static verification.
+Mistakes that cause build failures, static export aborts, severe hydration mismatches, broken level progression, or CI quality gate blocks.
 
 ---
 
-### Pitfall 1: Concurrent WebGL Context Exhaustion & Mobile Crash During Warp Overlay Mount
+### Pitfall 1: Desynchronized Hexagonal Registration Cascade (The 6-Registry Desync)
 
 **What goes wrong:**  
-When launching a mission from `/planets`, mounting a full-screen Three.js `WarpOverlay` canvas while `PlanetaryExplorer`'s canvas is still active creates two concurrent WebGL contexts on the page. On iOS Safari and mid-range Android devices, mobile browsers enforce strict WebGL context limits (often as low as 8–16 total, but GPU memory pressure on iOS terminates WebGL contexts or crashes the Safari tab when two high-resolution 3D canvases render simultaneously). The background planet canvas loses context (`webglcontextlost`), displays a blank or black void, or triggers unhandled exceptions upon return from the mission.
+A developer authors a new lesson MDX file (e.g., `src/content/kids/en/10-4-sains-sistem-suria.mdx`), but the static build crashes with `Error: getAdjacentLevels returned undefined`, the 3D HUD shows a dead button, or navigating to `/level/10-4-sains-sistem-suria` throws a client-side 404.
 
 **Why it happens:**  
-Developers treat the full-screen `WarpOverlay` as an isolated React modal with its own `<canvas>` and `new THREE.WebGLRenderer()`, unaware that the underlying `PlanetaryCanvas` is actively rendering an orbit loop in the background DOM tree.
+Sekolah Prompt-Fu operates a zero-backend, 100% static architecture where level metadata is not stored in a dynamic database, but partitioned across **6 interconnected, rigid registries**:
+1. `src/lib/kids/levels.ts`: Array definition in `worlds[worldIndex].levels` (defines slug, titleKey, descriptionKey, world, levelNumber, concepts).
+2. `src/lib/kids/level-content.ts`: Dynamic import maps (`L_en__*` and `L_ms__*`) mapped in `levelContentMap.en` and `levelContentMap.ms`.
+3. `src/lib/kids/section-titles.ts`: Canonical 7-stage section titles and descriptions for both `en` and `ms`.
+4. `src/lib/kids/planets.ts`: Feature activation (`hasMission: true`, `missionSlug: "..."`) inside `PLANET_WORLDS[i].features`.
+5. `messages/en.json`: UI i18n bundle keys (`kids.levels.<slug_key>.title` and `.description`).
+6. `messages/ms.json`: Exact mirror of the i18n bundle keys in Bahasa Melayu.
+
+Omitting any one of these 6 connections creates silent failures:
+- Missing in `levels.ts`: `generateStaticParams()` ignores the route; `out/level/[slug]/index.html` is not generated.
+- Missing in `level-content.ts`: Route builds, but clicking into the lesson produces an infinite spinner or crashes `LevelContentWrapper`.
+- Missing in `section-titles.ts`: Progression bar dots render without tooltips or screen-reader labels, failing accessibility audits (`CLAR-02`).
+- Missing in `planets.ts`: The planetary telemetry card displays `"No mission available for this region yet"` even though the MDX exists.
+- Missing in `ms.json`: `npm run check:translations` fails in CI.
 
 **Consequences:**  
-- WebGL context loss errors (`THREE.WebGLRenderer: Context Lost`).
-- Immediate browser tab crash on iOS Safari due to GPU memory jetsam.
-- Returning from `/level/[slug]` back to `/planets` renders a dead, black canvas that fails to recover without a full page refresh.
+- Broken GitHub Actions deployment (`npm run verify` fails).
+- Static 404 errors on GitHub Pages.
+- Navigation deadlock where a child completes a level but `getAdjacentLevels()` cannot find the next lesson, trapping them on the completion modal.
 
 **Prevention:**  
-1. **Pause Background Rendering:** Before the warp transition begins, suspend the background `PlanetaryCanvas` animation loop (`cancelAnimationFrame`) and drop rendering activity.
-2. **Strict WebGL Disposal Contract:** When the warp cutscene completes or is skipped, immediately call:
+1. **Automated Registration Checklist / Codegen Script:** Introduce a strict scaffolding script (`npm run scaffold:level <slug>`) or follow an atomic checklist test that asserts 1:1 symmetry across all 6 files before authoring content.
+2. **Symmetry Unit Test Enforcement:** Add a parameterized test in `src/__tests__/kids/levels.test.ts` that asserts:
    ```typescript
-   renderer.dispose();
-   renderer.forceContextLoss();
-   if (renderer.domElement && renderer.domElement.parentNode) {
-     renderer.domElement.parentNode.removeChild(renderer.domElement);
+   for (const level of getAllLevels()) {
+     expect(levelContentMap.en[level.slug]).toBeDefined();
+     expect(levelContentMap.ms[level.slug]).toBeDefined();
+     expect(sectionTitles[level.slug]).toBeDefined();
+     expect(findPlanetFeatureByMissionSlug(level.slug)).toBeDefined();
    }
    ```
-3. **Alternative Single-Canvas Approach:** Alternatively, execute the camera FOV zoom and particle streak inside the *existing* `PlanetaryCanvas` scene rather than mounting an independent second WebGL canvas, or unmount the 3D explorer prior to mounting the warp sequence.
+3. **Phased Batching by Year:** Do not write all 24 lessons at once. Commit and verify Year 4 (8 lessons), then Year 5 (8 lessons), then Year 6 (8 lessons).
 
 **Detection:**  
-- Watch browser console for `WebGL: CONTEXT_LOST_WEBGL` warnings.
-- Test on an iPhone (Safari) and low-end Android device with GPU profiling enabled in Chrome DevTools. Check memory usage spikes over 200MB.
+- Run `node scripts/check-kids-import-closure.js`. If any MDX file is orphaned, closure check reports an error.
+- Run `npm test -- src/__tests__/kids/levels.test.ts` immediately after editing registries.
 
 ---
 
-### Pitfall 2: Mobile GPU Overdraw Catastrophe in Radial Starfield Warp
+### Pitfall 2: Memory Exhaustion and Next.js Worker Timeout during Static Export (`out/`)
 
 **What goes wrong:**  
-A warp-speed starfield effect typically renders hundreds or thousands of stars accelerating towards the camera. If implemented using `THREE.LineSegments` or `LineSegments2` (fat lines) with additive blending (`THREE.AdditiveBlending`) and semi-transparent alpha, or if using `THREE.Points` with oversized point sprites, long streaks radially diverge from a central vanishing point. Because all streaks converge at the center and expand outward, thousands of transparent fragments stack directly on top of each other across identical screen pixels. On high-DPI screens (e.g. iPhone Retina 3x), fill-rate collapses from 60 FPS down to 10–15 FPS, causing stuttering, delayed frame delivery, and extreme battery drain.
+Adding 48 MDX files brings the total MDX lesson count from 43 to 67 (plus other static pages = over 70 statically exported HTML pages). During `npm run build` (`next build && next export`), the static export process freezes, spikes Node.js memory beyond 2GB, or fails with:
+`Worker process exited with code 137 (OOM / Out of Memory)` or `Export encountered errors on following paths: /level/[slug]`.
 
 **Why it happens:**  
-Additive blending requires the GPU fragment shader to read, shade, and blend every overlapping pixel without depth testing early-z rejection. A desktop GPU easily handles 5,000 blended line segments at 1080p, but a mobile GPU rendering at full Retina resolution ($1170 \times 2532 \times 3$) must shade tens of millions of fragments per frame.
+Next.js `@next/mdx` compiler compiles MDX files into JavaScript ASTs during static generation. If MDX components are imported eagerly or if large interactive data structures (e.g., simulation datasets, interactive widgets) are declared top-level within MDX frontmatter or script blocks, worker threads accumulate AST memory that V8 garbage collection cannot reclaim fast enough.
 
 **Consequences:**  
-- Severe frame rate drops (chuggy animation) during what should be a smooth, exhilarating warp jump.
-- Animation timer desynchronization (a 1.5-second animation takes 4 seconds of wall-clock time due to frame lag).
-- Incomplete navigation triggers.
+- CI pipeline in GitHub Actions terminates unexpectedly with exit code 137.
+- Local developer builds hang or fail on memory-constrained machines.
 
 **Prevention:**  
-1. **Cap Particle Count:** Limit star particles to 1,000–2,000 maximum (sufficient for high visual density without overdraw collapse).
-2. **Clamp Device Pixel Ratio:** Enforce `renderer.setPixelRatio(Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 1.5))` on full-screen warp canvases. Never allow raw 3x pixel ratios for full-screen blending shaders.
-3. **Geometry Efficiency:** Use a single pre-allocated `THREE.BufferGeometry` with `Float32Array` attributes. Avoid fat-line meshes; use simple single-pass stretched lines or custom point shaders where vertex position stretch is computed directly in the vertex shader.
-4. **Depth Write Disabled:** Ensure `material.depthWrite = false` and `material.depthTest = false` so the GPU does not perform unnecessary depth buffer operations for full-screen cosmetic particles.
-
-**Detection:**  
-- Chrome DevTools "Rendering" tab -> enable "Paint flashing" and observe GPU rasterization time.
-- Emulate 4x CPU/GPU throttling in DevTools; verify that FPS stays consistently $\ge 50$ FPS.
-
----
-
-### Pitfall 3: iOS Safari Web Audio Autoplay Policy & Asynchronous Unlock Trap
-
-**What goes wrong:**  
-When the user clicks "Mula Misi" (Launch Mission), the app attempts to initialize procedural Web Audio sound effects (hyperspace rumble, whoosh, laser charge). On iOS Safari and Chrome Mobile, the browser silences or completely blocks the audio output. The `AudioContext` remains locked in `"suspended"` state. Even worse, if `audioCtx.resume()` is placed inside a promise chain (`.then()`), `setTimeout`, or asynchronous dynamic import, Safari treats it as an untrusted background invocation and rejects the resume request without throwing a catchable error.
-
-**Why it happens:**  
-Apple Safari strictly requires `audioContext.resume()` or creating an active node to occur **synchronously within the direct execution call stack of a user interaction gesture** (`touchstart`, `touchend`, or `click`). Any microtask tick, `await`, or timer breaks the trusted gesture execution window.
-
-**Consequences:**  
-- Warp transition plays in dead silence on all iOS devices.
-- Console littered with `The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page.`
-- If the code awaits `audioCtx.resume()` before proceeding with navigation, the entire app freezes and navigation never executes!
-
-**Prevention:**  
-1. **Synchronous Eager Unlock:** Maintain a centralized Web Audio singleton (`src/lib/kids/sound.ts`). On the immediate click of the Launch button (synchronous, before any `await` or `setTimeout`), call:
-   ```typescript
-   if (soundEngine.ctx.state === 'suspended') {
-     soundEngine.ctx.resume(); // Synchronous call inside click event handler
-   }
+1. **Strict MDX Component Separation:** Keep MDX files purely declarative. An MDX file should contain only Markdown text, Section tags, and self-contained interactive widget tags:
+   ```mdx
+   <Section id="1" title="Sistem Suria">
+     <PeromfuBubble variant="excited">...</PeromfuBubble>
+     <PromptBuilderWidget ... />
+   </Section>
    ```
-2. **Silent Warm-up Buffer:** On first user interaction anywhere in the app, play a 1-sample silent audio buffer through a zero-gain node to unlock the audio hardware once and for all.
-3. **Never Block on Audio Promises:** Sound effect playback must be fire-and-forget. Never gate visual navigation or route transitions behind an AudioContext promise resolution. If audio fails or is suspended, visual navigation must proceed unhindered.
+   Never declare complex utility functions, large JSON data objects, or inline Three.js logic inside `.mdx` files.
+2. **Dynamic Lazy MDX Loading via `level-content.ts`:** Verify that `level-content.ts` continues to use arrow-wrapped dynamic imports (`() => import(...)`) rather than top-level static imports. This guarantees that Webpack/Turbopack splits each lesson into its own isolated chunk.
+3. **Set Node Memory Limits in CI:** Ensure GitHub Actions CI defines `NODE_OPTIONS: "--max_old_space_size=4096"` in workflow files.
 
 **Detection:**  
-- Test in real iOS Safari (or Xcode iOS Simulator Safari). Inspect web inspector console for autoplay warnings.
-- Verify audio plays reliably on the very first touch without requiring two taps.
+- Run `npm run build` locally while monitoring process memory via `htop` or Activity Monitor.
+- Check bundle size output in `next build` console: individual level chunks should stay below 45 KB.
 
 ---
 
-### Pitfall 4: Navigation Race Conditions & Premature Component Unmount in Next.js Static Export
+### Pitfall 3: Upper Primary Technical Loanwords Tripping `check-ms-vocabulary.js`
 
 **What goes wrong:**  
-In Next.js App Router (`output: 'export'`), calling `router.push('/level/6-3-...')` immediately starts the client-side router transition. If `router.push()` is called at the start of the 1.5s warp animation, Next.js quickly loads the static page chunk and unmounts the outgoing `PlanetaryExplorer` component. Because the `WarpOverlay` is rendered inside `PlanetaryExplorer`, it gets ripped out of the DOM mid-animation (e.g. at 300ms), resulting in a sudden jarring flash.  
-Conversely, if `router.push()` is delayed until the warp animation completes (`onComplete`), but Next.js static asset retrieval or hydration stalls on GitHub Pages (due to network latency or browser CPU spikes from Three.js), the warp animation finishes, fades to black, and the user is left staring at a frozen black screen with no visual feedback.
+A developer finishes authoring an advanced RBT or Science lesson in Bahasa Melayu. Upon running `npm run check:vocab`, CI fails with:
+`❌ ms vocabulary/consistency guard failed: bare English content word 'level' or English-residual markers found.`
 
 **Why it happens:**  
-Decoupling the visual transition lifecycle from Next.js route resolution. Next.js does not provide built-in exit transitions for nested client components in static export mode.
+`scripts/check-ms-vocabulary.js` enforces strict vocabulary consistency to preserve Malaysian DBP (Dewan Bahasa dan Pustaka) standards and prevent colloquial Manglish or untranslated residual words.
+As lessons enter Tahun 4–6, subject matter introduces advanced concepts:
+- **Pendidikan Moral / Sejarah:** Discussing "peringkat / aras / aras tinggi / tahap" often leads authors to accidentally type "level" or "tahap level".
+- **RBT (Reka Bentuk & Teknologi):** Terms like "coding", "sensor", "input/output", "hardware", "software", "circuit", "algorithm". In KSSR DBP standards, the correct terms are "pengaturcaraan", "penderia", "input/output", "perkakasan", "perisian", "litar", and "algoritma".
+- **Sains:** Terms like "gravity", "friction", "energy" must be "graviti", "geseran", "tenaga".
+- **Accidental Residual English in `aiThinking` or `expectedOutput`:** Copy-pasting interactive widget templates from English MDX files leaves English placeholder strings in Malay MDX files, which triggers the residual check.
 
 **Consequences:**  
-- Warp animation is aborted prematurely with a harsh DOM repaint flash.
-- Or user gets stuck on a black screen if network prefetching fails.
-- If the user clicks "Skip" or hits "Escape", multiple conflicting `router.push()` calls occur, throwing uncaught route navigation errors.
+- Failed PR checks on `npm run check:vocab`.
+- Inconsistent terminology confuses primary school students learning formal KSSR terminology.
+- Re-authoring dozens of files late in the release cycle.
 
 **Prevention:**  
-1. **Pre-fetch Target Route:** Prior to or upon opening the telemetry HUD, call `router.prefetch(destRoute)` so the static MDX page chunk is already warm in the browser cache.
-2. **Two-Phase Timed Sequence with Fallback:**
-   - Phase 1: On Launch click, trigger warp animation and play procedural sound.
-   - Phase 2: At $T = 1.0\text{s}$ (when warp reaches maximum velocity / optical whiteout), invoke `router.push(destRoute)` wrapped in React `startTransition`.
-   - Phase 3: At $T = 2.0\text{s}$, hard timeout fallback ensures cleanup and unmount even if route transition was delayed.
-3. **Idempotent Skip Navigation:** Clicking "Skip" or pressing Escape must immediately cancel all active timeouts, stop audio synthesis nodes, and execute an immediate single `router.push(destRoute)`. Guard with an `isNavigating` boolean ref.
-4. **Preserve Origin Query Parameters:** Always route through `attachOriginToRoute(destRoute, 'planets', activePlanet.id)` so the destination lesson retains the exact return vector back to the originating planet.
+1. **Maintain a Domain Terminology Matrix:** Before authoring Tahun 4–6 content, establish standard KSSR glossaries:
+   - *Prompt*: Arahan / Prom
+   - *Level / Stage*: Tahap / Peringkat (NEVER use `level` in Malay content)
+   - *AI Thinking*: Pemikiran AI
+   - *Superhero*: Adiwira
+   - *Bedtime*: Sebelum tidur
+   - *Debugging / Fix*: Membaiki / Menyahpepijat
+2. **Pre-commit Vocabulary Hook:** Run `node scripts/check-ms-vocabulary.js` locally before creating commits.
+3. **Audit Residual English Markers:** Never leave `"The cat sat on the mat"` or `"bahasa inggeris"` in Malay interactive widgets.
 
 **Detection:**  
-- Simulate 3G network throttling in DevTools Network tab.
-- Click "Launch Mission" and rapidly press "Escape". Verify smooth navigation without duplicate route pushes or stuck overlays.
+- Execute `node scripts/check-ms-vocabulary.js` after each lesson authoring session.
 
 ---
 
-### Pitfall 5: WCAG 2.3.3 Vestibular Motion Sickness & Reduced-Motion Bypass Failure
+### Pitfall 4: MDX JSX Parsing & Unbalanced Delimiter Breakdowns
 
 **What goes wrong:**  
-High-speed optical flow animations—especially radial starfield warps where particles rapidly streak toward the user with simulated depth/zoom—are a major clinical trigger for vestibular disorders, vertigo, nausea, dizziness, and visual migraines in children and adults. If the warp animation runs automatically without checking `prefers-reduced-motion` or only "slows down" the streaks, it violates WCAG 2.3.3 (Animation from Interactions - Level AAA) and WCAG 2.2.2 (Pause, Stop, Hide).
+A developer uses raw mathematical signs (e.g. `<` or `>`), unescaped quotes, or unclosed tags inside MDX content (especially in Matematik Tahun 4–6 for inequality comparisons or RBT pseudocode). The build halts with cryptic Babel/MDX compilation errors:
+`SyntaxError: Expected corresponding JSX closing tag for <Section>` or `Unexpected token, expected "}"`.
 
 **Why it happens:**  
-Developers assume reduced motion only applies to CSS transitions, forgetting that Three.js canvas render loops and WebGL shaders completely bypass CSS media queries. Simply lowering particle speed does not prevent motion sickness; radial expansion itself is the vestibular trigger.
+In MDX, any bare `<` (e.g. `Jika perimeter < 50 cm`) is treated as the opening of an unclosed JSX element! Similarly, curly braces `{` (e.g. `format JSON: { nama: "Bumi" }`) are parsed as JavaScript expressions. In Tahun 4–6 Mathematics, expressions like `25 < 50` or `1/2 > 1/4` instantly break MDX compilation.
 
 **Consequences:**  
-- Physical discomfort, nausea, or dizziness for vestibular-sensitive students.
-- Failure of accessibility audit and compliance requirements.
+- Entire static export fails.
+- Identifying the offending file among 48 new files can take hours if error messages only point to a transpiled Webpack chunk.
 
 **Prevention:**  
-1. **Use Established Hook:** Read `const prefersReducedMotion = useReducedMotion()` (from `src/hooks/use-reduced-motion.ts`).
-2. **Instant Clean Bypass:** If `prefersReducedMotion === true`:
-   - Do NOT run the 3D starfield canvas or optical streaks.
-   - Replace with a gentle 300ms opacity cross-fade or an instant route push accompanied by an accessible ARIA announcement (`role="status"`: *"Melancarkan misi..."* / *"Launching mission..."*).
-   - Skip procedural high-frequency audio whooshes; play only a subtle low-frequency chime or complete silently.
-3. **Always-Available Skip Button:** For users without OS-level reduced motion enabled, provide a persistent, high-contrast, accessible "Langkau / Skip" button (and Escape key handler) with a $\ge 44 \times 44\text{px}$ touch target.
+1. **Escape Delimiters in Text:**
+   - Always wrap mathematical operators in backticks: `` `25 < 50` `` or use HTML entities: `&lt;` and `&gt;`.
+   - Wrap sample prompts containing braces or formatting tags in code spans or `<pre><code>`.
+2. **Mandatory 7-Section Structure:** Every single KSSR lesson in Sekolah Prompt-Fu strictly requires 7 canonical `<Section>` tags and terminates with `<LevelComplete>`:
+   ```mdx
+   <Section id="1" title="...">...</Section>
+   <Section id="2" title="...">...</Section>
+   ...
+   <Section id="7" title="...">...</Section>
+   <LevelComplete ... />
+   ```
+3. **Run MDX Linter:** Execute `node scripts/lint-mdx.js` to catch unbalanced braces, missing closing tags, or stray delimiters before compiling.
 
 **Detection:**  
-- In Chrome DevTools: Command Menu -> "Emulate CSS prefers-reduced-motion: reduce".
-- Click "Launch Mission" in the HUD: the app must jump immediately without any zooming particles or radial streaks.
+- Run `node scripts/lint-mdx.js`.
+- Run `npm run check:closure` to verify AST syntax validity across all MDX files.
+
+---
+
+### Pitfall 5: Planetary Cartography Feature Locking & Coordinate Mismatch (Features 4–6)
+
+**What goes wrong:**  
+When clicking on Mars, Jupiter, or Venus in the 3D Solar System view, the province sidebar displays Features 4–6, but:
+1. The badge displays `"Tahun undefined"` or the capstone boss badge prematurely.
+2. Clicking the region button does not move the 3D camera to the landmark pin, or points to empty black space.
+3. Feature 4 unlocks before Year 1–3 are completed, breaking the game's sequential unlocking model.
+
+**Why it happens:**  
+In `src/lib/kids/planets.ts`, features 1 to 7 are defined with spherical coordinates (`lat`, `lon`, `radiusDeg`, `elevation`). Features 4, 5, and 6 already exist as geographical stubs in the dataset, but:
+- `hasMission` was previously set to `false`.
+- `missionSlug` was undefined.
+- Spherical coordinates in stubs may not have been visual-checked in Three.js (`latLonToVector3`), resulting in pins clipping into the planetary sphere interior or colliding with existing Year 1–3 pins.
+- In `planetary-hud.tsx`, the province sidebar checks `feat.year`. If `year` is not strictly an integer `4`, `5`, or `6`, the localization key `t('yearBadge', { year: feat.year })` renders malformed strings.
+
+**Consequences:**  
+- 3D beacon pin spawns inside the planet mesh or is obscured by planetary rings (e.g., Saturn).
+- Mission launcher navigates to an empty or wrong URL.
+- Visual jarring in the glassmorphic HUD.
+
+**Prevention:**  
+1. **Audit `src/lib/kids/planets.ts` Coordinate Geometry:** Verify that every Feature 4, 5, and 6 on all 8 planets has valid `lat` (between -90 and 90), `lon` (between -180 and 180), and an authentic geological name in both English and Malay.
+2. **Set `hasMission: true` and Exact `missionSlug`:** Ensure the slug matches the registered level slug in `levels.ts` byte-for-byte.
+3. **Test Three.js Raycasting & Camera Pinning:** Inspect each planetary body in `/planets` to confirm the camera smoothly slews and centers on the new feature beacon.
+
+**Detection:**  
+- Run unit tests in `src/__tests__/kids/planets.test.ts` and `src/__tests__/kids/planetary-hud.test.tsx`.
+- Visually verify in browser: rotate planet, click Region 4, 5, and 6 in the sidebar, verify camera zoom and telemetry card population.
+
+---
+
+### Pitfall 6: Vitest Test Suite Execution Explosion & CI Timeout
+
+**What goes wrong:**  
+Sekolah Prompt-Fu currently has 36 test files and ~494 passing tests. Adding 24 new lessons causes test execution time to jump from 15 seconds to over 60 seconds, or causes Vitest to time out in CI when running all lesson validation tests concurrently.
+
+**Why it happens:**  
+`src/__tests__/kids/subject-lessons-stages.test.ts` and `src/__tests__/kids/level-locale.test.tsx` iterate over every registered lesson, mounting MDX components and running assertions against all 7 stages. When level count increases from 43 to 67, mounting 67 MDX components in JSDOM creates intense garbage collection pressure.
+
+**Consequences:**  
+- CI timeouts on `npm run verify` or `npm test`.
+- Slow local test-driven development feedback loops.
+
+**Prevention:**  
+1. **Optimize MDX Stage Tests:** In `subject-lessons-stages.test.ts`, avoid full DOM rendering if regex AST inspection or shallow parsing of sections is sufficient for static validation.
+2. **Run Tests with Thread Pooling:** Vitest configuration should use `--pool=threads` with bounded concurrency (`maxThreads: 3` in CI) to prevent memory saturation.
+
+**Detection:**  
+- Measure test suite duration before and after adding batches of levels using `npx vitest run --reporter=verbose`.
 
 ---
 
 ## Moderate Pitfalls
 
-Mistakes that degrade audio quality, corrupt sound states, cause memory leaks, or drop routing parameters.
+Mistakes that degrade user experience, accessibility, or code maintainability.
 
 ---
 
-### Pitfall 6: Web Audio Gain Ramping Clicks, Pops & AudioNode Memory Leaks
+### Pitfall 7: Overcomplicating KBAT Prompts into Unforgiving Open Text Free-Form Inputs
 
 **What goes wrong:**  
-When stopping a procedural warp sound effect (e.g. on skip, navigation completion, or unmount), calling `oscillator.stop()` immediately or abruptly setting `gainNode.gain.value = 0` causes an audible sharp digital click or pop in the speakers/headphones. Furthermore, creating new `OscillatorNode`, `BiquadFilterNode`, or `AudioBufferSourceNode` instances every time a warp is triggered without disconnecting them from `audioCtx.destination` causes memory leaks and climbs CPU audio thread usage.
+In Tahun 4–6, curriculum objectives emphasize Higher Order Thinking Skills (KBAT / HOTS) such as analyzing arguments or synthesizing experimental controls. Authors build widgets that require kids to type long, exact prompt paragraphs. If the kid makes a typo or phrases the prompt slightly differently, the simulated AI says "Arahan kurang tepat, cuba lagi", frustrating the child.
 
 **Why it happens:**  
-Instantaneously cutting an audio signal when the waveform is at a non-zero amplitude creates a discontinuous square step in the analog voltage, which speakers output as an abrasive pop. In Web Audio, nodes that remain connected to the destination graph are retained in memory by the browser's audio processing thread.
-
-**Consequences:**  
-- Unpleasant, harsh audio clicks that startle young kids wearing headphones.
-- Calling `gainNode.gain.exponentialRampToValueAtTime(0, time)` throws an unhandled DOMException because exponential ramps cannot mathematically reach zero!
+Confusing authentic prompt engineering with rigid keyword matching. In a static web application with zero server LLM backend, evaluation must be deterministic and encouraging.
 
 **Prevention:**  
-1. **Smooth Linear / Target Ramping:** Always ramp gain down smoothly to zero (or 0.0001) over 30–50ms before stopping:
-   ```typescript
-   const stopTime = audioCtx.currentTime + 0.05;
-   gainNode.gain.setValueAtTime(gainNode.gain.value, audioCtx.currentTime);
-   gainNode.gain.linearRampToValueAtTime(0.0001, stopTime);
-   oscillator.stop(stopTime);
-   setTimeout(() => {
-     oscillator.disconnect();
-     gainNode.disconnect();
-   }, 60);
-   ```
-2. **Never Ramp to Literal 0 with Exponential:** If using exponential ramps, ramp to `0.0001`, then call `setValueAtTime(0, stopTime)`.
-3. **Node Lifecycle Cleanup:** Always disconnect all nodes (`source.disconnect()`, `filter.disconnect()`, `gain.disconnect()`) upon completion or cancellation.
-
-**Detection:**  
-- Wear headphones and trigger warp launch, then immediately press "Skip" or Escape multiple times. Listen for any clicks or popping artifacts.
+- Use **Scaffolded Prompt Builders** (slot-based sentence makers, modular tag selectors, or multi-choice prompt iterations) rather than empty `<textarea>` inputs for core stage progression.
+- Provide clear visual hints showing which part of the prompt is missing (e.g. `[Peranan]`, `[Konteks]`, `[Format]`, `[Had]`).
+- For open-ended stages, provide Peromfu feedback that celebrates creativity while checking for essential constraint tokens.
 
 ---
 
-### Pitfall 7: Background Music Ducking State Collision & Desynchronization
+### Pitfall 8: Voiceover Narration Dropping or Freezing on High-Volume Lesson Scaling
 
 **What goes wrong:**  
-In v1.6 (Phase 30), a global `MusicContext` was introduced in `background-music.tsx` with audio ducking (`isDucked: boolean`, reducing background music volume to 20% during speech voiceover). If the new procedural warp sound effect also triggers ducking, but the user skips the warp, closes the dialog, or navigates to a new page, `setDucked(false)` might never get called. The background music remains permanently ducked at 20% volume for the remainder of the session, or abruptly snaps back to 100% mid-warp.
+Milestone v1.6 introduced Web Speech Synthesis (`speech.ts`) allowing kids to listen to lesson stages read aloud by Peromfu. In Tahun 4–6, lessons have longer texts and technical terms. On mobile Safari, synthesis cancels midway through a paragraph, or pauses indefinitely when switching sections.
 
 **Why it happens:**  
-Multiple independent systems (Speech Synthesis vs Warp SFX) contending for a single binary `isDucked` flag without a reference count or prioritized manager.
-
-**Consequences:**  
-- Background music becomes barely audible (stuck at 20%) after playing a warp cutscene.
-- Competing ducking requests cause erratic volume fluctuations.
+Browser `speechSynthesis` engines (especially Chrome and Safari) automatically cancel utterances longer than 15 seconds if not explicitly kept alive via recurring `pause`/`resume` heartbeats. Furthermore, switching sections without canceling previous speech leaves the engine in an audio lock state.
 
 **Prevention:**  
-1. **Coordinated Ducking or Standalone Level Balance:** Evaluate whether warp SFX requires music ducking. If warp sound duration is only 1.2–1.5 seconds, mixing it nicely over the music (at volume 0.4–0.5) avoids ducking complexity altogether.
-2. **If Ducking is Used, Enforce RAII Cleanup:**
-   ```typescript
-   useEffect(() => {
-     musicContext?.setDucked(true);
-     return () => {
-       musicContext?.setDucked(false);
-     };
-   }, [musicContext]);
-   ```
-3. **Never Mutate Persisted Volume:** Adhere strictly to Decision D-10: only duck runtime playback volume (`audioRef.current.volume`), never overwrite the user's saved preference in `localStorage`.
-
-**Detection:**  
-- Launch a mission, skip midway, check that `localStorage.getItem('kids-music-volume')` is unchanged and music volume restores to normal 100% levels.
+- Ensure `speech.ts` sanitizes and segments long text into natural sentence boundaries before calling `speak()`.
+- Ensure section navigation automatically calls `stopSpeech()` to purge active speech queues.
+- Verify fallback when local Malay voice synthesizer is unavailable on Android/Windows.
 
 ---
 
-### Pitfall 8: Malay Vocabulary Guard Rejection (`scripts/check-ms-vocabulary.js`)
+### Pitfall 9: Asymmetrical Translation Gaps in `section-titles.ts`
 
 **What goes wrong:**  
-Authoring 8 new Tahun 3 lessons in `src/content/kids/ms/*.mdx` accidentally introduces prohibited vocabulary or English residual phrases. When CI runs `npm run check:vocab`, the build immediately fails with non-zero exit status, blocking deployment.
-
-**Specific Forbidden Terms & Patterns:**
-- `bodil` (invented non-word; must use `lawak`).
-- `bedtime` (untranslated; must use `sebelum tidur`).
-- `superhero` (untranslated; must use `adiwira`).
-- `level` (bare English word; must use `tahap` in all prose, headings, and explanations).
-- English residuals: `bahasa inggeris`, `The cat sat`, `on the mat`.
-- Untranslated placeholder text or English code strings leaking into UI copy.
+A student playing in English sees stage titles: `"1. Scientific Observation"`, but upon toggling to Bahasa Melayu, the title displays `"Section 1"` or retains the English title.
 
 **Why it happens:**  
-Authors translating English technical concepts (e.g. "next level", "bedtime story generator", "superhero prompt") naturally use common colloquial loanwords that are explicitly forbidden by the project's pedagogical guard.
-
-**Consequences:**  
-- `npm run check:vocab` fails in CI, preventing PR merge and breaking static export release certification.
+`src/lib/kids/section-titles.ts` stores localized titles and descriptions for every stage in both `en` and `ms`. If an author updates the English object but leaves the Malay object incomplete or copies placeholder text, the UI falls back or presents broken text.
 
 **Prevention:**  
-1. **Run Local Pre-commit Check:** Always run `node scripts/check-ms-vocabulary.js` before committing any new or modified `.mdx` files.
-2. **Use Established Domain Terminology:**
-   - Level -> `Tahap`
-   - Prompt -> `Prompt` or `Arahan`
-   - AI -> `AI` or `Kecerdasan Buatan`
-   - Superpower / Superhero -> `Kuasa Luar Biasa` / `Adiwira`
-   - Challenge -> `Cabaran`
-3. **Clean Indonesian Separation:** Ensure genuine Bahasa Melayu KSSR phrasing; avoid Indonesian terms (e.g. do not use `bisa`, `banget`, `gimana`, `unduh`).
-
-**Detection:**  
-- Run `npm run check:vocab` locally. Output must read: `✅ ms vocabulary guard: scanned 43 file(s) ... 0 offenders`.
-
----
-
-### Pitfall 9: KSSR Tahun 3 Curriculum Misalignment & Cognitive Complexity Skew
-
-**What goes wrong:**  
-Tahun 3 students are 9 years old. Writing lessons that assume abstract programming concepts (e.g. JSON schemas, boolean logic, recursion) or conversely, treating them like Tahun 1 (basic 3-letter words) undermines educational value and fails KSSR Semakan pedagogical standards. Alternatively, breaking the canonical 7-stage interactive lesson structure breaks automated test suites.
-
-**Why it happens:**  
-Authoring prompt lessons without grounding them in the official MOE Malaysia KSSR Year 3 syllabus (DSKP Semakan) for each subject world:
-- **Bulan (BM):** Imbuhan awalan/akhiran, kata hubung, simpulan bahasa, bina ayat deskriptif.
-- **Marikh (English):** Past simple verbs, comparative adjectives, describing routines & hobbies.
-- **Zuhrah (Matematik):** Nombor bulat hingga 10,000, pecahan wajar, perpuluhan, darab/bahagi asas.
-- **Utarid (Pendidikan Moral):** Tanggungjawab di sekolah, menghormati warga sekolah, kejujuran.
-- **Musytari (Sains):** Gigi manusia & penjagaan, klasifikasi haiwan (karnivor/herbivor/omnivor), sistem suria.
-- **Zuhal (Sejarah):** Sejarah sekolah, sejarah keluarga asas, tokoh tempatan, perpaduan.
-- **Uranus (RBT):** Mereka bentuk projek berasaskan bahan kitar semula, asas reka bentuk sistem pengaturcaraan.
-- **Neptun (PSV):** Campuran warna tertier, teknik capan/corak, arca dan bentuk 3D.
-
-**Consequences:**  
-- Prompts are either too trivial or incomprehensible for 9-year-olds.
-- Content fails `subject-lessons-stages.test.ts` if any level deviates from the mandatory 7 `<Section>` stages with interactive widgets (`<WordPredictor>`, `<DragDropPrompt>`, `<MagicWords>`, `<PromptDoctor>`, `<LevelComplete>`).
-
-**Prevention:**  
-1. **Strict 7-Stage Architectural Contract:** Every new Tahun 3 level file (both `.mdx` and `level-content.ts`) must feature exactly 7 stages:
-   - Stage 1: Narrative Introduction (Peromfu)
-   - Stage 2: Prompt Concept Explainer
-   - Stage 3: Challenge 1 (`WordPredictor`)
-   - Stage 4: Challenge 2 (`DragDropPrompt`)
-   - Stage 5: Challenge 3 (`MagicWords`)
-   - Stage 6: Challenge 4 (`PromptDoctor`)
-   - Stage 7: Celebration (`LevelComplete`)
-2. **Align with DSKP Tahun 3:** Review official KSSR Year 3 benchmarks before drafting stage prompts. Keep reading passages under 80 words per stage.
-
-**Detection:**  
-- Automated test `src/__tests__/kids/subject-lessons-stages.test.ts` scans all level files for section count and component hierarchy.
+- Maintain strict typing:
+  ```typescript
+  export interface SectionMeta {
+    titleEn: string;
+    titleMs: string;
+    descriptionEn: string;
+    descriptionMs: string;
+  }
+  ```
+- Write a unit test asserting that for every slug in `getAllLevels()`, all 7 stages have non-empty, distinct `titleEn` and `titleMs` strings.
 
 ---
 
 ## Minor Pitfalls
 
-Mistakes that cause visual glitches, HUD badge inconsistencies, or minor performance degradation.
+Small oversights that cause visual glitches or minor annoyances.
 
 ---
 
-### Pitfall 10: `requestAnimationFrame` Timestamp Delta Spikes on Tab Backgrounding
+### Pitfall 10: Accent Color Inconsistency in `PlanetBackground`
 
 **What goes wrong:**  
-If a user switches browser tabs while the warp transition is running, browsers throttle or pause `requestAnimationFrame`. When the user switches back, `performance.now() - lastTime` produces an enormous delta (e.g. 5.0 seconds instead of 0.016s). If the particle position update multiplies speed by raw `delta`, particles shoot to infinity (`NaN` or millions of units away), corrupting the camera view.
+When entering a new Tahun 4–6 lesson on Uranus (RBT) or Saturn (Sejarah), the background ambiance displays standard Earth blue or default gray rather than the planet's signature theme (amber for Saturn, cyan for Uranus, deep indigo for Neptune).
 
 **Why it happens:**  
-Assuming continuous 60 FPS delivery without clamping `delta`.
+`PlanetBackground` determines its palette based on the lesson's parent world or level slug prefix (e.g. `11-*` -> Saturn, `12-*` -> Uranus). If the slug numbering schema is altered or not registered in the world mapping function, the component defaults to Earth theme.
 
 **Prevention:**  
-Always clamp delta time in the render tick:
-```typescript
-const delta = Math.min((currentTime - lastTime) / 1000, 0.1);
-```
-
-**Detection:**  
-- Switch tabs during warp animation, wait 5 seconds, switch back. Particles should smoothly resume without jumping or disappearing.
-
----
-
-### Pitfall 11: HUD Year-2 Hardcoding Breaking Year-3 Badges in `planetary-hud.tsx`
-
-**What goes wrong:**  
-In `planetary-hud.tsx`, line 213 and line 276 currently check `activeFeature.year === 2` to display amber year badges:
-```tsx
-activeFeature.year === 2
-  ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold'
-  : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-semibold'
-```
-and:
-```tsx
-{activeFeature.year === 2 && (
-  <span data-testid="year-2-badge">
-    {isMs ? 'Tahun 2' : 'Year 2'}
-  </span>
-)}
-```
-When Feature 3 (Year 3) is unlocked, it will either show the default cyan styling without a launch button badge, or miss the `data-testid="year-3-badge"`, breaking unit tests and confusing the learner.
-
-**Why it happens:**  
-Incremental feature addition without generalizing the badge renderer.
-
-**Prevention:**  
-Refactor the year badge rendering to dynamically support `feat.year`:
-```tsx
-<span
-  data-testid={`year-${activeFeature.year}-badge`}
-  className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-normal normal-case bg-slate-900/85 text-emerald-300 border border-emerald-400/50 shadow-sm"
->
-  {isMs ? `Tahun ${activeFeature.year}` : `Year ${activeFeature.year}`}
-</span>
-```
-Assign Year 3 an authentic distinct accent (e.g. emerald or purple) to clearly distinguish Tahun 1, Tahun 2, and Tahun 3 missions.
-
-**Detection:**  
-- Verify all 8 planets in cartography mode display the correct badge when selecting Feature 3.
+- Keep strict level numbering convention:
+  - World 6 (Moon): `6-1`, `6-2`, `6-3`, `6-4`, `6-5`, `6-6`
+  - World 7 (Mars): `7-1` to `7-6`
+  - World 8 (Venus): `8-1` to `8-6`
+  - World 9 (Mercury): `9-1` to `9-6`
+  - World 10 (Jupiter): `10-1` to `10-6`
+  - World 11 (Saturn): `11-1` to `11-6`
+  - World 12 (Uranus): `12-1` to `12-6`
+  - World 13 (Neptune): `13-1` to `13-6`
 
 ---
 
-### Pitfall 12: High-DPI Screen DPI Rendering Overhead
+## Phase-Specific Warnings & Roadmap Mitigation
 
-**What goes wrong:**  
-Rendering the full-screen Three.js warp animation at native device pixel ratio on a 4K display or iPhone 15 Pro (DPI = 3) forces the WebGL renderer to rasterize over 8 million pixels 60 times a second. The GPU fans spin up, mobile devices heat up, and frames stutter.
+| Phase Focus | Likely Pitfall | Concrete Mitigation Strategy |
+|-------------|----------------|------------------------------|
+| **Phase A: Year 4 Expansion (8 Lessons / 16 MDX)** | Registry desync across 6 files; MDX syntax errors in inequality operators. | Implement scaffold test first. Author all 8 Year 4 lessons in BM/EN. Run `lint-mdx.js` and `check-ms-vocabulary.js` before activating HUD pins. |
+| **Phase B: Cartography Activation (Feature 4)** | Feature coordinates clipping in Three.js; camera zooming to wrong position. | Update `planets.ts` with `hasMission: true` and verify `missionSlug`. Test 3D camera slew and HUD telemetry cards for all 8 planets. |
+| **Phase C: Year 5 Expansion (8 Lessons / 16 MDX)** | Technical vocabulary loanword violations in Science & RBT; memory usage spike during build. | Pre-approve KSSR technical terms list. Verify that static export memory remains under 1.5 GB. |
+| **Phase D: Cartography Activation (Feature 5)** | Missing stage translations in `section-titles.ts`; progress bar tooltip glitches. | Run `section-titles.test.ts` to enforce 100% bilingual parity across all 7 stages. |
+| **Phase E: Year 6 Expansion (8 Lessons / 16 MDX)** | Overly complex open text inputs frustrating students; Vitest test duration explosion. | Keep interactive widgets scaffolded with slot/token builders. Batch test runs and optimize JSDOM memory. |
+| **Phase F: Cartography Activation (Feature 6)** | Premature triggering of Feature 7 Capstone Boss; level adjacency navigation traps. | Verify `getAdjacentLevels()` chains seamlessly between Year 1–6 across worlds. |
+| **Phase G: Verification & Static Certification** | Release blocker on `npm run verify`; missing static export HTML files in `out/`. | Execute full release certification: `tsc --noEmit`, `npm test`, `check:closure`, `check:vocab`, and verify all 67 static routes in `out/`. |
 
-**Prevention:**  
-Strictly enforce:
-```typescript
-renderer.setPixelRatio(Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 1.5));
+---
+
+## Verification Checklist for Authoring New Lessons
+
+Before merging any new lesson batch, run this verification sequence:
+
+```bash
+# 1. Type check
+npx tsc --noEmit
+
+# 2. Check MDX syntax, delimiters and tag closure
+node scripts/lint-mdx.js
+
+# 3. Check Bahasa Melayu vocabulary consistency
+node scripts/check-ms-vocabulary.js
+
+# 4. Check import closure (zero orphaned MDX files)
+node scripts/check-kids-import-closure.js
+
+# 5. Run test suite
+npm test
+
+# 6. Verify full static build and export artifacts
+npm run build
+node scripts/verify-project.js
 ```
-Capping pixel ratio at 1.5 provides crisp visuals on mobile screens while reducing fragment shader workload by over 50%.
 
 ---
 
-## Phase-Specific Warnings & Roadmap Action Plan
+## Sources & References
 
-| Phase Focus | Critical Pitfalls to Avoid | Concrete Mitigation / Quality Gate |
-|---|---|---|
-| **Phase A: 3D Cosmic Warp Flight Transitions** | Concurrent WebGL context crash, GPU overdraw collapse, RAF leaks, premature unmount during Next.js navigation. | 1. Limit particles to $\le 2000$.<br>2. Clamp pixelRatio to 1.5.<br>3. Pause background canvas render loop.<br>4. Dispose geometries/materials/context on exit.<br>5. Prefetch destination route before warp launch.<br>6. Implement 1-click skip & Escape key handler. |
-| **Phase B: Procedural Web Audio Synthesis** | iOS Safari autoplay block, clicks/pops on gain ramp-down, ducking desync with background music. | 1. Synchronously resume AudioContext in user gesture callstack.<br>2. Use `linearRampToValueAtTime` over 30–50ms to zero; avoid raw `exponentialRampToValueAtTime(0)`.<br>3. Disconnect all nodes after playback.<br>4. Do not overwrite user-persisted music volume. |
-| **Phase C: Reduced-Motion & A11Y Compliance** | Vestibular motion sickness (WCAG 2.3.3), visual-only fallback failure. | 1. Detect `useReducedMotion()`.<br>2. When true, bypass Three.js warp completely; use instant 300ms cross-fade.<br>3. Provide ARIA live status announcements. |
-| **Phase D: Inner Planets Tahun 3 Curriculum** (Bulan, Marikh, Zuhrah, Utarid) | Prohibited vocabulary rejection (`scripts/check-ms-vocabulary.js`), stage count mismatch. | 1. Strictly verify no `bodil`, `bedtime`, `superhero`, bare `level`, or English residuals.<br>2. Maintain canonical 7-stage structure per level in BM & EN.<br>3. Run `npm run check:vocab` locally. |
-| **Phase E: Outer Planets Tahun 3 Curriculum** (Musytari, Zuhal, Uranus, Neptun) | Indonesian loanword contamination, syllabus complexity drift. | 1. Align with MOE DSKP Tahun 3 for Sains, Sejarah, RBT, PSV.<br>2. Ensure age-appropriate vocabulary (9-year-olds).<br>3. Validate closure imports and bilingual integrity. |
-| **Phase F: Cartography Activation & Origin Routing** | Hard-coded Year-2 HUD badges, lost `?world=` origin query parameters on warp return. | 1. Generalize HUD year badges for Year 3.<br>2. Set `hasMission: true` for Feature 3 across all 8 planets in `planets.ts`.<br>3. Ensure `attachOriginToRoute` is preserved through warp transitions. |
-| **Phase G: Verification & Static Release Certification** | Test suite regressions, TypeScript/ESLint warnings, broken static export. | 1. Maintain 100% green tests across all 43 static level routes.<br>2. Verify `npm run verify`, `npm run check:closure`, and `npm run check:vocab`.<br>3. Certify clean `out/` export for GitHub Pages. |
-
----
-
-## Sources & Evidence
-
-- **Three.js WebGL Guidelines:** Context Loss Handling & BufferGeometry Disposal (`three/src/renderers/WebGLRenderer.js`, Three.js documentation).
-- **Web Audio API Specification (W3C):** Autoplay Policy & AudioParam Automation (`linearRampToValueAtTime`, `setTargetAtTime`, avoiding discontinuous step artifacts).
-- **W3C WCAG 2.3.3 & 2.2.2:** Animation from Interactions, Vestibular Disorder Prevention, and prefers-reduced-motion media query standards.
-- **Next.js App Router Static Export:** Client-side route transitions, chunk prefetching, and component lifecycle unmount patterns in `output: 'export'`.
-- **Sekolah Prompt-Fu Codebase References:**
-  - `scripts/check-ms-vocabulary.js`: Strict Bahasa Melayu vocabulary scanner.
-  - `src/components/kids/planets/planetary-canvas.tsx`: SSR-safe Three.js canvas & WebGL disposal.
-  - `src/components/kids/layout/background-music.tsx`: Music ducking and user gesture unlock patterns.
-  - `src/hooks/use-reduced-motion.ts`: Media query hook for vestibular compliance.
-  - `src/lib/kids/lesson-origin.ts`: Closed allowlist origin tracking contract.
+- Next.js Documentation: Static HTML Export (`output: 'export'`) and Route Generation Limits
+- Three.js Documentation: Spherical Coordinates, Raycasting, and WebGL Context Limits
+- Kementerian Pendidikan Malaysia: Dokumen Standard Kurikulum dan Pentaksiran (DSKP) KSSR Semakan Semula (Tahun 4, 5, 6)
+- Dewan Bahasa dan Pustaka (DBP): Pusat Rujukan Persuratan Melayu (PRPM) Technical Glossaries
+- Sekolah Prompt-Fu Codebase Quality Contracts: `scripts/verify-project.js`, `scripts/check-ms-vocabulary.js`, `scripts/check-kids-import-closure.js`
