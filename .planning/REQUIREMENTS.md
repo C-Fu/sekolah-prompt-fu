@@ -47,4 +47,20 @@
 ---
 
 ## Traceability Matrix
-*(To be populated by Roadmap)*
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| CARTO-01 | Phase 40 | Pending |
+| CARTO-02 | Phase 40 | Pending |
+| CARTO-03 | Phase 40 | Pending |
+| THN4-01 | Phase 41 | Pending |
+| THN4-02 | Phase 42 | Pending |
+| THN4-03 | Phase 42 | Pending |
+| THN5-01 | Phase 43 | Pending |
+| THN5-02 | Phase 43 | Pending |
+| THN5-03 | Phase 43 | Pending |
+| THN6-01 | Phase 44 | Pending |
+| THN6-02 | Phase 44 | Pending |
+| THN6-03 | Phase 44 | Pending |
+| VERIF-01 | Phase 45 | Pending |
+| VERIF-02 | Phase 45 | Pending |

@@ -59,19 +59,20 @@ The application is built 100% static (`output: 'export'`) with client-side persi
 - **v1.4 (2026-11-17):** Planetary Assets, Data, Solar System Explorer & Allo Typography (Phases 18–23).
 - **v1.5 (2026-11-20):** Outer Planets Curriculum Expansion (KSSR Sains, Sejarah, RBT, PSV) (Phases 24–29).
 - **v1.6 (2026-11-22):** Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration (Phases 30–34).
+- **v1.7 (2026-11-24):** Tahun 3 Curriculum Expansion & Cosmic Flight Transitions (Phases 35–39).
 
 </details>
 
-## Current Milestone: v1.7 Tahun 3 Curriculum Expansion & Cosmic Flight Transitions
+## Current Milestone: v1.8 Complete KSSR Primary Curriculum (Tahun 4–6) & Celestial Cartography
 
-**Goal:** Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula across all 8 celestial worlds, and integrate bidirectional 3D Three.js cosmic warp flight transitions with procedural Web Audio sound effects.
+**Goal:** Author and wire all remaining primary school KSSR Semakan prompt-learning curricula (Tahun 4, 5, and 6) across all 8 celestial worlds, activate Features 4, 5, and 6 on planetary cartography, scale total static levels from 43 to 67, and certify 100% static release export.
 
 **Target features:**
-- 3D Cosmic Warp Flight Transitions: Fullscreen Three.js starfield warp drive animation overlay when launching missions from planetary cartography and returning to orbit, with procedural Web Audio sound effects, 1-click skip, and `prefers-reduced-motion` instant jump.
-- Inner Planets Tahun 3 Curriculum (4 Lessons): Author authentic Year 3 KSSR interactive prompt lessons across 7 stages in BM and EN for Bulan (BM), Marikh (English), Zuhrah (Matematik), and Utarid (Pendidikan Moral).
-- Outer Planets Tahun 3 Curriculum (4 Lessons): Author authentic Year 3 KSSR interactive prompt lessons across 7 stages in BM and EN for Musytari (Sains), Zuhal (Sejarah), Uranus (RBT), and Neptun (PSV).
-- Planetary Cartography & Navigation: Activate Feature 3 (Tahun 3 landmark) across all 8 celestial bodies in `planetary-hud.tsx`, register new levels (scaling total levels from 35 to 43), and connect origin route tracking.
-- Static Export & Quality Certification: Maintain 100% static export (`out/`), zero TypeScript/ESLint warnings, clean Malay vocabulary guard across all 43 Malay MDX files, and complete test suite coverage.
+- Planetary Cartography & HUD Activation (Features 4–6): Activate Features 4, 5, and 6 across all 8 celestial bodies in `planets.ts` and `planetary-hud.tsx` with authentic visual badges and mission launching (`CARTO-01`, `CARTO-02`, `CARTO-03`).
+- KSSR Tahun 4 Curriculum (8 Lessons): Author authentic Year 4 KSSR prompt lessons across 7 stages in BM and EN for all 8 celestial worlds and register levels 6.4–13.4, scaling levels from 43 to 51 (`THN4-01`, `THN4-02`, `THN4-03`).
+- KSSR Tahun 5 Curriculum (8 Lessons): Author authentic Year 5 KSSR prompt lessons across 7 stages in BM and EN for all 8 celestial worlds and register levels 6.5–13.5, scaling levels from 51 to 59 (`THN5-01`, `THN5-02`, `THN5-03`).
+- KSSR Tahun 6 Curriculum (8 Lessons): Author authentic Year 6 KSSR KBAT prompt mastery lessons across 7 stages in BM and EN for all 8 celestial worlds and register levels 6.6–13.6, scaling levels from 59 to 67 (`THN6-01`, `THN6-02`, `THN6-03`).
+- Static Export & Quality Certification: Maintain 100% static export (`out/`), zero TypeScript/ESLint warnings, clean Malay vocabulary guard across all 67 Malay MDX files, and complete test suite coverage (`VERIF-01`, `VERIF-02`).
 
 ## Requirements
 
@@ -118,12 +119,19 @@ The application is built 100% static (`output: 'export'`) with client-side persi
 - ✓ Wired Feature 2 on all 8 celestial bodies in `planetary-hud.tsx`, registered levels (6.2–13.2) in `levels.ts`, `level-content.ts`, and `section-titles.ts`, expanding total levels from 27 to 35 with bidirectional origin tracking (`NAV-01`, `NAV-02`) — v1.6 (Phase 33)
 - ✓ Milestone v1.6 release certification with 494 tests green and 100% static export across 35 levels (`VERIF-01`, `VERIF-02`) — v1.6 (Phase 34)
 
+### Validated
+- ✓ 3D Cosmic Warp Flight Transitions: Fullscreen Three.js starfield warp animation when launching missions from planetary cartography and returning to orbit, with procedural Web Audio sound effects, 1-click skip, and `prefers-reduced-motion` instant jump (`WARP-01`, `WARP-02`, `WARP-03`) — v1.7 (Phase 35)
+- ✓ Inner Planets Tahun 3 Curriculum (4 Lessons): Author authentic Year 3 KSSR interactive prompt lessons across 7 stages in BM and EN for Bulan (BM), Marikh (English), Zuhrah (Matematik), and Utarid (Pendidikan Moral) (`CURR-IN-01` to `CURR-IN-04`, `CURR-OUT-05`) — v1.7 (Phase 36)
+- ✓ Outer Planets Tahun 3 Curriculum (4 Lessons): Author authentic Year 3 KSSR interactive prompt lessons across 7 stages in BM and EN for Musytari (Sains), Zuhal (Sejarah), Uranus (RBT), and Neptun (PSV) (`CURR-OUT-01` to `CURR-OUT-05`) — v1.7 (Phase 37)
+- ✓ Planetary Cartography & Navigation: Activate Feature 3 (Tahun 3 landmark) across all 8 celestial bodies in `planetary-hud.tsx`, register new levels (scaling total levels from 35 to 43), and connect origin route tracking (`NAV-01`, `NAV-02`) — v1.7 (Phase 38)
+- ✓ Static Export & Quality Certification: Maintain 100% static export (`out/`), zero TypeScript/ESLint warnings, clean Malay vocabulary guard across all 43 Malay MDX files, and complete test suite coverage (`VERIF-01`, `VERIF-02`) — v1.7 (Phase 39)
+
 ### Active
-- [ ] 3D Cosmic Warp Flight Transitions: Fullscreen Three.js starfield warp animation when launching missions from planetary cartography and returning to orbit, with procedural Web Audio sound effects, 1-click skip, and `prefers-reduced-motion` instant jump (`WARP-01`, `WARP-02`, `WARP-03`).
-- [ ] Inner Planets Tahun 3 Curriculum (4 Lessons): Author authentic Year 3 KSSR interactive prompt lessons across 7 stages in BM and EN for Bulan (BM), Marikh (English), Zuhrah (Matematik), and Utarid (Pendidikan Moral) (`CURR-IN-01` to `CURR-IN-04`, `CURR-OUT-05`).
-- [ ] Outer Planets Tahun 3 Curriculum (4 Lessons): Author authentic Year 3 KSSR interactive prompt lessons across 7 stages in BM and EN for Musytari (Sains), Zuhal (Sejarah), Uranus (RBT), and Neptun (PSV) (`CURR-OUT-01` to `CURR-OUT-05`).
-- [ ] Planetary Cartography & Navigation: Activate Feature 3 (Tahun 3 landmark) across all 8 celestial bodies in `planetary-hud.tsx`, register new levels (scaling total levels from 35 to 43), and connect origin route tracking (`NAV-01`, `NAV-02`).
-- [ ] Static Export & Quality Certification: Maintain 100% static export (`out/`), zero TypeScript/ESLint warnings, clean Malay vocabulary guard across all 43 Malay MDX files, and complete test suite coverage (`VERIF-01`, `VERIF-02`).
+- [ ] Planetary Cartography & HUD Activation (Features 4–6) across all 8 celestial bodies (`CARTO-01`, `CARTO-02`, `CARTO-03`).
+- [ ] KSSR Tahun 4 Curriculum (8 Lessons) authored in BM and EN, registered levels 6.4–13.4 (`THN4-01`, `THN4-02`, `THN4-03`).
+- [ ] KSSR Tahun 5 Curriculum (8 Lessons) authored in BM and EN, registered levels 6.5–13.5 (`THN5-01`, `THN5-02`, `THN5-03`).
+- [ ] KSSR Tahun 6 Curriculum (8 Lessons) authored in BM and EN, registered levels 6.6–13.6 (`THN6-01`, `THN6-02`, `THN6-03`).
+- [ ] Static Export & Quality Certification: Maintain 100% static export (`out/`), zero TypeScript/ESLint warnings, clean Malay vocabulary guard across all 67 Malay MDX files (`VERIF-01`, `VERIF-02`).
 
 ### Deferred / Backlog
 - `CLAR-04`: Usability testing sessions with target age group (7–12) and educators.

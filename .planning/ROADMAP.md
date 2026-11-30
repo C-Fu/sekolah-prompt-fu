@@ -1,101 +1,108 @@
-# Roadmap: Sekolah Prompt-Fu (Learn Prompting for Kids)
+# Roadmap: Milestone v1.8 (Complete KSSR Primary Curriculum Tahun 4–6 & Celestial Cartography)
 
-## Milestones
+## Overview
 
-- 🚧 **v1.7: Tahun 3 Curriculum Expansion & Cosmic Flight Transitions** - Active (Phases 35–39)
-- ✅ **v1.6: Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration** - Shipped 2026-11-22 (Phases 30–34)
-- ✅ **v1.5: Outer Planets Curriculum Expansion (KSSR Sains, Sejarah, RBT, PSV)** - Shipped 2026-11-20 (Phases 24–29)
-- ✅ **v1.4: Planetary Assets, Data, Solar System Explorer & Allo Typography** - Shipped 2026-11-17 (Phases 18–23)
-- ✅ **v1.3: Kid-Friendly UX, Game Feel & Visual Polish** - Shipped 2026-11-17 (Phases 14–17)
-- ✅ **v1.2: 3D Planetary Hub, Subject Cartography & Rocket Return** - Shipped 2026-11-09 (Phases 9–13)
-- ✅ **v1.1: Audio, Polish & Kid Engagement** - Shipped 2026-11-07 (Phases 6–8)
-- ✅ **v1.0: Core Foundation, Levels & Static Engine** - Shipped 2026-11-06 (Phases 1–5)
+Milestone v1.8 completes the primary school KSSR Semakan prompt-learning curriculum for upper primary (Tahap II: Tahun 4, 5, and 6) across all 8 celestial worlds, authoring 24 interactive 7-stage prompt lessons (48 bilingual MDX files in BM & EN), activating Features 4, 5, and 6 on planetary cartography, scaling total static levels from 43 to 67, and certifying 100% static release export.
+
+## Phases
+
+```
+┌────────────────────────────────────────────────────────┐
+│ Phase 40: Planetary Cartography & HUD Activation       │
+└───────────────────────────┬────────────────────────────┘
+                            │
+┌───────────────────────────▼────────────────────────────┐
+│ Phase 41: KSSR Tahun 4 Inner Planets Curricula         │
+└───────────────────────────┬────────────────────────────┘
+                            │
+┌───────────────────────────▼────────────────────────────┐
+│ Phase 42: KSSR Tahun 4 Outer Planets Curricula & Reg   │
+└───────────────────────────┬────────────────────────────┘
+                            │
+┌───────────────────────────▼────────────────────────────┐
+│ Phase 43: KSSR Tahun 5 Curricula & Level Scaling       │
+└───────────────────────────┬────────────────────────────┘
+                            │
+┌───────────────────────────▼────────────────────────────┐
+│ Phase 44: KSSR Tahun 6 Curricula & Level Scaling       │
+└───────────────────────────┬────────────────────────────┘
+                            │
+┌───────────────────────────▼────────────────────────────┐
+│ Phase 45: Milestone v1.8 Verification & Release Cert   │
+└────────────────────────────────────────────────────────┘
+```
 
 ---
 
-## Milestone v1.7: Tahun 3 Curriculum Expansion & Cosmic Flight Transitions
-
-**Goal:** Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula across all 8 celestial worlds, and integrate bidirectional 3D Three.js cosmic warp flight transitions with procedural Web Audio API sound effects.
-
-### Phases
-
-- [x] **Phase 35: 3D Cosmic Warp Flight Engine & Procedural Web Audio** - Fullscreen Three.js starfield warp overlay with procedural audio synthesis and accessible skip (completed 2026-11-22)
-- [x] **Phase 36: Inner Planets Tahun 3 KSSR Curricula** - Author 4 complete 7-stage interactive lessons in BM and EN for Bulan, Marikh, Zuhrah, and Utarid (completed 2026-11-23)
-- [x] **Phase 37: Outer Planets Tahun 3 KSSR Curricula** - Author 4 complete 7-stage interactive lessons in BM and EN for Musytari, Zuhal, Uranus, and Neptun (completed 2026-11-23)
-- [x] **Phase 38: Planetary HUD Feature 3 Activation, Level Registry & Origin Routing** - Wire Feature 3 on all 8 celestial bodies, register levels 6.3–13.3 (43 total levels), and connect flight transitions (completed 2026-11-23)
-- [x] **Phase 39: Milestone v1.7 Verification & Static Release Certification** - Certify unit/integration test suites, static build export, closure check, vocabulary guard, and zero regressions (completed 2026-11-24)
+### Phase 40: Planetary Cartography & HUD Activation (Features 4–6)
+**Goal**: Activate Features 4, 5, and 6 across all 8 celestial bodies in `planets.ts` and `planetary-hud.tsx` with authentic visual badges and mission launching.
+**Depends on**: Milestone v1.7 complete
+**Requirements**: CARTO-01, CARTO-02, CARTO-03
+**Success Criteria** (what must be TRUE):
+  1. All 8 celestial bodies (Moon, Mars, Venus, Mercury, Jupiter, Saturn, Uranus, Neptune) have `hasMission: true` and defined `missionSlug` on Features 4, 5, and 6 in `src/lib/kids/planets.ts`.
+  2. `planetary-hud.tsx` renders distinct Year badges for Tahun 4 (Blue/Indigo), Tahun 5 (Purple/Violet), and Tahun 6 (Rose/Crimson) with correct test IDs.
+  3. Clicking mission launch buttons on Features 4–6 initiates 3D Cosmic Warp Flight transitions and routes cleanly to `/level/[slug]?origin=planets&world=[slug]`.
+**Plans**: 1 plan
 
 ---
 
-## Phase Details
-
-### Phase 35: 3D Cosmic Warp Flight Engine & Procedural Web Audio
-**Goal**: Build a self-contained, accessible, bidirectional fullscreen Three.js cosmic warp flight transition overlay with real-time procedural Web Audio sound synthesis, single-click skip controls, and reduced-motion bypass.
-**Depends on**: Nothing (first phase of v1.7)
-**Requirements**: WARP-01, WARP-02, WARP-03
+### Phase 41: KSSR Tahun 4 Inner Planets Curricula
+**Goal**: Author authentic Year 4 KSSR interactive prompt lessons across 7 canonical stages in BM and EN for Bulan, Marikh, Zuhrah, and Utarid.
+**Depends on**: Phase 40
+**Requirements**: THN4-01
 **Success Criteria** (what must be TRUE):
-  1. Cadet triggers fullscreen 3D Three.js cosmic warp starfield animation with relativistic camera FOV dilation and destination-tinted particle streaks when launching missions and returning to orbit.
-  2. Procedural Web Audio engine synthesizes engine rumble, warp pitch sweep, and arrival thump in real-time with 0 KB audio downloads, immediately canceling active speech synthesis and ducking background music to 20%.
-  3. Cadet can instantly bypass or skip the warp animation at any time via a prominent visible "Langkau / Skip" button (≥ 44×44px) or `Escape` key, and users with `prefers-reduced-motion` immediately receive an instantaneous crossfade jump without 3D star streaks or pitch sweeps.
-**Plans**: 2/2 plans complete
-Plans:
-- [x] 35-01-PLAN.md — Procedural Web Audio engine & sound synthesis in sound.ts with unit tests
-- [x] 35-02-PLAN.md — Fullscreen Three.js CosmicWarpOverlay with skip controls and reduced-motion bypass
-**UI hint**: yes
+  1. 4 complete bilingual lessons authored in `src/content/kids/ms/` and `src/content/kids/en/` covering BM (Ayat Majmuk & Peribahasa), English (Past Continuous & Adverbs), Matematik (Pecahan & Perpuluhan), and Moral (Hormat & Tanggungjawab Komuniti).
+  2. All lessons implement 7 sequential `<Section>` stages with rich interactive widgets (`WordPredictor`, `DragDropPrompt`, `MagicWords`, `PromptDoctor`, `<LevelComplete>`).
+  3. Zero English residual in Malay MDX files and zero lint/parse errors.
+**Plans**: 1 plan
 
-### Phase 36: Inner Planets Tahun 3 KSSR Curricula
-**Goal**: Author authentic, engaging Tahun 3 (Year 3) KSSR prompt-learning lessons across 7 canonical stages for the inner celestial worlds: Bulan (BM), Marikh (English), Zuhrah (Matematik), and Utarid (Pendidikan Moral) in both BM and EN.
-**Depends on**: Phase 35
-**Requirements**: CURR-IN-01, CURR-IN-02, CURR-IN-03, CURR-IN-04, CURR-OUT-05
+---
+
+### Phase 42: KSSR Tahun 4 Outer Planets Curricula & Registry Expansion
+**Goal**: Author Year 4 KSSR lessons in BM and EN for Musytari, Zuhal, Uranus, and Neptun, and register all 8 Tahun 4 levels (6.4–13.4).
+**Depends on**: Phase 41
+**Requirements**: THN4-02, THN4-03
 **Success Criteria** (what must be TRUE):
-  1. Cadets can play 4 complete Tahun 3 lessons for Bulan (BM: Imbuhan & Kembangan Cerita), Marikh (English: Past Simple & Sequencing), Zuhrah (Matematik: Operasi Darab & Bajet Kewangan), and Utarid (Moral: Menghormati Warga Sekolah & Kerjasama Komuniti).
-  2. Each lesson spans at least 7 canonical `<Section>` stages with rich interactive widgets (`WordPredictor`, `PromptDoctor`, `DragDropPrompt`, `LevelComplete`) providing immediate validation and feedback.
-  3. All 4 inner planet lessons are authored symmetrically in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) with zero untranslated residuals and 100% clean pass against `scripts/check-ms-vocabulary.js`.
-**Plans**: 2/2 plans complete
-Plans:
-- [x] 36-01-PLAN.md — Bulan BM (6.3) & Marikh English (7.3) Tahun 3 lessons in ms and en + test harness expansion
-- [x] 36-02-PLAN.md — Zuhrah Matematik (8.3) & Utarid Pendidikan Moral (9.3) Tahun 3 lessons in ms and en + test harness expansion
-**UI hint**: yes
+  1. 4 complete bilingual lessons authored for Sains (Sifat Bahan & Fotosintesis), Sejarah (Zaman Prasejarah & Kerajaan Melayu Awal), RBT (Pengaturcaraan Asas & Scratch), and PSV (Kolaj & Cetakan).
+  2. All 8 Tahun 4 lessons registered across `levels.ts`, `level-content.ts`, and `section-titles.ts` (scaling total levels from 43 to 51).
+  3. All 8 new level routes navigate bidirectionally with telemetry HUD.
+**Plans**: 1 plan
 
-### Phase 37: Outer Planets Tahun 3 KSSR Curricula
-**Goal**: Author authentic, engaging Tahun 3 (Year 3) KSSR prompt-learning lessons across 7 canonical stages for the outer celestial worlds: Musytari (Sains), Zuhal (Sejarah), Uranus (RBT), and Neptun (PSV) in both BM and EN.
-**Depends on**: Phase 36
-**Requirements**: CURR-OUT-01, CURR-OUT-02, CURR-OUT-03, CURR-OUT-04, CURR-OUT-05
+---
+
+### Phase 43: KSSR Tahun 5 Curricula & Level Scaling
+**Goal**: Author 8 Year 5 KSSR interactive prompt lessons in BM and EN across all 8 celestial worlds and register levels 6.5–13.5 (scaling total levels from 51 to 59).
+**Depends on**: Phase 42
+**Requirements**: THN5-01, THN5-02, THN5-03
 **Success Criteria** (what must be TRUE):
-  1. Cadets can play 4 complete Tahun 3 lessons for Musytari (Sains: Tabiat Pemakanan Haiwan & Struktur Gigi), Zuhal (Sejarah: Sejarah Kawasan Setempat & Tokoh Pemimpin), Uranus (RBT: Algoritma, Carta Alir & Litar Elektrik), and Neptun (PSV: Media Campuran, Kolaj & Montaj).
-  2. Each lesson spans at least 7 canonical `<Section>` stages with rich interactive prompt widgets reinforcing STEM, humanities, and arts domain reasoning with KBAT constraints.
-  3. All 4 outer planet lessons are authored symmetrically in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) with zero untranslated residuals and 100% clean pass against `scripts/check-ms-vocabulary.js`.
-**Plans**: 2/2 plans complete
-Plans:
-- [x] 37-01-PLAN.md — Musytari Sains (10.3) & Zuhal Sejarah (11.3) Tahun 3 lessons in ms and en + test harness expansion
-- [x] 37-02-PLAN.md — Uranus RBT (12.3) & Neptun PSV (13.3) Tahun 3 lessons in ms and en + test harness expansion
-**UI hint**: yes
+  1. 8 complete bilingual lessons authored in BM and EN covering Year 5 curriculum (Penulisan Karangan, Conditionals, Peratus & Nisbah, Keadilan, Tenaga, Tokoh Terbilang, Reka Bentuk Elektrik, Catan).
+  2. Levels 6.5–13.5 fully wired into `levels.ts`, `level-content.ts`, and `section-titles.ts`.
+  3. All 8 lessons test green with interactive prompt evaluation and speech narration.
+**Plans**: 2 plans
 
-### Phase 38: Planetary HUD Feature 3 Activation, Level Registry & Origin Routing
-**Goal**: Wire Feature 3 on all 8 celestial bodies in cartography to launch newly authored Year 3 missions, register levels 6.3–13.3 in static lookup registries, scale total levels from 35 to 43, and integrate departure and arrival cosmic flight transitions.
-**Depends on**: Phase 35, Phase 37
-**Requirements**: NAV-01, NAV-02
+---
+
+### Phase 44: KSSR Tahun 6 Curricula & Level Scaling
+**Goal**: Author 8 Year 6 KSSR interactive prompt lessons in BM and EN across all 8 celestial worlds and register levels 6.6–13.6 (scaling total levels from 59 to 67).
+**Depends on**: Phase 43
+**Requirements**: THN6-01, THN6-02, THN6-03
 **Success Criteria** (what must be TRUE):
-  1. Telemetry HUD activates Feature 3 across all 8 celestial bodies with dynamic "Tahun 3 / Year 3" badges, mission previews, and active launch triggers initiating the cosmic warp departure flight.
-  2. Total application level count expands from 35 to 43 in `levels.ts`, `level-content.ts`, and `section-titles.ts`, with synchronized ordinal level progress counters in `KidsHeader`.
-  3. Completing a Tahun 3 lesson or exiting returns the cadet to their originating planetary cartography view via bidirectional origin tracking (`?origin=planets&world=[slug]`) with arrival cosmic warp flight.
-**Plans**: 2/2 plans complete
-Plans:
-- [x] 38-01-PLAN.md — Planetary Feature 3 activation, Level Registry (6.3-13.3), section titles, and test harness updates
-- [x] 38-02-PLAN.md — Planetary HUD Year 3 badge, CosmicWarpOverlay departure/arrival transitions, and origin routing
-**UI hint**: yes
+  1. 8 complete bilingual lessons authored in BM and EN covering Year 6 KBAT mastery (Bahasa Kiasan, Idiomatic Analysis, Koordinat & Kebolehjadian, Integriti, Mikroorganisma, Pembentukan Malaysia, Robotik & Mikropengawal, Arca Stabil & Seni Digital).
+  2. Levels 6.6–13.6 fully wired into `levels.ts`, `level-content.ts`, and `section-titles.ts`.
+  3. Primary school KSSR curriculum 100% complete across all 6 grades.
+**Plans**: 2 plans
 
-### Phase 39: Milestone v1.7 Verification & Static Release Certification
-**Goal**: Validate full test suites, import closure across all 43 levels, clean vocabulary verification, and 100% static production build export (`out/`).
-**Depends on**: Phase 38
+---
+
+### Phase 45: Milestone v1.8 Verification & Release Certification
+**Goal**: Validate full test suites, import closure across all 67 levels, clean vocabulary verification, and 100% static production build export (`out/`).
+**Depends on**: Phase 44
 **Requirements**: VERIF-01, VERIF-02
 **Success Criteria** (what must be TRUE):
-  1. Complete automated test suite passes with 100% success rate (~550+ tests covering WebGL warp overlay, procedural audio synthesizer, HUD year-3 badges, routing, and all 43 lesson stage structures).
-  2. `npm run check:vocab` passes cleanly across all 43 Malay MDX files with zero prohibited loanwords or English residual terms.
-  3. `npm run verify` certifies 0 TypeScript diagnostics, 0 ESLint warnings, module import closure across all 43 levels, and 100% static production build export (`out/`).
-**Plans**: 1/1 plans complete
-Plans:
-- [x] 39-01-PLAN.md — Comprehensive automated quality verification gates & static production release certification
+  1. 100% unit and integration test pass rate across all components and level structures.
+  2. Clean `npm run check:vocab` pass across all 67 Malay MDX lesson files.
+  3. `scripts/verify-project.js` passes with zero diagnostics, verifying all 67 static HTML level routes in `out/level/[slug]/index.html`.
+**Plans**: 1 plan
 
 ---
 
@@ -103,11 +110,12 @@ Plans:
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 35. 3D Cosmic Warp Flight Engine & Procedural Web Audio | v1.7 | 2/2 | Complete    | 2026-11-22 |
-| 36. Inner Planets Tahun 3 KSSR Curricula | v1.7 | 2/2 | Complete    | 2026-11-23 |
-| 37. Outer Planets Tahun 3 KSSR Curricula | v1.7 | 2/2 | Complete    | 2026-11-23 |
-| 38. Planetary HUD Feature 3 Activation, Level Registry & Origin Routing | v1.7 | 2/2 | Complete    | 2026-11-23 |
-| 39. Milestone v1.7 Verification & Static Release Certification | v1.7 | 1/1 | Complete    | 2026-11-24 |
+| 40. Planetary Cartography & HUD Activation (Features 4–6) | v1.8 | 0/1 | Not started | — |
+| 41. KSSR Tahun 4 Inner Planets Curricula | v1.8 | 0/1 | Not started | — |
+| 42. KSSR Tahun 4 Outer Planets Curricula & Registry Expansion | v1.8 | 0/1 | Not started | — |
+| 43. KSSR Tahun 5 Curricula & Level Scaling | v1.8 | 0/2 | Not started | — |
+| 44. KSSR Tahun 6 Curricula & Level Scaling | v1.8 | 0/2 | Not started | — |
+| 45. Milestone v1.8 Verification & Release Certification | v1.8 | 0/1 | Not started | — |
 
 ---
 
@@ -120,3 +128,4 @@ Plans:
 - **[Milestone v1.4: Planetary Assets, Data, Solar System Explorer & Allo Typography](milestones/v1.4-ROADMAP.md)** (Phases 18–23, Shipped 2026-11-17)
 - **[Milestone v1.5: Outer Planets Curriculum Expansion (KSSR Sains, Sejarah, RBT, PSV)](milestones/v1.5-ROADMAP.md)** (Phases 24–29, Shipped 2026-11-20)
 - **[Milestone v1.6: Tahun 2 Curriculum Expansion & Bilingual Voiceover Narration](milestones/v1.6-ROADMAP.md)** (Phases 30–34, Shipped 2026-11-22)
+- **[Milestone v1.7: Tahun 3 Curriculum Expansion & Cosmic Flight Transitions](milestones/v1.7-ROADMAP.md)** (Phases 35–39, Shipped 2026-11-24)

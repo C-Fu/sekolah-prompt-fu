@@ -1,20 +1,16 @@
 ---
 gsd_state_version: "1.0"
-milestone: v1.7
-milestone_name: Tahun 3 Curriculum Expansion & Cosmic Flight Transitions
-status: Awaiting next milestone
-stopped_at: Phase 39 complete — all phases complete
-last_updated: "2026-11-23T17:25:41.629Z"
-last_activity: 2026-11-24
-last_activity_desc: Milestone v1.7 completed and archived
-state_head: 8a51fdf84df1210f35f47dd253c3eb447400ab52
+milestone: v1.8
+milestone_name: Complete KSSR Primary Curriculum (Tahun 4–6) & Celestial Cartography
+status: planning
+last_updated: "2026-11-24T18:22:33.795Z"
+last_activity: 2026-11-25
 progress:
-  total_phases: 5
-  completed_phases: 5
-  total_plans: 9
-  completed_plans: 9
-  percent: 100
-current_phase: 39
+  total_phases: 0
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+  percent: 0
 ---
 
 # Project State
@@ -28,10 +24,11 @@ See: `.planning/PROJECT.md` (updated 2026-11-22)
 
 ## Current Position
 
-Phase: Milestone v1.7 complete
+Phase: Not started (defining requirements)
 Plan: —
-Status: Awaiting next milestone
-Last activity: 2026-11-24 — Milestone v1.7 completed and archived
+Status: Defining requirements
+Last activity: 2026-11-25 — Milestone v1.8 started
+
 
 ## Performance Metrics
 
