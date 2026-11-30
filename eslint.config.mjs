@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Scripts - may use CommonJS
     "scripts/**",
+    // Unrelated nested repo checked out inside the worktree
+    "how-big-is-big/**",
   ]),
   // Downgrade strict rules to warnings for gradual adoption
   {
@@ -33,6 +35,15 @@ const eslintConfig = defineConfig([
       "@next/next/no-html-link-for-pages": "warn",
       // Children as props - used in some component patterns
       "react/no-children-prop": "warn",
+    },
+  },
+  // Test files: mocks, spies, and hoisted fixtures legitimately use `any` and
+  // capture `this` for assertions. Production source keeps the strict rules.
+  {
+    files: ["src/__tests__/**/*.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/no-explicit-any": "off",
+      "@typescript-eslint/no-this-alias": "off",
     },
   },
 ]);
