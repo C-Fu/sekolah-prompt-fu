@@ -1,8 +1,8 @@
 ---
-status: diagnosed
+status: resolved
 trigger: "re-localize both lines to Malay"
 created: 2026-11-05T14:00:00Z
-updated: 2026-11-05T14:10:00Z
+updated: 2026-11-30T14:05:00Z
 audit_acknowledged:
   milestone: v1.0
   at: 2026-11-07
@@ -13,9 +13,9 @@ audit_acknowledged:
 <!-- OVERWRITE on each update - reflects NOW -->
 
 hypothesis: During the `ms` translation pass, the 1-1 `WordPredictor` first exercise was transferred from the English source by translating the puzzle sentence/options/answer to Malay but carrying over the English exercise's *rationale* verbatim — the explanation still cites the English nursery rhyme ("bunyi yang terkenal dalam bahasa Inggeris") and the aiThinking still quotes the English sentence — with no review gate checking intra-interactive language consistency (Malay puzzle must be justified by Malay reasoning).
-test: Read the ms file and its en source in full; compared prop-by-prop; swept every `ms` MDX interactive prop (explanation/aiThinking/instruction/successMessage/promiMessage) for retained English sentences or English-justified Malay puzzles; confirmed provenance via git log.
-expecting: A single, bounded offender (1-1:30-31) with a clear root cause and an explicit re-localization direction.
-next_action: COMPLETE — root cause confirmed; evidence recorded below. No source files modified (diagnosis-only).
+test: Applied the fix (re-localize lines 30-31) — discovered it had ALREADY been applied and committed as `d67b34cc` ("fix(03-06): re-localize 1-1 WordPredictor explanation and aiThinking to consistent Malay"); re-ran all acceptance gates against the current tree.
+expecting: n/a — resolved.
+next_action: COMPLETE — fix already present in the tree at commit d67b34cc (file since renamed to 1-1-meet-peromfu.mdx by 304aa078); all acceptance criteria re-verified green. Session finalized.
 
 ## Symptoms
 <!-- Written during gathering, then IMMUTABLE -->
@@ -73,9 +73,9 @@ The 1-1 `WordPredictor` first exercise was translated from the English source by
 <!-- OVERWRITE as understanding evolves -->
 
 root_cause: "During the phase-03 ms translation pass (commit 4ba02803, 03-01 tracer MDX), the 1-1 first WordPredictor was localized by translating its puzzle sentence/options/answer to Malay but carrying over the English exercise's rationale verbatim: the explanation (line 30) asserts the Malay answer 'tikar' is natural 'because it sounds familiar in English' ('bunyi yang terkenal dalam bahasa Inggeris') — incoherent for a Malay puzzle — and the aiThinking (line 31) retains the untranslated English sentence 'The cat sat on the mat'. No review gate checks intra-interactive language consistency (Malay puzzle must be justified by Malay reasoning); automated gates verify structure, not linguistic coherence."
-fix: [not applied — diagnosis-only session]
-verification: [n/a — diagnosis-only]
-files_changed: []   # diagnosis-only; NO source files modified
+fix: "Applied in commit d67b34cc ('fix(03-06): re-localize 1-1 WordPredictor explanation and aiThinking to consistent Malay') — pre-existing when this session was resumed; no new edits were required. (1) explanation now grounds 'tikar' in everyday Malay collocation ('kita memang selalu duduk di atas tikar') and drops 'bahasa Inggeris'; (2) aiThinking now quotes the Malay puzzle sentence 'Kucing itu duduk di atas tikar'. The file was subsequently renamed to src/content/kids/ms/1-1-meet-peromfu.mdx (commit 304aa078, character Promi → Peromfu rename), which is the current on-disk path."
+verification: "Re-verified 2026-11-30 against src/content/kids/ms/1-1-meet-peromfu.mdx. (a) `grep -niE \"bahasa inggeris|The cat sat|the mat\"` → 0 matches (exit 1, no output); (b) line-31 aiThinking quote 'Kucing itu duduk di atas tikar' matches line-27 sentence subject 'Kucing itu duduk di atas ___'; (c) `npx tsc --noEmit` exit 0; `npm test` 568/568 pass (38 files); `npm run lint` reports 126 pre-existing problems — all in src/components/, src/hooks/, src/lib/ (none in this content file, which is not in ESLint scope; eslint.config.mjs does not reference src/content) and introduced by later milestone work, not by this fix."
+files_changed: ["src/content/kids/ms/1-1-meet-promi.mdx (commit d67b34cc — lines 30-31; now src/content/kids/ms/1-1-meet-peromfu.mdx after rename 304aa078)"]
 
 ## Files the Gap-Closure Plan Must Touch
 
@@ -87,3 +87,20 @@ No other files. `messages/ms.json` requires NO change. The remaining English-con
 ## Verification recommendation for the plan
 
 After edits, confirm: (a) `grep -niE "bahasa inggeris|The cat sat|the mat" src/content/kids/ms/1-1-meet-promi.mdx` → 0; (b) the line-31 `aiThinking` quote matches the line-27 `sentence` subject ("Kucing itu duduk di atas tikar"); (c) pass `npx tsc --noEmit`, `npm run lint`, `npm test`. Optionally add a lint/guard that flags an `explanation`/`aiThinking` containing an English-only phrase inside a locale whose `sentence` is not English.
+
+## Resolution Evidence
+
+- timestamp: 2026-11-30T14:04:00Z
+  checked: `git log --follow` on the offender file after resume; `git show d67b34cc`; `git show d67b34cc -- src/content/kids/ms/1-1-meet-promi.mdx`.
+  found: The intended fix was already applied and committed as d67b34cc (2026-11-05T14:59:57+0800), exactly matching the "Intended direction" recorded above — explanation re-grounded to the Malay collocation and stripped of "bahasa Inggeris"; aiThinking replaced with the Malay sentence. The file was later renamed Promi → Peromfu (304aa078); current path is src/content/kids/ms/1-1-meet-peromfu.mdx.
+  implication: The defect was fixed during phase 03-06 but this debug session's Resolution/status were never updated from the diagnosis-only state; the session was stale, not open.
+
+- timestamp: 2026-11-30T14:05:00Z
+  checked: Acceptance gates (a) grep, (b) quote-subject match, (c) tsc/lint/test against the current tree.
+  found: (a) 0 matches; (b) match confirmed; (c) tsc exit 0, tests 568/568 pass; lint exit 1 with 126 pre-existing problems entirely outside src/content (content MDX is not linted per eslint.config.mjs).
+  implication: All applicable acceptance criteria for this fix pass on the current tree; the lint failures are unrelated pre-existing tech debt from later milestones.
+
+## Prevention (blameless postmortem)
+
+- why-not-caught: No automated gate checked intra-interactive language consistency — that an interactive's `explanation`/`aiThinking` justifies its own *localized* puzzle in the target language. Existing gates (tsc, tests, build, message-key parity) verify structure/plumbing only, so an English-rhyme rationale attached to a Malay puzzle passed every gate.
+- guard: The recommended lint/guard above (flag an English-only phrase inside an `explanation`/`aiThinking` whose locale's `sentence` is not English) remains the durable prevention; it is not yet implemented and belongs to the broader 03-06 gap-closure work, not this session.
