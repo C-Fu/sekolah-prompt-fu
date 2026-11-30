@@ -291,6 +291,30 @@ export function PlanetaryHud({
                       {isMs ? 'Tahun 3' : 'Year 3'}
                     </span>
                   )}
+                  {activeFeature.year === 4 && (
+                    <span
+                      data-testid="year-4-badge"
+                      className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-normal normal-case bg-slate-900/85 text-cyan-300 border border-cyan-400/50 shadow-sm"
+                    >
+                      {isMs ? 'Tahun 4' : 'Year 4'}
+                    </span>
+                  )}
+                  {activeFeature.year === 5 && (
+                    <span
+                      data-testid="year-5-badge"
+                      className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-normal normal-case bg-slate-900/85 text-purple-300 border border-purple-400/50 shadow-sm"
+                    >
+                      {isMs ? 'Tahun 5' : 'Year 5'}
+                    </span>
+                  )}
+                  {activeFeature.year === 6 && (
+                    <span
+                      data-testid="year-6-badge"
+                      className="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold tracking-normal normal-case bg-slate-900/85 text-rose-300 border border-rose-400/50 shadow-sm"
+                    >
+                      {isMs ? 'Tahun 6' : 'Year 6'}
+                    </span>
+                  )}
                 </button>
               ) : (
                 <div

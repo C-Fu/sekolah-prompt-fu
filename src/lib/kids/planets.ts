@@ -260,7 +260,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "9-4-moral-tanggungjawab-komuniti",
         name: "Rachmaninoff Basin",
         nameMs: "Lembah Rachmaninoff",
         coordinates: {
@@ -282,7 +283,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "9-5-moral-keadilan-keberanian",
         name: "Raditladi Basin",
         nameMs: "Lembah Raditladi",
         coordinates: {
@@ -304,7 +306,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "9-6-moral-integriti-global",
         name: "The Antipodal Chaotic Terrain",
         nameMs: "Bentuk Muka Bumi Antipodal",
         coordinates: {
@@ -459,7 +462,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "8-4-matematik-pecahan-perpuluhan",
         name: "Beta Regio (Volcanic Rise & Rift)",
         nameMs: "Beta Regio",
         coordinates: {
@@ -481,7 +485,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "8-5-matematik-peratus-nisbah",
         name: "Lada Terra (Southern Coronae Highlands)",
         nameMs: "Lada Terra",
         coordinates: {
@@ -503,7 +508,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "8-6-matematik-koordinat-kebolehjadian",
         name: "Ishtar Terra (Lakshmi Highland Plateau)",
         nameMs: "Ishtar Terra",
         coordinates: {
@@ -848,7 +854,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "6-4-bm-ayat-majmuk-peribahasa",
         name: "Near-Side Southern Highlands",
         nameMs: "Tanah Tinggi Sisi Dekat",
         coordinates: {
@@ -870,7 +877,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "6-5-bm-penulisan-karangan-wacana",
         name: "Far-Side Highlands (Feldspathic Terrane)",
         nameMs: "Tanah Tinggi Sisi Jauh",
         coordinates: {
@@ -892,7 +900,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "6-6-bm-bahasa-kiasan-tatabahasa",
         name: "Near-Side Northern Highlands",
         nameMs: "Tanah Tinggi Utara Sisi Dekat",
         coordinates: {
@@ -1047,7 +1056,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "7-4-english-past-continuous-adverbs",
         name: "Hellas Planitia (Hellas Impact Basin)",
         nameMs: "Lembangan Hellas Planitia",
         coordinates: {
@@ -1069,7 +1079,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "7-5-english-conditionals-persuasion",
         name: "Tharsis Rise (The Great Volcanic Bulge)",
         nameMs: "Dataran Tinggi Tharsis",
         coordinates: {
@@ -1091,7 +1102,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "7-6-english-idiomatic-critical-analysis",
         name: "Arabia Terra Highlands",
         nameMs: "Tanah Tinggi Arabia Terra",
         coordinates: {
@@ -1245,7 +1257,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "10-4-sains-sifat-bahan-fotosintesis",
         name: "South Equatorial Belt",
         nameMs: "Jalur Khatulistiwa Selatan",
         coordinates: {
@@ -1267,7 +1280,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "10-5-sains-tenaga-sistem-suria",
         name: "Polar Cyclone Ring",
         nameMs: "Gelung Siklon Kutub",
         coordinates: {
@@ -1289,7 +1303,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "10-6-sains-mikroorganisma-daya-geseran",
         name: "White Ovals Domain",
         nameMs: "Domain Oval Putih",
         coordinates: {
@@ -1443,7 +1458,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "11-4-sejarah-prasejarah-kerajaan-awal",
         name: "Great White Spot",
         nameMs: "Bintik Putih Gergasi",
         coordinates: {
@@ -1465,7 +1481,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "11-5-sejarah-tokoh-terbilang-kedaulatan",
         name: "Dragon Storm Expanse",
         nameMs: "Ribut Naga Purba",
         coordinates: {
@@ -1487,7 +1504,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "11-6-sejarah-pembentukan-malaysia",
         name: "Equatorial Jet Stream",
         nameMs: "Arus Jet Khatulistiwa",
         coordinates: {
@@ -1641,7 +1659,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "12-4-rbt-pengaturcaraan-asas-scratch",
         name: "Methane Fog Plains",
         nameMs: "Dataran Kabus Metana",
         coordinates: {
@@ -1663,7 +1682,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "12-5-rbt-reka-bentuk-elektrik-akuaponik",
         name: "Epsilon Ring Shard",
         nameMs: "Pecahan Gelung Epsilon",
         coordinates: {
@@ -1685,7 +1705,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "12-6-rbt-robotik-mikropengawal",
         name: "South Pole Aurora Trench",
         nameMs: "Jurang Aurora Selatan",
         coordinates: {
@@ -1839,7 +1860,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 4,
         year: 4,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "13-4-psv-kolaj-cetakan",
         name: "Adams Ring Arcs",
         nameMs: "Arka Gelung Adams",
         coordinates: {
@@ -1861,7 +1883,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 5,
         year: 5,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "13-5-psv-catan-mobail",
         name: "South Polar Vortex",
         nameMs: "Pusaran Kutub Selatan",
         coordinates: {
@@ -1883,7 +1906,8 @@ export const PLANET_WORLDS: Planet[] = [
         featureNumber: 6,
         year: 6,
         isFinalBoss: false,
-        hasMission: false,
+        hasMission: true,
+        missionSlug: "13-6-psv-arca-stabil-seni-digital",
         name: "Azure Jet Stream",
         nameMs: "Arus Jet Azure",
         coordinates: {

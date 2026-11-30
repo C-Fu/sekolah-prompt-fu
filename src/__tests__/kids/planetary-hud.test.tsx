@@ -442,14 +442,14 @@ describe('PlanetaryHud Component (THREE-03)', () => {
       });
     });
 
-    it('renders exploratory notice ("Belum ada misi untuk kawasan ini") for Features 4-7 (hasMission: false) across all outer planets', () => {
+    it('renders exploratory notice ("Belum ada misi untuk kawasan ini") for Feature 7 (Capstone Boss, hasMission: false) across all outer planets', () => {
       const outerPlanetIds = ['jupiter-sains', 'saturn-sejarah', 'uranus-rbt', 'neptune-psv'] as const;
 
       outerPlanetIds.forEach((pId) => {
         cleanup();
         intlState.locale = 'en';
         const outerPlanet = PLANET_WORLDS.find((w) => w.id === pId)!;
-        const unmappedFeature = outerPlanet.features[3]; // Feature 4, hasMission: false
+        const unmappedFeature = outerPlanet.features[6]; // Feature 7 (Capstone), hasMission: false
         expect(unmappedFeature.hasMission).toBe(false);
 
         const handleLaunch = vi.fn();
@@ -559,32 +559,30 @@ describe('PlanetaryHud Component (THREE-03)', () => {
       });
     });
 
-    it('ensures Features 4 through 7 across all 8 celestial bodies strictly remain placeholders with hasMission: false', () => {
+    it('ensures Feature 7 (Capstone Boss) across all 8 celestial bodies strictly remains a placeholder with hasMission: false', () => {
       celestialBodies.forEach(({ id }) => {
         const body = PLANET_WORLDS.find((p) => p.id === id)!;
         expect(body.features).toHaveLength(7);
 
-        // Features 4 through 7 correspond to indices 3 through 6
-        for (let idx = 3; idx < 7; idx++) {
-          cleanup();
-          intlState.locale = 'en';
-          const placeholderFeat = body.features[idx];
-          expect(placeholderFeat.hasMission).toBe(false);
+        // Feature 7 corresponds to index 6
+        cleanup();
+        intlState.locale = 'en';
+        const capstoneFeat = body.features[6];
+        expect(capstoneFeat.hasMission).toBe(false);
 
-          render(
-            <PlanetaryHud
-              planet={body}
-              activeFeature={placeholderFeat}
-              onSelectFeature={() => {}}
-              onBackToOrbit={() => {}}
-              onLaunchMission={() => {}}
-            />
-          );
+        render(
+          <PlanetaryHud
+            planet={body}
+            activeFeature={capstoneFeat}
+            onSelectFeature={() => {}}
+            onBackToOrbit={() => {}}
+            onLaunchMission={() => {}}
+          />
+        );
 
-          expect(screen.queryByRole('button', { name: /start mission/i })).not.toBeInTheDocument();
-          expect(screen.getByTestId('no-mission-reason')).toBeInTheDocument();
-          expect(screen.getByTestId('no-mission-reason')).toHaveTextContent('No mission available for this region yet.');
-        }
+        expect(screen.queryByRole('button', { name: /start mission/i })).not.toBeInTheDocument();
+        expect(screen.getByTestId('no-mission-reason')).toBeInTheDocument();
+        expect(screen.getByTestId('no-mission-reason')).toHaveTextContent('No mission available for this region yet.');
       });
     });
   });
@@ -657,6 +655,83 @@ describe('PlanetaryHud Component (THREE-03)', () => {
 
         expect(screen.getByRole('button', { name: /mula misi/i })).toBeInTheDocument();
         expect(screen.getByTestId('year-3-badge')).toHaveTextContent('Tahun 3');
+      });
+    });
+  });
+
+  describe('Full 8-Planet Features 4, 5, 6 Mission Activation (CARTO-01, CARTO-02, CARTO-03)', () => {
+    const celestialBodies = [
+      { id: 'moon-bm' },
+      { id: 'mars-english' },
+      { id: 'venus-matematik' },
+      { id: 'mercury-moral' },
+      { id: 'jupiter-sains' },
+      { id: 'saturn-sejarah' },
+      { id: 'uranus-rbt' },
+      { id: 'neptune-psv' },
+    ] as const;
+
+    it('configures hasMission: true and valid missionSlug on Features 4, 5, 6 across all 8 celestial bodies', () => {
+      celestialBodies.forEach(({ id }) => {
+        const body = PLANET_WORLDS.find((p) => p.id === id)!;
+        [3, 4, 5].forEach((featIdx) => {
+          const feat = body.features[featIdx];
+          expect(feat.hasMission).toBe(true);
+          expect(typeof feat.missionSlug).toBe('string');
+          expect(feat.missionSlug?.length).toBeGreaterThan(0);
+        });
+      });
+    });
+
+    it('renders active Start Mission button with distinct Year 4, 5, 6 badges across all 8 celestial bodies', () => {
+      celestialBodies.forEach(({ id }) => {
+        const body = PLANET_WORLDS.find((p) => p.id === id)!;
+        const yearConfigs = [
+          { featIdx: 3, year: 4, badgeId: 'year-4-badge', textEn: 'Year 4', textMs: 'Tahun 4' },
+          { featIdx: 4, year: 5, badgeId: 'year-5-badge', textEn: 'Year 5', textMs: 'Tahun 5' },
+          { featIdx: 5, year: 6, badgeId: 'year-6-badge', textEn: 'Year 6', textMs: 'Tahun 6' },
+        ];
+
+        yearConfigs.forEach(({ featIdx, badgeId, textEn, textMs }) => {
+          cleanup();
+          intlState.locale = 'en';
+          const feat = body.features[featIdx];
+          const handleLaunch = vi.fn();
+
+          const { rerender } = render(
+            <PlanetaryHud
+              planet={body}
+              activeFeature={feat}
+              onSelectFeature={() => {}}
+              onBackToOrbit={() => {}}
+              onLaunchMission={handleLaunch}
+            />
+          );
+
+          const launchButton = screen.getByRole('button', { name: /start mission/i });
+          expect(launchButton).toBeInTheDocument();
+          const badge = screen.getByTestId(badgeId);
+          expect(badge).toBeInTheDocument();
+          expect(badge).toHaveTextContent(textEn);
+
+          fireEvent.click(launchButton);
+          expect(handleLaunch).toHaveBeenCalledTimes(1);
+          expect(handleLaunch).toHaveBeenCalledWith(feat);
+
+          intlState.locale = 'ms';
+          rerender(
+            <PlanetaryHud
+              planet={body}
+              activeFeature={feat}
+              onSelectFeature={() => {}}
+              onBackToOrbit={() => {}}
+              onLaunchMission={handleLaunch}
+            />
+          );
+
+          expect(screen.getByRole('button', { name: /mula misi/i })).toBeInTheDocument();
+          expect(screen.getByTestId(badgeId)).toHaveTextContent(textMs);
+        });
       });
     });
   });
