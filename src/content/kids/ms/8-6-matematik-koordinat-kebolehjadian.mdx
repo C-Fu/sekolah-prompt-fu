@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Dataran Tinggi Ishtar Terra di Zuhrah, Planet Matematik! Saya Peromfu, jurutera kartografi berangka anda di Tahun 6. Hari ini kita meneroka kawasan pergunungan tertinggi Maxwell Montes di Zuhrah. Kita akan belajar cara merangka prompt navigasi berasaskan Satah Cartes, Penentuan Koordinat (x, y), dan Teori Kebolehjadian!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Satah Cartes membolehkan kita menetapkan kedudukan titik di ruang angkasa dengan kejituan mutlak. Manakala teori kebolehjadian membantu kita mengukur kepastian sesuatu peristiwa—daripada 'mustahil', 'kurang kemungkinan', 'sama kemungkinan', 'besar kemungkinan', hinggalah 'pasti'. Jika kita menetapkan koordinat Cartes dan nilai kebolehjadian, AI dapat merancang trajektori rover yang selamat daripada gaung lava!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Tentukan Kebolehjadian Peristiwa 📡
+
+Di puncak gunung berapi Zuhrah yang bersuhu 460 darjah Celsius tanpa titisan air, apakah tahap kebolehjadian salji air tulen turun membeku di permukaan tanah?
+
+<WordPredictor
+  title="Bantu Peromfu Menilai Kebolehjadian!"
+  instruction="Pilih tahap kebolehjadian matematik yang tepat untuk melengkapkan arahan prompt:"
+  sentence="Peristiwa turunan hujan salji air tulen di permukaan Zuhrah yang membara adalah peristiwa yang ____."
+  options={["mustahil", "pasti", "sama kemungkinan", "besar kemungkinan"]}
+  correctAnswer="mustahil"
+  explanation="Tahap kebolehjadian 'mustahil' merujuk kepada peristiwa yang tidak mungkin berlaku sama sekali berdasarkan hukum sains dan matematik!"
+  aiThinking="Kebolehjadian 'mustahil' mengarahkan saya mengecualikan pemboleh ubah ais air daripada pengiraan model cuaca permukaan Zuhrah!"
+  successMessage="Tepat sekali! Penilaian kebolehjadian yang jitu mengelakkan ralat simulasi komputer!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Navigasi Satah Cartes 📝
+
+Mari kita susun arahan navigasi rover Ishtar Terra mengikut susunan: **[Titik Asalan (0,0)] + [Jarak Mengufuk Paksi-x] + [Jarak Mencancang Paksi-y] + [Sasaran Titik Koordinat]**.
+
+<DragDropPrompt
+  title="Susun Arahan Navigasi Satah Cartes"
+  instruction="Susun blok koordinat untuk memprogramkan pergerakan rover di satah Cartes:"
+  pieces={[
+    "Bermula dari stesen pangkalan di titik asalan (0,0),",
+    "gerakkan rover 4 unit secara mengufuk ke kanan pada paksi-x,",
+    "kemudian 6 unit secara mencancang ke atas pada paksi-y,",
+    "lalu tandakan koordinat stesen cuaca di titik (4, 6)."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Susunan paksi-x mengufuk dan paksi-y mencancang menghasilkan koordinat Cartes yang tepat!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Koordinat & Kebolehjadian 🔮
+
+Lengkapkan tempat kosong dengan istilah paksi Cartes dan kebolehjadian yang betul:
+
+<MagicWords
+  title="Lengkapkan Konsep Matematik Ishtar"
+  sentence="Titik pertemuan paksi mengufuk dan paksi mencancang ialah titik ___, manakala peristiwa melontar syiling mendapat gambar atau angka adalah ___."
+  blanks={[
+    { hint: "🎯 titik sifar (asalan / (0,0))", answers: ["asalan", "(0,0)", "0,0"] },
+    { hint: "🎲 kebolehjadian 50-50 (sama kemungkinan)", answers: ["sama kemungkinan", "sama rata"] }
+  ]}
+  successMessage="Syabas! Pemahaman satah Cartes dan kebolehjadian anda sangat matang mengikut silibus Matematik Tahun 6!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Koordinat Tanpa Asalan 🩺
+
+Peromfu mendapati arahan pemetaan yang mengelirukan: *"Pergi jalan ke depan sikit pastu naik atas sampai jumpa batu mungkin ada mungkin takde."* Mari kita rawat arahan ini dengan satah Cartes bersistem paksi, koordinat berpasangan (x, y), dan skala kebolehjadian empirikal!
+
+<PromptDoctor
+  title="Rawat Prompt Kartografi Matematik Zuhrah"
+  brokenPrompt="Pergi jalan ke depan sikit pastu naik atas sampai jumpa batu mungkin ada mungkin takde."
+  problems={[
+    { issue: "Ketiadaan Titik Asalan & Skala", symptom: "Tiada rujukan paksi mengufuk atau mencancang yang boleh diukur.", fix: "Rancang laluan pemetaan bermula dari titik asalan (0,0) di satah Cartes" },
+    { issue: "Tiada Koordinat Pasangan Tertib (x, y)", symptom: "Berapakah jarak mengufuk dan mencancang yang tepat?", fix: "Rancang laluan pemetaan dari titik asalan (0,0) bergerak 5 unit mengufuk dan 3 unit mencancang ke koordinat (5, 3)" },
+    { issue: "Anggaran Kebolehjadian Kabur", symptom: "Bagaimanakah kebarangkalian penemuan sampel dikira secara matematik?", fix: "Rancang laluan navigasi rover bermula dari titik asalan (0,0), bergerak 5 unit mengufuk di paksi-x dan 3 unit mencancang di paksi-y ke koordinat sasaran (5, 3), serta nilai kebolehjadian penemuan sampel mineral basalt sebagai 'besar kemungkinan' berdasarkan analisis geologi terdahulu." }
+  ]}
+  healedPrompt="Rancang laluan navigasi rover bermula dari titik asalan (0,0), bergerak 5 unit mengufuk di paksi-x dan 3 unit mencancang di paksi-y ke koordinat sasaran (5, 3), serta nilai kebolehjadian penemuan sampel mineral basalt sebagai 'besar kemungkinan' berdasarkan analisis geologi terdahulu."
+  successMessage="Luar biasa! Arahan rawak berjaya dirawat menjadi algoritma navigasi Cartes dan kebolehjadian yang sangat saintifik dan berwibawa!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh Kartografi Cartes Zuhrah! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Syabas, sarjana matematik! Anda telah menakluki cabaran Matematik Tahun 6 di Ishtar Terra Zuhrah dengan menguasai satah Cartes, koordinat berpasangan tertib, dan analisis kebolehjadian matematik!
+</Panel>
+
+<LevelComplete
+  levelSlug="8-6-matematik-koordinat-kebolehjadian"
+  stars={3}
+  message="Tahniah! Anda menguasai koordinat Cartes dan kebolehjadian di Zuhrah!"
+/>
+</Section>

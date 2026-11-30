@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the White Ovals Domain on Jupiter, the Science World! I am Peromfu, your Year 6 lead microbiology and physics researcher. Today, we visit a state-of-the-art floating bioscience laboratory investigating Beneficial Microorganisms (yeast, lactic bacteria), Frictional Forces, and Structural Stability!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Science demands deep comprehension of both mechanical physics and living biological processes. Frictional force opposes the relative motion of an object to deliver traction on icy terrain, while beneficial microorganisms like yeast respire to produce carbon dioxide gas that leavens nutritious bread for astronauts. When we mandate these physical and biological variables, the AI generates exceptionally stable vehicles and reliable life-support simulations!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Identify the Beneficial Microorganism 📡
+
+Our Jovian bioscience team is fermenting nutrient dough to bake fresh bread for the space crew. Which beneficial microorganism ferments sugars and releases carbon dioxide gas?
+
+<WordPredictor
+  title="Help Peromfu Choose the Microorganism!"
+  instruction="Select the accurate beneficial microorganism to complete the scientific prompt:"
+  sentence="Proses penapaian doh makanan kru angkasa menggunakan mikroorganisma jenis ____ yang membebaskan gas karbon dioksida."
+  options={["yis", "virus selesema", "bakteria reput", "kulat beracun"]}
+  correctAnswer="yis"
+  explanation="Yeast ('yis') is a single-celled fungus that respires anaerobically, producing bubbles of carbon dioxide gas that make bread dough rise!"
+  aiThinking="The term 'yis' instructs me to simulate the anaerobic biochemical fermentation reaction producing carbon dioxide gas bubbles!"
+  successMessage="Correct! Yeast supplies wholesome, fresh baked nutrition for our interplanetary crew!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Vehicle Stability & Friction Prompt 📝
+
+Let's organize the mechanical physics directive in proper engineering sequence: **[Vehicle Chassis] + [Low Center of Gravity] + [Broad Base Area] + [Tread Friction Grip]**.
+
+<DragDropPrompt
+  title="Sequence the Vehicle Stability Principles"
+  instruction="Order the blocks to construct a stable rover chassis specification prompt:"
+  pieces={[
+    "Rover peninjau permukaan White Ovals",
+    "direka bentuk dengan pusat graviti yang rendah,",
+    "disokong oleh luas tapak roda yang lebar,",
+    "serta tayar bercorak beralur untuk meningkatkan daya geseran dan cengkaman."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Superb! Combining a low center of gravity with deep tire treads ensures the rover resists toppling over steep icy slopes!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Friction Forces & Microbiology 🔮
+
+Fill in the blanks with the verified concepts of frictional opposition and beneficial biotechnology:
+
+<MagicWords
+  title="Complete Physical & Biological Principles"
+  sentence="Daya geseran bertindak menentang arah ___ objek, manakala bakteria penapaian seperti Lactobacillus berfaedah dalam penghasilan ___."
+  blanks={[
+    { hint: "🏎️ relative object motion (pergerakan / gerakan)", answers: ["pergerakan", "gerakan"] },
+    { hint: "🥛 fermented dairy delicacy (yogurt / dadih / keju)", answers: ["yogurt", "dadih", "keju"] }
+  ]}
+  successMessage="Awesome! Your understanding of opposing frictional forces and fermented foods conforms to Year 6 science requirements!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal an Unstable, Frictionless Death Trap 🩺
+
+Peromfu noticed a dangerous, unstable design: *"Bina kereta tayar licin tapak kecil tinggi macam tiang atas jalan berais."* Let's heal this into an engineering specification with low center of gravity, wide track stance, and aggressive tire treads!
+
+<PromptDoctor
+  title="Heal the Unstable Vehicle Directive"
+  brokenPrompt="Bina kereta tayar licin tapak kecil tinggi macam tiang atas jalan berais."
+  problems={[
+    { issue: "Dangerously High Center of Gravity", symptom: "A tall vehicle with a narrow wheelbase easily tips over.", fix: "Reka bentuk kenderaan penjelajahan dengan pusat graviti yang rendah dan luas tapak yang lebar" },
+    { issue: "Absence of Tire Friction & Traction", symptom: "Smooth tires on ice cause uncontrollable skidding.", fix: "Reka bentuk kenderaan dengan pusat graviti rendah dan pasangkan tayar bergetah bercorak beralur kasar" },
+    { issue: "Missing Comprehensive Physics Safeguards", symptom: "How is dynamic stability ensured across steep inclines?", fix: "Reka bentuk kenderaan ekspedisi Musytari dengan pusat graviti rendah, jarak tapak tayar yang lebar, dan bunga tayar bergetah tebal bercorak alur agresif untuk memaksimumkan daya geseran, memastikan kenderaan kekal stabil dan tidak terbalik di cerun licin." }
+  ]}
+  healedPrompt="Reka bentuk kenderaan ekspedisi Musytari dengan pusat graviti rendah, jarak tapak tayar yang lebar, dan bunga tayar bergetah tebal bercorak alur agresif untuk memaksimumkan daya geseran, memastikan kenderaan kekal stabil dan tidak terbalik di cerun licin."
+  successMessage="Outstanding! You reformed a hazardous contraption into a robust, terrain-taming expedition vehicle specification!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Jupiter Master Scientist! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, chief scientist! You have conquered the Year 6 Science challenge at the White Ovals of Jupiter by commanding AI with beneficial microbiology, frictional dynamics, and structural stability engineering!
+</Panel>
+
+<LevelComplete
+  levelSlug="10-6-sains-mikroorganisma-daya-geseran"
+  stars={3}
+  message="Congratulations! You mastered microbiology, friction, and stability on Jupiter!"
+/>
+</Section>

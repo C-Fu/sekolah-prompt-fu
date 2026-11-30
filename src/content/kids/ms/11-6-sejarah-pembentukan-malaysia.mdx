@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Arus Jet Khatulistiwa di Zuhal, Planet Sejarah! Saya Peromfu, juruarkib kedaulatan negara anda di Tahun 6. Hari ini kita meneroka arkib kenegaraan moden di stesen lingkaran Zuhal. Kita akan belajar merangka prompt sejarah berwibawa mengenai Kronologi Pembentukan Malaysia 1963, Suruhanjaya Cobbold, Prinsip Rukun Negara, dan Kemakmuran Integrasi Nasional!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Pembentukan sesebuah negara berdaulat memerlukan perundingan diplomatik yang teliti dan sokongan padu rakyat. Gagasan pembentukan Malaysia pada tahun 1963 menggabungkan Persekutuan Tanah Melayu, Sarawak, Sabah, dan Singapura (sebelum berpisah pada 1965). Jika kita menetapkan garis masa rasmi dan dokumen sejarah sahih, AI akan menghasilkan penceritaan sejarah kemerdekaan yang penuh patriotisme dan perpaduan kaum!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Kenal Pasti Tarikh Keramat Pembentukan Malaysia 📡
+
+Pada tarikh berapakah Persekutuan Malaysia secara rasminya diisytiharkan di Stadium Merdeka, Kuala Lumpur, serta di Padang Merdeka Kuching dan Kota Kinabalu?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Tarikh Bersejarah!"
+  instruction="Pilih tarikh keramat Hari Malaysia untuk melengkapkan arahan prompt sejarah:"
+  sentence="Gagasan Persekutuan Malaysia diisytiharkan secara rasmi dan gilang-gemilang pada tarikh ____."
+  options={["16 September 1963", "31 Ogos 1957", "1 Januari 1970", "13 Mei 1969"]}
+  correctAnswer="16 September 1963"
+  explanation="16 September 1963 ialah tarikh keramat Hari Malaysia di mana pengisytiharan rasmi pembentukan Malaysia dizahirkan!"
+  aiThinking="Tarikh '16 September 1963' mengarahkan saya menjana visual pengisytiharan bersejarah, bendera Jalur Gemilang, dan penyatuan rakyat Tanah Melayu, Sabah, dan Sarawak!"
+  successMessage="Tepat sekali! 16 September ialah mercu tanda penyatuan dan kedaulatan Malaysia!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Kronologi Pembentukan Malaysia 📝
+
+Mari kita susun rentetan peristiwa sejarah pembentukan Malaysia mengikut susunan: **[Cadangan Gagasan Malaysia] + [Tinjauan Suruhanjaya Cobbold] + [Perjanjian Malaysia di London] + [Pengisytiharan 16 September]**.
+
+<DragDropPrompt
+  title="Susun Garis Masa Pembentukan Malaysia"
+  instruction="Susun blok sejarah untuk membina prompt kronologi penubuhan Malaysia yang sahih:"
+  pieces={[
+    "Tunku Abdul Rahman mencadangkan gagasan pembentukan Malaysia pada tahun 1961,",
+    "disusuli tinjauan suara rakyat Sarawak dan Sabah oleh Suruhanjaya Cobbold pada 1962,",
+    "dimeterai menerusi Perjanjian Malaysia di London pada Julai 1963,",
+    "lalu diisytiharkan secara rasmi dan berdaulat pada 16 September 1963."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Kronologi pembentukan Malaysia anda tersusun padu mengikut catatan sejarah rasmi negara!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Tokoh & Dokumen Sejarah 🔮
+
+Lengkapkan tempat kosong dengan nama suruhanjaya penyiasat dan asas perpaduan negara:
+
+<MagicWords
+  title="Lengkapkan Dokumen & Lambang Negara"
+  sentence="Hasrat rakyat Sabah dan Sarawak ditinjau oleh Suruhanjaya ___, manakala perpaduan pelbagai kaum dipupuk melalui penghayatan prinsip ___."
+  blanks={[
+    { hint: "📋 suruhanjaya peninjau pendapat (Cobbold)", answers: ["Cobbold"] },
+    { hint: "🇲🇾 lima prinsip perpaduan kebangsaan (Rukun Negara)", answers: ["Rukun Negara", "rukun negara"] }
+  ]}
+  successMessage="Syabas! Pengetahuan sejarah kemerdekaan dan kenegaraan anda amat membanggakan!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Kekeliruan Tarikh Kemerdekaan 🩺
+
+Peromfu melihat arahan sejarah yang mengelirukan tarikh penting negara: *"Cerita pasal Malaysia merdeka sekali gus pada 31 Ogos 1957 tanpa Sabah Sarawak."* Mari kita rawat arahan ini dengan membezakan secara tepat antara Kemerdekaan Tanah Melayu (1957) dengan Pembentukan Malaysia (1963)!
+
+<PromptDoctor
+  title="Rawat Prompt Garis Masa Kenegaraan"
+  brokenPrompt="Cerita pasal Malaysia merdeka sekali gus pada 31 Ogos 1957 tanpa Sabah Sarawak."
+  problems={[
+    { issue: "Kekeliruan Tarikh Asas Negara", symptom: "Mencampurkan Hari Kebangsaan 1957 dengan Hari Malaysia 1963.", fix: "Jelaskan perbezaan antara Kemerdekaan Persekutuan Tanah Melayu pada 31 Ogos 1957 dengan Pembentukan Malaysia" },
+    { issue: "Ketiadaan Fakta Integrasi Wilayah", symptom: "Bagaimanakah penyertaan Sabah dan Sarawak dijelaskan secara sahih?", fix: "Jelaskan perbezaan antara Kemerdekaan 1957 dengan penyertaan bersejarah Sabah, Sarawak, dan Singapura dalam gagasan Malaysia" },
+    { issue: "Tiada Nilai Perpaduan Nasional", symptom: "Apakah iktibar kemakmuran dan perpaduan rakyat yang dirumuskan?", fix: "Jelaskan naratif sejarah kenegaraan dengan membezakan Kemerdekaan Persekutuan Tanah Melayu pada 31 Ogos 1957 daripada peristiwa bersejarah Pembentukan Malaysia pada 16 September 1963, huraikan peranan Suruhanjaya Cobbold dalam meninjau hasrat rakyat Sabah dan Sarawak, serta tegaskan kepentingan memelihara perpaduan kaum dan kedaulatan negara berlandaskan Rukun Negara." }
+  ]}
+  healedPrompt="Jelaskan naratif sejarah kenegaraan dengan membezakan Kemerdekaan Persekutuan Tanah Melayu pada 31 Ogos 1957 daripada peristiwa bersejarah Pembentukan Malaysia pada 16 September 1963, huraikan peranan Suruhanjaya Cobbold dalam meninjau hasrat rakyat Sabah dan Sarawak, serta tegaskan kepentingan memelihara perpaduan kaum dan kedaulatan negara berlandaskan Rukun Negara."
+  successMessage="Luar biasa! Arahan keliru berjaya dirawat menjadi karya esei kenegaraan yang sarat dengan fakta sejarah rasmi dan semangat patriotik tinggi!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Pejuang Sejarah Watan Zuhal! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah, patriot cemerlang! Anda telah menakluki cabaran Sejarah Tahun 6 di Arus Jet Khatulistiwa Zuhal dengan menguasai fakta Pembentukan Malaysia 1963, peranan tokoh perundingan, dan prinsip perpaduan Rukun Negara!
+</Panel>
+
+<LevelComplete
+  levelSlug="11-6-sejarah-pembentukan-malaysia"
+  stars={3}
+  message="Tahniah! Anda menguasai sejarah Pembentukan Malaysia di Zuhal!"
+/>
+</Section>

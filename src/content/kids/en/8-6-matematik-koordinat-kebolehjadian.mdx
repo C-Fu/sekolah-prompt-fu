@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the highlands of Ishtar Terra on Venus, the Mathematics World! I am Peromfu, your Year 6 numerical cartography mentor. Today, we map the towering volcanic massif of Maxwell Montes. We will master how to engineer spatial navigation prompts utilizing the Cartesian Plane, Coordinate Pairs (x, y), and Probability Theory!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? The Cartesian plane allows us to define any spatial coordinate with mathematical precision. Meanwhile, probability theory measures the likelihood of events—ranging from 'impossible', 'unlikely', 'equally likely', to 'likely' and 'certain'. When we specify Cartesian coordinates alongside calibrated probability values, the AI charts safe rover exploration paths around hazardous lava rift ravines!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Evaluate Event Probability 📡
+
+On the scorching 460-degree Celsius volcanic surface of Venus without liquid water, what is the mathematical probability that fresh liquid raindrops or frozen snow will fall onto the ground?
+
+<WordPredictor
+  title="Help Peromfu Determine Probability!"
+  instruction="Select the accurate mathematical probability term to complete the directive:"
+  sentence="Peristiwa turunan hujan salji air tulen di permukaan Zuhrah yang membara adalah peristiwa yang ____."
+  options={["mustahil", "pasti", "sama kemungkinan", "besar kemungkinan"]}
+  correctAnswer="mustahil"
+  explanation="'Mustahil' (impossible) represents an outcome that cannot occur under the verified laws of thermodynamics and physical science!"
+  aiThinking="The probability classification 'mustahil' directs me to eliminate water crystallization models from surface weather simulations!"
+  successMessage="Correct! Exact probability assessments eliminate false simulation artifacts!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Cartesian Navigation Prompt 📝
+
+Let's organize the rover movement directive in proper coordinate sequence: **[Origin Benchmark (0,0)] + [Horizontal x-Axis Step] + [Vertical y-Axis Step] + [Target Coordinate (x, y)]**.
+
+<DragDropPrompt
+  title="Sequence the Cartesian Coordinate Steps"
+  instruction="Order the blocks to construct an exact Cartesian navigation command:"
+  pieces={[
+    "Bermula dari stesen pangkalan di titik asalan (0,0),",
+    "gerakkan rover 4 unit secara mengufuk ke kanan pada paksi-x,",
+    "kemudian 6 unit secara mencancang ke atas pada paksi-y,",
+    "lalu tandakan koordinat stesen cuaca di titik (4, 6)."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Superb! Horizontal x-axis steps combined with vertical y-axis steps plot an unmistakable grid destination!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Cartesian & Likelihood Terms 🔮
+
+Fill in the blanks with the verified terms of Cartesian coordinates and 50-50 probability:
+
+<MagicWords
+  title="Complete Cartesian & Probability Concepts"
+  sentence="Titik pertemuan paksi mengufuk dan paksi mencancang ialah titik ___, manakala peristiwa melontar syiling mendapat gambar atau angka adalah ___."
+  blanks={[
+    { hint: "🎯 intersection point of axes (asalan / (0,0))", answers: ["asalan", "(0,0)", "0,0"] },
+    { hint: "🎲 50-50 equal likelihood (sama kemungkinan)", answers: ["sama kemungkinan", "sama rata"] }
+  ]}
+  successMessage="Awesome! Your grasp of the Cartesian plane and probability events meets Year 6 mathematics criteria!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Vague Directional Estimates 🩺
+
+Peromfu noticed careless spatial directions: *"Pergi jalan ke depan sikit pastu naik atas sampai jumpa batu mungkin ada mungkin takde."* Let's heal this into a precise Cartesian vector prompt with origin benchmarks and calibrated probability!
+
+<PromptDoctor
+  title="Heal the Unanchored Navigation Directive"
+  brokenPrompt="Pergi jalan ke depan sikit pastu naik atas sampai jumpa batu mungkin ada mungkin takde."
+  problems={[
+    { issue: "Unanchored Spatial Reference", symptom: "No origin benchmark or measurable coordinate axes.", fix: "Rancang laluan pemetaan bermula dari titik asalan (0,0) di satah Cartes" },
+    { issue: "Missing Coordinate Pair (x, y)", symptom: "How far horizontally and vertically should the rover travel?", fix: "Rancang laluan pemetaan dari titik asalan (0,0) bergerak 5 unit mengufuk dan 3 unit mencancang ke koordinat (5, 3)" },
+    { issue: "Vague Probability Guess", symptom: "How is sample discovery estimated mathematically?", fix: "Rancang laluan navigasi rover bermula dari titik asalan (0,0), bergerak 5 unit mengufuk di paksi-x dan 3 unit mencancang di paksi-y ke koordinat sasaran (5, 3), serta nilai kebolehjadian penemuan sampel mineral basalt sebagai 'besar kemungkinan' berdasarkan analisis geologi terdahulu." }
+  ]}
+  healedPrompt="Rancang laluan navigasi rover bermula dari titik asalan (0,0), bergerak 5 unit mengufuk di paksi-x dan 3 unit mencancang di paksi-y ke koordinat sasaran (5, 3), serta nilai kebolehjadian penemuan sampel mineral basalt sebagai 'besar kemungkinan' berdasarkan analisis geologi terdahulu."
+  successMessage="Brilliant transformation! You replaced casual estimates with an infallible Cartesian vector navigation algorithm!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Venus Cartesian Pioneer! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, cartographer! You have conquered the Year 6 Mathematics challenge at Ishtar Terra on Venus by commanding AI with the Cartesian plane, ordered coordinate pairs, and probability theory!
+</Panel>
+
+<LevelComplete
+  levelSlug="8-6-matematik-koordinat-kebolehjadian"
+  stars={3}
+  message="Congratulations! You mastered Cartesian coordinates and probability on Venus!"
+/>
+</Section>

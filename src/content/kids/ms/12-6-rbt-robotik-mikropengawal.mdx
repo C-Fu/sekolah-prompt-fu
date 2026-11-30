@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Lurah Aurora Kutub Selatan di Uranus, Planet Reka Bentuk dan Teknologi! Saya Peromfu, jurutera kanan robotik dan mikropengawal anda di Tahun 6. Hari ini kita melawat makmal mekatronik bercahaya aurora untuk menguji sistem automasi pintar. Kita akan belajar merangka prompt kejuruteraan melibatkan Papan Mikropengawal, Penderia Digital/Analog, dan Sistem Robotik Berautonomi!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Mikropengawal ialah "otak kecil" bagi setiap mesin pintar moden. Ia menerima isyarat input daripada penderia (seperti penderia cahaya LDR atau penderia jarak ultrasonik), memproses data mengikut atur cara logik, dan menghantar output kepada motor servo atau skrin paparan. Jika kita menetapkan pin input, syarat ambang penderia, dan gerak balas motor, AI dapat menjana kod mikropengawal yang berfungsi tanpa sebarang ralat sintaks!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Peranti Input Mikropengawal 📡
+
+Rover keselamatan Uranus perlu mengesan kepekatan cahaya aurora di kutub gelap secara automatik. Peranti input penderia manakah yang menukarkan keamatan cahaya kepada isyarat elektrik?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Penderia Input!"
+  instruction="Pilih peranti input mikropengawal yang tepat untuk melengkapkan arahan teknikal:"
+  sentence="Sistem robotik menggunakan peranti input ____ untuk mengesan keamatan cahaya dan menghantar data analog ke mikropengawal."
+  options={["penderia cahaya LDR", "motor servo", "pembesar suara", "diod pemancar cahaya"]}
+  correctAnswer="penderia cahaya LDR"
+  explanation="Penderia cahaya LDR (Light Dependent Resistor) ialah peranti input yang rintangannya berubah mengikut keamatan cahaya, membolehkan mikropengawal mengesan kecerahan!"
+  aiThinking="Penderia input 'LDR' mengarahkan saya menyusun atur cara pembacaan pin analog A0 untuk memproses keamatan cahaya!"
+  successMessage="Tepat sekali! Penderia cahaya membolehkan robot bertindak balas secara pintar terhadap perubahan persekitaran!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Logik Mikropengawal Automatik 📝
+
+Mari kita susun arahan sistem robotik pintar mengikut kitaran pemprosesan: **[Input Penderia] + [Pemproses Mikropengawal] + [Syarat Nilai Ambang] + [Output Penggerak Motor]**.
+
+<DragDropPrompt
+  title="Susun Logik Robotik Mikropengawal Uranus"
+  instruction="Susun blok algoritma mikropengawal untuk mengawal penggerak robot:"
+  pieces={[
+    "Penderia jarak ultrasonik membaca jarak halangan di hadapan rover,",
+    "papan mikropengawal memproses data input secara berterusan,",
+    "sekiranya jarak kurang daripada 15 sentimeter,",
+    "aktifkan motor servo untuk membelokkan roda ke kiri dan bunyikan amaran."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Kitaran input-proses-output mikropengawal anda tersusun kemas mengikut piawaian mekatronik Tahun 6!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Komponen Robotik & Mikropengawal 🔮
+
+Lengkapkan tempat kosong dengan komponen perkakasan mikropengawal yang betul:
+
+<MagicWords
+  title="Lengkapkan Istilah Robotik RBT"
+  sentence="Papan litar elektronik yang mengandungi CPU, memori, dan port input-output dikenali sebagai papan ___, manakala motor ___ membolehkan pergerakan sudut putaran berketepatan tinggi."
+  blanks={[
+    { hint: "🧠 otak pemproses sistem robotik (mikropengawal)", answers: ["mikropengawal", "pengawal mikro"] },
+    { hint: "⚙️ motor putaran sudut tepat (servo)", answers: ["servo", "motor servo"] }
+  ]}
+  successMessage="Syabas! Pengetahuan perkakasan robotik dan mikropengawal anda bertaraf jurutera cilik profesional!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Pengaturcaraan Tanpa Pin Input 🩺
+
+Peromfu melihat arahan robotik yang kabur: *"Bagi robot nampak dinding lepas tu elak sendiri jangan langgar."* Mari kita rawat arahan ini menjadi spesifikasi logik mikropengawal yang lengkap dengan nombor pin, ambang jarak, dan tindakan motor servo!
+
+<PromptDoctor
+  title="Rawat Prompt Sistem Robotik Uranus"
+  brokenPrompt="Bagi robot nampak dinding lepas tu elak sendiri jangan langgar."
+  problems={[
+    { issue: "Peranti Input & Pin Tidak Dinyatakan", symptom: "Mikropengawal tidak tahu penderia apa yang membaca halangan.", fix: "Tulis atur cara mikropengawal menggunakan penderia ultrasonik pada pin D2 dan D3" },
+    { issue: "Ketiadaan Syarat Nilai Ambang (Threshold)", symptom: "Berapakah jarak minimum untuk robot berhenti atau membelok?", fix: "Tulis atur cara mikropengawal: jika penderia ultrasonik membaca jarak kurang daripada 20cm, hentikan motor pendorongan" },
+    { issue: "Tiada Urutan Penggerak Output Lengkap", symptom: "Apakah tindakan motor servo dan petunjuk output yang berlaku?", fix: "Tulis atur cara mikropengawal untuk sistem robotik pengelak halangan; sambungkan penderia ultrasonik pada pin digital, jika jarak dinding kurang daripada 20 sentimeter, putarkan motor servo 90 darjah untuk mencari laluan lapang, paparkan amaran pada skrin OLED, dan gerakkan rover ke hadapan dengan selamat." }
+  ]}
+  healedPrompt="Tulis atur cara mikropengawal untuk sistem robotik pengelak halangan; sambungkan penderia ultrasonik pada pin digital, jika jarak dinding kurang daripada 20 sentimeter, putarkan motor servo 90 darjah untuk mencari laluan lapang, paparkan amaran pada skrin OLED, dan gerakkan rover ke hadapan dengan selamat."
+  successMessage="Luar biasa! Arahan kabur berjaya dirawat menjadi spesifikasi atur cara robotik mikropengawal yang lengkap, boleh diuji, dan bebas pepijat!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Mahaguru Robotik Uranus! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah, jurutera mekatronik terulung! Anda telah menakluki cabaran RBT Tahun 6 di Lurah Aurora Uranus dengan menguasai papan mikropengawal, integrasi penderia input-output, dan pengaturcaraan robotik pintar!
+</Panel>
+
+<LevelComplete
+  levelSlug="12-6-rbt-robotik-mikropengawal"
+  stars={3}
+  message="Tahniah! Anda menguasai mikropengawal dan sistem robotik di Uranus!"
+/>
+</Section>

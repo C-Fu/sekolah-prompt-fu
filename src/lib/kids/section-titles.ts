@@ -960,6 +960,511 @@ export const ALL_LESSON_SECTION_TITLES: Record<string, SectionTitleLookup> = {
       "Cabaran Unggul: Jaguh PSV Awan Sirus Pantas",
     ],
   },
+
+  // Year 4, 5, and 6 Planetary Missions (Plan 42, 43, 44)
+  "6-4-bm-ayat-majmuk-peribahasa": {
+    en: [
+      "Sentence Building",
+      "Proverb Explorer",
+      "AI Proverb Match",
+      "Conjunction Master",
+      "Story Weaving",
+      "Compound Proverb Challenge",
+      "Language Badge"
+    ],
+    ms: [
+      "Bina Ayat",
+      "Peneroka Peribahasa",
+      "Padanan AI",
+      "Juara Kata Hubung",
+      "Anyaman Cerita",
+      "Cabaran Peribahasa",
+      "Lencana Bahasa"
+    ]
+  },
+
+  "7-4-english-past-continuous-adverbs": {
+    en: [
+      "Time Travelers",
+      "Grammar Detective",
+      "Action & Manner",
+      "Story Continuation",
+      "AI Interruption Test",
+      "Adverb Adventure",
+      "Past Master Badge"
+    ],
+    ms: [
+      "Pengembara Masa",
+      "Detektif Tatabahasa",
+      "Tindakan & Gaya",
+      "Sambungan Cerita",
+      "Ujian AI Gangguan",
+      "Kembara Adverba",
+      "Lencana Penguasaan Masa"
+    ]
+  },
+
+  "8-4-matematik-pecahan-perpuluhan": {
+    en: [
+      "Fraction World",
+      "Decimal Bridge",
+      "Market Math AI",
+      "Fraction Calculation",
+      "Word Problem Lab",
+      "Chef Fraction Puzzle",
+      "Math Galaxy Badge"
+    ],
+    ms: [
+      "Dunia Pecahan",
+      "Jambatan Perpuluhan",
+      "Matematik Pasar AI",
+      "Pengiraan Pecahan",
+      "Makmal Masalah Kata",
+      "Teka-teki Pecahan Chef",
+      "Lencana Galaksi Matematik"
+    ]
+  },
+
+  "9-4-moral-tanggungjawab-komuniti": {
+    en: [
+      "Community First",
+      "Gotong-Royong Plan",
+      "Civic Dilemma AI",
+      "Neighbourhood Harmony",
+      "Roleplay Decision",
+      "Community Blueprint",
+      "Good Citizen Badge"
+    ],
+    ms: [
+      "Utamakan Komuniti",
+      "Pelan Gotong-Royong",
+      "Dilema Sivik AI",
+      "Keharmonian Kejiranan",
+      "Keputusan Lakonan",
+      "Rangka Tindakan Komuniti",
+      "Lencana Warga Prihatin"
+    ]
+  },
+
+  "10-4-sains-sifat-bahan-fotosintesis": {
+    en: [
+      "Plant Kitchen",
+      "Material Lab",
+      "Solar Synthesis AI",
+      "Scientific Properties",
+      "Experiment Prompting",
+      "Ecosystem Balance",
+      "Young Scientist Badge"
+    ],
+    ms: [
+      "Dapur Tumbuhan",
+      "Makmal Bahan",
+      "Sintesis Suria AI",
+      "Sifat Saintifik",
+      "Eksperimen Prompt",
+      "Keseimbangan Ekosistem",
+      "Lencana Saintis Muda"
+    ]
+  },
+
+  "11-4-sejarah-prasejarah-kerajaan-awal": {
+    en: [
+      "Prehistoric Caves",
+      "Maritime Kingdom",
+      "Archaeologist AI",
+      "Ancient Trade Hub",
+      "Historical Chronicle",
+      "Kingdom Reconstruction",
+      "Historian Badge"
+    ],
+    ms: [
+      "Gua Prasejarah",
+      "Kerajaan Maritim",
+      "Ahli Arkeologi AI",
+      "Pusat Perdagangan Kuno",
+      "Kronikel Sejarah",
+      "Rekonstruksi Kerajaan",
+      "Lencana Ahli Sejarah"
+    ]
+  },
+
+  "12-4-rbt-pengaturcaraan-asas-scratch": {
+    en: [
+      "Code Logic",
+      "Loop & Condition",
+      "Algorithm Architect",
+      "Bug Hunter AI",
+      "Interactive Story",
+      "Game Builder Logic",
+      "Junior Coder Badge"
+    ],
+    ms: [
+      "Logik Kod",
+      "Gelung & Syarat",
+      "Arkitek Algoritma",
+      "Pemburu Pepijat AI",
+      "Cerita Interaktif",
+      "Logik Pembina Permainan",
+      "Lencana Pengaturcara Muda"
+    ]
+  },
+
+  "13-4-psv-kolaj-cetakan": {
+    en: [
+      "Texture & Paper",
+      "Printmaking Studio",
+      "Digital Print AI",
+      "Mixed Media Fusion",
+      "Composition Harmony",
+      "Gallery Exhibition",
+      "Master Artisan Badge"
+    ],
+    ms: [
+      "Tekstur & Kertas",
+      "Studio Cetakan",
+      "Cetakan Digital AI",
+      "Gabungan Media Campuran",
+      "Harmoni Komposisi",
+      "Pameran Galeri",
+      "Lencana Seniman Mahir"
+    ]
+  },
+
+  "6-5-bm-penulisan-karangan-wacana": {
+    en: [
+      "Essay Blueprint",
+      "Discourse Connectors",
+      "Idea Expansion AI",
+      "Paragraph Architecture",
+      "Stylistic Polish",
+      "Master Essayist",
+      "Author Laureate Badge"
+    ],
+    ms: [
+      "Rangka Karangan",
+      "Penanda Wacana",
+      "Pengembangan Idea AI",
+      "Arkitektur Perenggan",
+      "Kekemasan Gaya",
+      "Penulis Unggul",
+      "Lencana Penulis Tersohor"
+    ]
+  },
+
+  "7-5-english-conditionals-persuasion": {
+    en: [
+      "What-If Worlds",
+      "Persuasive Speeches",
+      "Debate sparring AI",
+      "Rhetorical Power",
+      "Counter-argument Lab",
+      "Persuasion Arena",
+      "Orator Crown Badge"
+    ],
+    ms: [
+      "Dunia Andaian",
+      "Pidato Pujukan",
+      "Latihan Bahas AI",
+      "Kekuatan Retorik",
+      "Makmal Hujah Balas",
+      "Arena Pujukan",
+      "Lencana Mahkota Pemidato"
+    ]
+  },
+
+  "8-5-matematik-peratus-nisbah": {
+    en: [
+      "Percentage Spark",
+      "Ratio Dynamics",
+      "Store Discount AI",
+      "Financial Reasoning",
+      "Multi-step Challenge",
+      "Proportional Mastery",
+      "Math Pioneer Badge"
+    ],
+    ms: [
+      "Pencetus Peratus",
+      "Dinamik Nisbah",
+      "Diskaun Kedai AI",
+      "Penaakulan Kewangan",
+      "Cabaran Pelbagai Langkah",
+      "Penguasaan Perkadaran",
+      "Lencana Peneroka Matematik"
+    ]
+  },
+
+  "9-5-moral-keadilan-keberanian": {
+    en: [
+      "Justice Pillars",
+      "Courageous Voices",
+      "Fair Play AI",
+      "Standing for Truth",
+      "Ethical Dilemmas",
+      "Guardian Champion",
+      "Integrity Shield Badge"
+    ],
+    ms: [
+      "Tonggak Keadilan",
+      "Suara Keberanian",
+      "Permainan Adil AI",
+      "Mempertahankan Kebenaran",
+      "Dilema Etika",
+      "Wira Pembela",
+      "Lencana Perisai Integriti"
+    ]
+  },
+
+  "10-5-sains-tenaga-sistem-suria": {
+    en: [
+      "Energy Forms",
+      "Solar Mechanics",
+      "Energy Auditor AI",
+      "Planetary Orbits",
+      "Renewable Revolution",
+      "Cosmic System Test",
+      "Solar Physicist Badge"
+    ],
+    ms: [
+      "Bentuk Tenaga",
+      "Mekanik Suria",
+      "Juruaudit Tenaga AI",
+      "Orbit Planet",
+      "Revolusi Boleh Baharu",
+      "Ujian Sistem Kosmik",
+      "Lencana Ahli Fizik Suria"
+    ]
+  },
+
+  "11-5-sejarah-tokoh-terbilang-kedaulatan": {
+    en: [
+      "Distinguished Leaders",
+      "Sovereignty Defense",
+      "Statesman AI",
+      "National Heritage",
+      "Constitutional Path",
+      "Sovereignty Chronicle",
+      "National Pride Badge"
+    ],
+    ms: [
+      "Tokoh Terbilang",
+      "Pertahanan Kedaulatan",
+      "Negarawan AI",
+      "Warisan Negara",
+      "Laluan Perlembagaan",
+      "Kronikel Kedaulatan",
+      "Lencana Kebanggaan Negara"
+    ]
+  },
+
+  "12-5-rbt-reka-bentuk-elektrik-akuaponik": {
+    en: [
+      "Circuits & Loads",
+      "Aquaponics Ecosystem",
+      "Smart Eco-system AI",
+      "Sensors & Actuators",
+      "Sustainable Model",
+      "Eco-engineering Lab",
+      "Green Tech Badge"
+    ],
+    ms: [
+      "Litar & Beban",
+      "Ekosistem Akuaponik",
+      "Sistem Eko Pintar AI",
+      "Penderia & Penggerak",
+      "Model Mampan",
+      "Makmal Eko-Kejuruteraan",
+      "Lencana Teknologi Hijau"
+    ]
+  },
+
+  "13-5-psv-catan-mobail": {
+    en: [
+      "Color Perspective",
+      "Kinetic Mobile",
+      "Aesthetic Curator AI",
+      "Balance & Motion",
+      "3D Kinetic Display",
+      "Art Gala Exhibition",
+      "Virtuoso Artist Badge"
+    ],
+    ms: [
+      "Perspektif Warna",
+      "Mobail Kinetik",
+      "Kurator Estetik AI",
+      "Keseimbangan & Pergerakan",
+      "Paparan Kinetik 3D",
+      "Pameran Seni Perdana",
+      "Lencana Seniman Virtuoso"
+    ]
+  },
+
+  "6-6-bm-bahasa-kiasan-tatabahasa": {
+    en: [
+      "Figurative Master",
+      "Critique & Syntax",
+      "Idiom Weaver AI",
+      "Precision Grammar",
+      "Literary Discourse",
+      "Mastery Showcase",
+      "Grand Laureate Badge"
+    ],
+    ms: [
+      "Pakar Bahasa Kiasan",
+      "Kritikan & Sintaksis",
+      "Penenun Kiasan AI",
+      "Tatabahasa Jitu",
+      "Wacana Sastera",
+      "Pameran Penguasaan",
+      "Lencana Sasterawan Agung"
+    ]
+  },
+
+  "7-6-english-idiomatic-critical-analysis": {
+    en: [
+      "Idiom Decoders",
+      "Critical Analysis",
+      "Editorial AI",
+      "Nuance & Voice",
+      "Argument Defense",
+      "Synthesis Summit",
+      "Global Communicator Badge"
+    ],
+    ms: [
+      "Penafsir Simpulan Bahasa",
+      "Analisis Kritis",
+      "Editorial AI",
+      "Nuansa & Nada",
+      "Pertahanan Hujah",
+      "Sidang Kemuncak Sintesis",
+      "Lencana Komunikator Global"
+    ]
+  },
+
+  "8-6-matematik-koordinat-kebolehjadian": {
+    en: [
+      "Cartesian Grid",
+      "Probability Lab",
+      "Data Predictor AI",
+      "Geometric Coordinates",
+      "Strategic Likelihood",
+      "Capstone Navigator",
+      "Master Mathematician Badge"
+    ],
+    ms: [
+      "Grid Cartes",
+      "Makmal Kebolehjadian",
+      "Peramal Data AI",
+      "Koordinat Geometrik",
+      "Kemungkinan Strategik",
+      "Pengemudi Puncak",
+      "Lencana Pakar Matematik"
+    ]
+  },
+
+  "9-6-moral-integriti-global": {
+    en: [
+      "Global Integrity",
+      "Humanitarian Action",
+      "Universal Ethics AI",
+      "Peace & Tolerance",
+      "Global Dilemma Summit",
+      "Ambassador of Good",
+      "World Harmony Medal"
+    ],
+    ms: [
+      "Integriti Global",
+      "Tindakan Kemanusiaan",
+      "Etika Sejagat AI",
+      "Kedamaian & Toleransi",
+      "Sidang Kemuncak Dilema",
+      "Duta Kebajikan",
+      "Pingat Keharmonian Dunia"
+    ]
+  },
+
+  "10-6-sains-mikroorganisma-daya-geseran": {
+    en: [
+      "Microscopic World",
+      "Friction Dynamics",
+      "Microbe Investigator AI",
+      "Forces in Motion",
+      "Experimental Rigor",
+      "Scientific Breakthrough",
+      "Chief Scientist Badge"
+    ],
+    ms: [
+      "Dunia Mikroskopik",
+      "Dinamik Geseran",
+      "Penyelidik Mikrob AI",
+      "Daya dalam Pergerakan",
+      "Ketelitian Eksperimen",
+      "Pencapaian Saintifik",
+      "Lencana Ketua Saintis"
+    ]
+  },
+
+  "11-6-sejarah-pembentukan-malaysia": {
+    en: [
+      "Birth of Malaysia",
+      "Cobbold Commission",
+      "Historical Architect AI",
+      "Territorial Unity",
+      "National Sovereignty",
+      "Nation-Building Epic",
+      "Patriot Laureate Badge"
+    ],
+    ms: [
+      "Kelahiran Malaysia",
+      "Suruhanjaya Cobbold",
+      "Arkitek Sejarah AI",
+      "Perpaduan Wilayah",
+      "Kedaulatan Negara",
+      "Epik Pembinaan Negara",
+      "Lencana Tokoh Patriot"
+    ]
+  },
+
+  "12-6-rbt-robotik-mikropengawal": {
+    en: [
+      "Microcontroller Core",
+      "Robotic Sensors",
+      "Automation Engine AI",
+      "Logic & Actuation",
+      "Autonomous System",
+      "Robotics Showcase",
+      "Lead Roboticist Badge"
+    ],
+    ms: [
+      "Teras Mikropengawal",
+      "Penderia Robotik",
+      "Enjin Automasi AI",
+      "Logik & Penggerak",
+      "Sistem Autonomi",
+      "Pameran Robotik",
+      "Lencana Ketua Robotik"
+    ]
+  },
+
+  "13-6-psv-arca-stabil-seni-digital": {
+    en: [
+      "Stabile Sculpture",
+      "Digital Artistry",
+      "3D Virtual Gallery AI",
+      "Form & Dimension",
+      "Curated Installation",
+      "Grand Exhibition",
+      "Master Sculptor Medal"
+    ],
+    ms: [
+      "Arca Stabil",
+      "Seni Digital",
+      "Galeri Maya 3D AI",
+      "Bentuk & Dimensi",
+      "Pemasangan Kurator",
+      "Pameran Gemilang",
+      "Pingat Pengukir Agung"
+    ]
+  }
 };
 
 // Backwards-compatibility alias for Plan 06 consumer

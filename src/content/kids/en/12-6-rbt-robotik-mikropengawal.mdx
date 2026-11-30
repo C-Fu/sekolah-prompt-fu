@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the South Pole Aurora Trench on Uranus, the Design & Technology (RBT) World! I am Peromfu, your Year 6 lead robotics and mechatronics mentor. Today, we visit an automated engineering facility illuminated by shimmering polar auroras. We will learn how to engineer embedded software prompts specifying Microcontroller Boards, Digital/Analog Sensors, and Autonomous Robotic Systems!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? A microcontroller functions as the miniature "brain" inside every autonomous robot. It samples incoming signals from sensors (like LDR light sensors or ultrasonic ping sensors), processes control logic line-by-line, and drives actuators like servo motors or OLED displays. When we specify exact input pins, sensor thresholds, and servo actuation angles, the AI writes working embedded code with zero syntax faults!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose the Sensory Input Component 📡
+
+Our Uranian polar security rover must automatically measure ambient aurora brightness in the dark terrain. Which input device converts light intensity into an electrical voltage signal?
+
+<WordPredictor
+  title="Help Peromfu Choose the Input Sensor!"
+  instruction="Select the accurate input transducer to complete the technical directive:"
+  sentence="Sistem robotik menggunakan peranti input ____ untuk mengesan keamatan cahaya dan menghantar data analog ke mikropengawal."
+  options={["penderia cahaya LDR", "motor servo", "pembesar suara", "diod pemancar cahaya"]}
+  correctAnswer="penderia cahaya LDR"
+  explanation="The LDR (Light Dependent Resistor) is an analog input sensor whose resistance changes inversely with light intensity, enabling the microcontroller to detect brightness levels!"
+  aiThinking="The sensor 'penderia cahaya LDR' directs me to configure analog pin A0 sampling routines for dynamic ambient lighting detection!"
+  successMessage="Correct! Light sensors empower autonomous robots to react adaptively to their environment!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build an Automated Microcontroller Control Loop 📝
+
+Let's organize the embedded control cycle in proper mechatronic sequence: **[Sensor Input Reading] + [Microcontroller CPU Logic] + [Threshold Condition] + [Actuator Motor Response]**.
+
+<DragDropPrompt
+  title="Sequence the Microcontroller Logic Loop"
+  instruction="Order the blocks to construct a responsive embedded robotics algorithm:"
+  pieces={[
+    "Penderia jarak ultrasonik membaca jarak halangan di hadapan rover,",
+    "papan mikropengawal memproses data input secara berterusan,",
+    "sekiranya jarak kurang daripada 15 sentimeter,",
+    "aktifkan motor servo untuk membelokkan roda ke kiri dan bunyikan amaran."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Superb! Your input-process-output control sequence strictly follows industrial mechatronics standards!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Robotics & Actuator Terminology 🔮
+
+Fill in the blanks with the verified terminology of microcontrollers and precision motion motors:
+
+<MagicWords
+  title="Complete Embedded Hardware Concepts"
+  sentence="Papan litar elektronik yang mengandungi CPU, memori, dan port input-output dikenali sebagai papan ___, manakala motor ___ membolehkan pergerakan sudut putaran berketepatan tinggi."
+  blanks={[
+    { hint: "🧠 integrated computing controller (mikropengawal)", answers: ["mikropengawal", "pengawal mikro"] },
+    { hint: "⚙️ angular precision actuator (servo / motor servo)", answers: ["servo", "motor servo"] }
+  ]}
+  successMessage="Awesome! Your embedded hardware vocabulary matches Year 6 RBT syllabus benchmarks!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Vague Unpinned Code Requests 🩺
+
+Peromfu noticed an ambiguous instruction: *"Bagi robot nampak dinding lepas tu elak sendiri jangan langgar."* Let's heal this into an embedded microcontroller specification specifying digital pin assignments, ultrasonic distance thresholds, and servo steering angles!
+
+<PromptDoctor
+  title="Heal the Undefined Robotics Directive"
+  brokenPrompt="Bagi robot nampak dinding lepas tu elak sendiri jangan langgar."
+  problems={[
+    { issue: "Unspecified Input Hardware & Pins", symptom: "The microcontroller has no pin definitions or sensor assignments.", fix: "Tulis atur cara mikropengawal menggunakan penderia ultrasonik pada pin D2 dan D3" },
+    { issue: "Missing Distance Thresholds", symptom: "At what distance should the rover halt or adjust course?", fix: "Tulis atur cara mikropengawal: jika penderia ultrasonik membaca jarak kurang daripada 20cm, hentikan motor pendorongan" },
+    { issue: "Incomplete Actuation Sequence", symptom: "What explicit servo steering and display feedback occur?", fix: "Tulis atur cara mikropengawal untuk sistem robotik pengelak halangan; sambungkan penderia ultrasonik pada pin digital, jika jarak dinding kurang daripada 20 sentimeter, putarkan motor servo 90 darjah untuk mencari laluan lapang, paparkan amaran pada skrin OLED, dan gerakkan rover ke hadapan dengan selamat." }
+  ]}
+  healedPrompt="Tulis atur cara mikropengawal untuk sistem robotik pengelak halangan; sambungkan penderia ultrasonik pada pin digital, jika jarak dinding kurang daripada 20 sentimeter, putarkan motor servo 90 darjah untuk mencari laluan lapang, paparkan amaran pada skrin OLED, dan gerakkan rover ke hadapan dengan selamat."
+  successMessage="Outstanding! You upgraded casual words into a production-ready embedded robotics program specification with complete pinouts and logic triggers!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Uranus Robotics Virtuoso! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, chief mechatronics engineer! You have conquered the Year 6 RBT challenge in the Aurora Trench of Uranus by commanding AI with microcontroller boards, sensory integration, and autonomous robotics logic!
+</Panel>
+
+<LevelComplete
+  levelSlug="12-6-rbt-robotik-mikropengawal"
+  stars={3}
+  message="Congratulations! You mastered microcontrollers and robotics on Uranus!"
+/>
+</Section>

@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Kawasan Lekukan Bujur Putih di Musytari, Planet Sains! Saya Peromfu, saintis kanan mikrobiologi dan fizik anda di Tahun 6. Hari ini kita melawat makmal biosains terapung yang meneliti peranan Mikroorganisma Berfaedah (yis, bakteria penapaian), Daya Geseran, dan Kestabilan Objek!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Sains memerlukan pemahaman yang mendalam tentang daya yang bertindak pada objek serta proses hidup mikroorganisma. Daya geseran menentang arah pergerakan objek dan menghasilkan cengkaman tayar rover pada laluan licin, manakala mikroorganisma berfaedah seperti yis bernafas menghasilkan gas karbon dioksida untuk mengembangkan doh makanan angkasa. Jika kita menetapkan pemboleh ubah sains ini, AI dapat merancang kenderaan dan bioteknologi yang sangat stabil!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Kenal Pasti Fungsi Mikroorganisma Berfaedah 📡
+
+Makmal biosains Musytari sedang membiakkan mikroorganisma untuk menghasilkan bekalan roti angkasa. Mikroorganisma manakah yang berfaedah dalam proses penapaian dan pembuatan roti?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Mikroorganisma Berfaedah!"
+  instruction="Pilih mikroorganisma berfaedah yang betul untuk melengkapkan arahan sains:"
+  sentence="Proses penapaian doh makanan kru angkasa menggunakan mikroorganisma jenis ____ yang membebaskan gas karbon dioksida."
+  options={["yis", "virus selesema", "bakteria reput", "kulat beracun"]}
+  correctAnswer="yis"
+  explanation="Yis ialah sejenis mikroorganisma berfaedah (fungi unisel) yang bernafas dan menapai gula, menghasilkan gas karbon dioksida yang mengembangkan doh roti!"
+  aiThinking="Mikroorganisma 'yis' mengarahkan saya mensimulasikan proses biokimia respirasi anaerobik yang menghasilkan buih gas karbon dioksida!"
+  successMessage="Tepat sekali! Yis membekalkan makanan berkhasiat untuk kru angkasa lepas!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Kestabilan & Daya Geseran 📝
+
+Mari kita susun arahan kejuruteraan kestabilan rover mengikut prinsip fizik sains: **[Reka Bentuk Kenderaan] + [Pusat Graviti Rendah] + [Luas Tapak Lebar] + [Kesan Daya Geseran Tayar]**.
+
+<DragDropPrompt
+  title="Susun Prinsip Kestabilan Rover Musytari"
+  instruction="Susun blok sains untuk membina prompt reka bentuk kenderaan yang stabil:"
+  pieces={[
+    "Rover peninjau permukaan White Ovals",
+    "direka bentuk dengan pusat graviti yang rendah,",
+    "disokong oleh luas tapak roda yang lebar,",
+    "serta tayar bercorak beralur untuk meningkatkan daya geseran dan cengkaman."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Gabungan pusat graviti rendah, luas tapak, dan daya geseran menghasilkan kenderaan yang tidak mudah tumbang!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Daya Geseran & Mikroorganisma 🔮
+
+Lengkapkan tempat kosong dengan konsep daya dan mikroorganisma yang betul:
+
+<MagicWords
+  title="Lengkapkan Konsep Fizik & Biologi"
+  sentence="Daya geseran bertindak menentang arah ___ objek, manakala bakteria penapaian seperti Lactobacillus berfaedah dalam penghasilan ___."
+  blanks={[
+    { hint: "🏎️ pergerakan objek (pergerakan / gerakan)", answers: ["pergerakan", "gerakan"] },
+    { hint: "🥛 produk tenusu berkhasiat (yogurt / dadih / keju)", answers: ["yogurt", "dadih", "keju"] }
+  ]}
+  successMessage="Syabas! Pengetahuan mikroorganisma dan daya geseran anda menepati sukatan Sains Tahun 6!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Reka Bentuk Tidak Stabil 🩺
+
+Peromfu melihat arahan reka bentuk yang berbahaya: *"Bina kereta tayar licin tapak kecil tinggi macam tiang atas jalan berais."* Mari kita rawat arahan ini dengan prinsip fizik kestabilan objek, alur tayar geseran tinggi, dan kawalan keselamatan!
+
+<PromptDoctor
+  title="Rawat Prompt Kestabilan Kenderaan Sains"
+  brokenPrompt="Bina kereta tayar licin tapak kecil tinggi macam tiang atas jalan berais."
+  problems={[
+    { issue: "Pusat Graviti Terlalu Tinggi & Bahaya Tumbang", symptom: "Kenderaan tinggi dengan tapak sempit sangat tidak stabil.", fix: "Reka bentuk kenderaan penjelajahan dengan pusat graviti yang rendah dan luas tapak yang lebar" },
+    { issue: "Ketiadaan Daya Geseran (Bahaya Tergelincir)", symptom: "Tayar licin di atas ais tidak mempunyai cengkaman geseran.", fix: "Reka bentuk kenderaan dengan pusat graviti rendah dan pasangkan tayar bergetah bercorak beralur kasar" },
+    { issue: "Tiada Integrasi Ujian Keselamatan Fizik", symptom: "Bagaimanakah kestabilan disahkan di laluan curam?", fix: "Reka bentuk kenderaan ekspedisi Musytari dengan pusat graviti rendah, jarak tapak tayar yang lebar, dan bunga tayar bergetah tebal bercorak alur agresif untuk memaksimumkan daya geseran, memastikan kenderaan kekal stabil dan tidak terbalik di cerun licin." }
+  ]}
+  healedPrompt="Reka bentuk kenderaan ekspedisi Musytari dengan pusat graviti rendah, jarak tapak tayar yang lebar, dan bunga tayar bergetah tebal bercorak alur agresif untuk memaksimumkan daya geseran, memastikan kenderaan kekal stabil dan tidak terbalik di cerun licin."
+  successMessage="Luar biasa! Arahan bahaya berjaya dirawat menjadi spesifikasi kejuruteraan fizik kestabilan dan keselamatan pengangkutan yang sangat mantap!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Saintis Agung Musytari! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah, saintis terulung! Anda telah menakluki cabaran Sains Tahun 6 di Dataran White Ovals Musytari dengan menguasai peranan mikroorganisma berfaedah, daya geseran fizik, dan prinsip kestabilan kejuruteraan!
+</Panel>
+
+<LevelComplete
+  levelSlug="10-6-sains-mikroorganisma-daya-geseran"
+  stars={3}
+  message="Tahniah! Anda menguasai mikroorganisma, daya geseran dan kestabilan di Musytari!"
+/>
+</Section>

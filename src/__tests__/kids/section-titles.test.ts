@@ -7,7 +7,7 @@ import {
   getAllSectionTitles,
 } from "@/lib/kids/section-titles";
 
-const ALL_43_LESSON_SLUGS = [
+const ALL_67_LESSON_SLUGS = [
   // World 1
   "1-1-meet-peromfu",
   "1-2-first-words",
@@ -58,6 +58,30 @@ const ALL_43_LESSON_SLUGS = [
   "13-1-psv-warna-imaginasi",
   "13-2-psv-warna-sekunder-jalinan",
   "13-3-psv-media-campuran-corak",
+  "6-4-bm-ayat-majmuk-peribahasa",
+  "7-4-english-past-continuous-adverbs",
+  "8-4-matematik-pecahan-perpuluhan",
+  "9-4-moral-tanggungjawab-komuniti",
+  "10-4-sains-sifat-bahan-fotosintesis",
+  "11-4-sejarah-prasejarah-kerajaan-awal",
+  "12-4-rbt-pengaturcaraan-asas-scratch",
+  "13-4-psv-kolaj-cetakan",
+  "6-5-bm-penulisan-karangan-wacana",
+  "7-5-english-conditionals-persuasion",
+  "8-5-matematik-peratus-nisbah",
+  "9-5-moral-keadilan-keberanian",
+  "10-5-sains-tenaga-sistem-suria",
+  "11-5-sejarah-tokoh-terbilang-kedaulatan",
+  "12-5-rbt-reka-bentuk-elektrik-akuaponik",
+  "13-5-psv-catan-mobail",
+  "6-6-bm-bahasa-kiasan-tatabahasa",
+  "7-6-english-idiomatic-critical-analysis",
+  "8-6-matematik-koordinat-kebolehjadian",
+  "9-6-moral-integriti-global",
+  "10-6-sains-mikroorganisma-daya-geseran",
+  "11-6-sejarah-pembentukan-malaysia",
+  "12-6-rbt-robotik-mikropengawal",
+  "13-6-psv-arca-stabil-seni-digital",
 ];
 
 function countMdxSections(locale: "en" | "ms", slug: string): number {
@@ -68,15 +92,15 @@ function countMdxSections(locale: "en" | "ms", slug: string): number {
 }
 
 describe("Complete Lesson Section Titles Registry (Plan 14-08, 28-02, 33-01 & 38-01)", () => {
-  it("covers all 43 registered lesson slugs across Earth and Planetary missions", () => {
-    expect(ALL_43_LESSON_SLUGS).toHaveLength(43);
-    for (const slug of ALL_43_LESSON_SLUGS) {
+  it("covers all 67 registered lesson slugs across Earth and Planetary missions", () => {
+    expect(ALL_67_LESSON_SLUGS).toHaveLength(67);
+    for (const slug of ALL_67_LESSON_SLUGS) {
       expect(ALL_LESSON_SECTION_TITLES[slug]).toBeDefined();
     }
   });
 
-  it("matches MDX section count exactly for both EN and MS in all 43 lessons", () => {
-    for (const slug of ALL_43_LESSON_SLUGS) {
+  it("matches MDX section count exactly for both EN and MS in all 67 lessons", () => {
+    for (const slug of ALL_67_LESSON_SLUGS) {
       const enMdxCount = countMdxSections("en", slug);
       const msMdxCount = countMdxSections("ms", slug);
 

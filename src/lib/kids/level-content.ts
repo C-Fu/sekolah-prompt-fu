@@ -166,6 +166,14 @@ const L_en__10_5_sains_tenaga_sistem_suria = () => import("@/content/kids/en/10-
 const L_en__11_5_sejarah_tokoh_terbilang_kedaulatan = () => import("@/content/kids/en/11-5-sejarah-tokoh-terbilang-kedaulatan.mdx");
 const L_en__12_5_rbt_reka_bentuk_elektrik_akuaponik = () => import("@/content/kids/en/12-5-rbt-reka-bentuk-elektrik-akuaponik.mdx");
 const L_en__13_5_psv_catan_mobail = () => import("@/content/kids/en/13-5-psv-catan-mobail.mdx");
+const L_en__6_6_bm_bahasa_kiasan_tatabahasa = () => import("@/content/kids/en/6-6-bm-bahasa-kiasan-tatabahasa.mdx");
+const L_en__7_6_english_idiomatic_critical_analysis = () => import("@/content/kids/en/7-6-english-idiomatic-critical-analysis.mdx");
+const L_en__8_6_matematik_koordinat_kebolehjadian = () => import("@/content/kids/en/8-6-matematik-koordinat-kebolehjadian.mdx");
+const L_en__9_6_moral_integriti_global = () => import("@/content/kids/en/9-6-moral-integriti-global.mdx");
+const L_en__10_6_sains_mikroorganisma_daya_geseran = () => import("@/content/kids/en/10-6-sains-mikroorganisma-daya-geseran.mdx");
+const L_en__11_6_sejarah_pembentukan_malaysia = () => import("@/content/kids/en/11-6-sejarah-pembentukan-malaysia.mdx");
+const L_en__12_6_rbt_robotik_mikropengawal = () => import("@/content/kids/en/12-6-rbt-robotik-mikropengawal.mdx");
+const L_en__13_6_psv_arca_stabil_seni_digital = () => import("@/content/kids/en/13-6-psv-arca-stabil-seni-digital.mdx");
 const L_es__1_1_meet_peromfu = () => import("@/content/kids/es/1-1-meet-peromfu.mdx");
 const L_es__1_2_first_words = () => import("@/content/kids/es/1-2-first-words.mdx");
 const L_es__1_3_being_clear = () => import("@/content/kids/es/1-3-being-clear.mdx");
@@ -434,6 +442,14 @@ const L_ms__10_5_sains_tenaga_sistem_suria = () => import("@/content/kids/ms/10-
 const L_ms__11_5_sejarah_tokoh_terbilang_kedaulatan = () => import("@/content/kids/ms/11-5-sejarah-tokoh-terbilang-kedaulatan.mdx");
 const L_ms__12_5_rbt_reka_bentuk_elektrik_akuaponik = () => import("@/content/kids/ms/12-5-rbt-reka-bentuk-elektrik-akuaponik.mdx");
 const L_ms__13_5_psv_catan_mobail = () => import("@/content/kids/ms/13-5-psv-catan-mobail.mdx");
+const L_ms__6_6_bm_bahasa_kiasan_tatabahasa = () => import("@/content/kids/ms/6-6-bm-bahasa-kiasan-tatabahasa.mdx");
+const L_ms__7_6_english_idiomatic_critical_analysis = () => import("@/content/kids/ms/7-6-english-idiomatic-critical-analysis.mdx");
+const L_ms__8_6_matematik_koordinat_kebolehjadian = () => import("@/content/kids/ms/8-6-matematik-koordinat-kebolehjadian.mdx");
+const L_ms__9_6_moral_integriti_global = () => import("@/content/kids/ms/9-6-moral-integriti-global.mdx");
+const L_ms__10_6_sains_mikroorganisma_daya_geseran = () => import("@/content/kids/ms/10-6-sains-mikroorganisma-daya-geseran.mdx");
+const L_ms__11_6_sejarah_pembentukan_malaysia = () => import("@/content/kids/ms/11-6-sejarah-pembentukan-malaysia.mdx");
+const L_ms__12_6_rbt_robotik_mikropengawal = () => import("@/content/kids/ms/12-6-rbt-robotik-mikropengawal.mdx");
+const L_ms__13_6_psv_arca_stabil_seni_digital = () => import("@/content/kids/ms/13-6-psv-arca-stabil-seni-digital.mdx");
 
 const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLevelContent }>>> = {
   ar: {
@@ -580,6 +596,14 @@ const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLe
     "11-5-sejarah-tokoh-terbilang-kedaulatan": L_en__11_5_sejarah_tokoh_terbilang_kedaulatan,
     "12-5-rbt-reka-bentuk-elektrik-akuaponik": L_en__12_5_rbt_reka_bentuk_elektrik_akuaponik,
     "13-5-psv-catan-mobail": L_en__13_5_psv_catan_mobail,
+    "6-6-bm-bahasa-kiasan-tatabahasa": L_en__6_6_bm_bahasa_kiasan_tatabahasa,
+    "7-6-english-idiomatic-critical-analysis": L_en__7_6_english_idiomatic_critical_analysis,
+    "8-6-matematik-koordinat-kebolehjadian": L_en__8_6_matematik_koordinat_kebolehjadian,
+    "9-6-moral-integriti-global": L_en__9_6_moral_integriti_global,
+    "10-6-sains-mikroorganisma-daya-geseran": L_en__10_6_sains_mikroorganisma_daya_geseran,
+    "11-6-sejarah-pembentukan-malaysia": L_en__11_6_sejarah_pembentukan_malaysia,
+    "12-6-rbt-robotik-mikropengawal": L_en__12_6_rbt_robotik_mikropengawal,
+    "13-6-psv-arca-stabil-seni-digital": L_en__13_6_psv_arca_stabil_seni_digital,
   },
   es: {
     "1-1-meet-peromfu": L_es__1_1_meet_peromfu,
@@ -872,6 +896,14 @@ const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLe
     "11-5-sejarah-tokoh-terbilang-kedaulatan": L_ms__11_5_sejarah_tokoh_terbilang_kedaulatan,
     "12-5-rbt-reka-bentuk-elektrik-akuaponik": L_ms__12_5_rbt_reka_bentuk_elektrik_akuaponik,
     "13-5-psv-catan-mobail": L_ms__13_5_psv_catan_mobail,
+    "6-6-bm-bahasa-kiasan-tatabahasa": L_ms__6_6_bm_bahasa_kiasan_tatabahasa,
+    "7-6-english-idiomatic-critical-analysis": L_ms__7_6_english_idiomatic_critical_analysis,
+    "8-6-matematik-koordinat-kebolehjadian": L_ms__8_6_matematik_koordinat_kebolehjadian,
+    "9-6-moral-integriti-global": L_ms__9_6_moral_integriti_global,
+    "10-6-sains-mikroorganisma-daya-geseran": L_ms__10_6_sains_mikroorganisma_daya_geseran,
+    "11-6-sejarah-pembentukan-malaysia": L_ms__11_6_sejarah_pembentukan_malaysia,
+    "12-6-rbt-robotik-mikropengawal": L_ms__12_6_rbt_robotik_mikropengawal,
+    "13-6-psv-arca-stabil-seni-digital": L_ms__13_6_psv_arca_stabil_seni_digital,
   },
 };
 

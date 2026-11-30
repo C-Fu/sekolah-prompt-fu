@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Equatorial Jet Stream of Saturn, the History World! I am Peromfu, your Year 6 national heritage archivist. Today, we open the modern sovereignty annals recorded in Saturn's celestial vaults. We will master how to engineer authoritative historical prompts covering the Timeline of the Formation of Malaysia in 1963, the Cobbold Commission, the National Principles (Rukun Negara), and National Integration!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Building a sovereign nation demands diplomatic consensus, democratic consultation, and unity. The formation of Malaysia on 16 September 1963 brought together the Federation of Malaya, Sarawak, Sabah, and Singapore (until Singapore's separation in 1965). When we specify exact dates and archival milestones, the AI composes stirring, historically accurate chronicles of national unity and sovereignty!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Identify Malaysia Day 📡
+
+On which date was the sovereign Federation of Malaysia officially proclaimed at Stadium Merdeka in Kuala Lumpur, alongside simultaneous declarations in Kuching and Kota Kinabalu?
+
+<WordPredictor
+  title="Help Peromfu Choose the Historic Date!"
+  instruction="Select the accurate date of the Formation of Malaysia to complete the prompt:"
+  sentence="Gagasan Persekutuan Malaysia diisytiharkan secara rasmi dan gilang-gemilang pada tarikh ____."
+  options={["16 September 1963", "31 Ogos 1957", "1 Januari 1970", "13 Mei 1969"]}
+  correctAnswer="16 September 1963"
+  explanation="16 September 1963 is Malaysia Day, the momentous date when the proclamation establishing the Federation of Malaysia was formally declared!"
+  aiThinking="The historic date '16 September 1963' prompts me to render archival imagery of the royal proclamation, national flags, and diverse citizens celebrating unity!"
+  successMessage="Correct! 16 September marks the sacred birth and territorial union of Malaysia!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build the Formation of Malaysia Timeline 📝
+
+Let's organize the nation-building chronology in verified historical sequence: **[Initial Proposal by Tunku] + [Cobbold Commission Inquiry] + [London Agreement Signing] + [16 September Proclamation]**.
+
+<DragDropPrompt
+  title="Sequence the Milestones of the Formation of Malaysia"
+  instruction="Order the blocks in verified chronological historical sequence:"
+  pieces={[
+    "Tunku Abdul Rahman mencadangkan gagasan pembentukan Malaysia pada tahun 1961,",
+    "disusuli tinjauan suara rakyat Sarawak dan Sabah oleh Suruhanjaya Cobbold pada 1962,",
+    "dimeterai menerusi Perjanjian Malaysia di London pada Julai 1963,",
+    "lalu diisytiharkan secara rasmi dan berdaulat pada 16 September 1963."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Superb! Your timeline accurately mirrors the diplomatic and democratic milestones of Malaysia's founding!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Commissions & National Pillars 🔮
+
+Fill in the blanks with the verified inquiry commission and national unity charter:
+
+<MagicWords
+  title="Complete Nation-Building Pillars"
+  sentence="Hasrat rakyat Sabah dan Sarawak ditinjau oleh Suruhanjaya ___, manakala perpaduan pelbagai kaum dipupuk melalui penghayatan prinsip ___."
+  blanks={[
+    { hint: "📋 diplomatic inquiry commission (Cobbold)", answers: ["Cobbold"] },
+    { hint: "🇲🇾 five national unity principles (Rukun Negara)", answers: ["Rukun Negara", "rukun negara"] }
+  ]}
+  successMessage="Awesome! Your knowledge of Malaysian nation-building pillars meets Year 6 history standards!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Independence Date Confusion 🩺
+
+Peromfu noticed historical confusion: *"Cerita pasal Malaysia merdeka sekali gus pada 31 Ogos 1957 tanpa Sabah Sarawak."* Let's heal this into a scholarly prompt distinguishing the 1957 Independence of Malaya from the historic 1963 Formation of Malaysia!
+
+<PromptDoctor
+  title="Heal the Confused Independence Directive"
+  brokenPrompt="Cerita pasal Malaysia merdeka sekali gus pada 31 Ogos 1957 tanpa Sabah Sarawak."
+  problems={[
+    { issue: "Conflation of Foundational Dates", symptom: "Confuses 1957 Malayan Independence with the 1963 Formation of Malaysia.", fix: "Jelaskan perbezaan antara Kemerdekaan Persekutuan Tanah Melayu pada 31 Ogos 1957 dengan Pembentukan Malaysia" },
+    { issue: "Omission of Sabah & Sarawak Integration", symptom: "Fails to acknowledge the democratic voice of North Borneo and Sarawak.", fix: "Jelaskan perbezaan antara Kemerdekaan 1957 dengan penyertaan bersejarah Sabah, Sarawak, dan Singapura dalam gagasan Malaysia" },
+    { issue: "Missing National Unity Perspective", symptom: "How is the sovereign spirit of Rukun Negara highlighted?", fix: "Jelaskan naratif sejarah kenegaraan dengan membezakan Kemerdekaan Persekutuan Tanah Melayu pada 31 Ogos 1957 daripada peristiwa bersejarah Pembentukan Malaysia pada 16 September 1963, huraikan peranan Suruhanjaya Cobbold dalam meninjau hasrat rakyat Sabah dan Sarawak, serta tegaskan kepentingan memelihara perpaduan kaum dan kedaulatan negara berlandaskan Rukun Negara." }
+  ]}
+  healedPrompt="Jelaskan naratif sejarah kenegaraan dengan membezakan Kemerdekaan Persekutuan Tanah Melayu pada 31 Ogos 1957 daripada peristiwa bersejarah Pembentukan Malaysia pada 16 September 1963, huraikan peranan Suruhanjaya Cobbold dalam meninjau hasrat rakyat Sabah dan Sarawak, serta tegaskan kepentingan memelihara perpaduan kaum dan kedaulatan negara berlandaskan Rukun Negara."
+  successMessage="Masterpiece! You corrected historical date confusion into an inspiring, rigorous essay honoring the shared heritage and unity of Malaysia!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Saturn National Historian! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, national scholar! You have conquered the Year 6 History challenge in Saturn's Equatorial Jet Stream by commanding AI with the milestones of the Formation of Malaysia in 1963 and the timeless principles of Rukun Negara!
+</Panel>
+
+<LevelComplete
+  levelSlug="11-6-sejarah-pembentukan-malaysia"
+  stars={3}
+  message="Congratulations! You mastered the Formation of Malaysia on Saturn!"
+/>
+</Section>
