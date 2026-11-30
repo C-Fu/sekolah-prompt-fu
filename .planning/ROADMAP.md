@@ -70,7 +70,9 @@ Plans:
   1. 4 complete bilingual lessons authored for Sains (Sifat Bahan & Fotosintesis), Sejarah (Zaman Prasejarah & Kerajaan Melayu Awal), RBT (Pengaturcaraan Asas & Scratch), and PSV (Kolaj & Cetakan).
   2. All 8 Tahun 4 lessons registered across `levels.ts`, `level-content.ts`, and `section-titles.ts` (scaling total levels from 43 to 51).
   3. All 8 new level routes navigate bidirectionally with telemetry HUD.
-**Plans**: 1 plan
+**Plans**: 1/1 plans complete
+Plans:
+- [x] 42-01-PLAN.md — Author Outer Planets Tahun 4 Lessons and Scale Level Registry
 
 ---
 
@@ -116,7 +118,7 @@ Plans:
 |-------|-----------|----------------|--------|-----------|
 | 40. Planetary Cartography & HUD Activation (Features 4–6) | v1.8 | 1/1 | Complete    | 2026-11-30 |
 | 41. KSSR Tahun 4 Inner Planets Curricula | v1.8 | 1/1 | Complete    | 2026-11-30 |
-| 42. KSSR Tahun 4 Outer Planets Curricula & Registry Expansion | v1.8 | 0/1 | Not started | — |
+| 42. KSSR Tahun 4 Outer Planets Curricula & Registry Expansion | v1.8 | 1/1 | Complete    | 2026-11-30 |
 | 43. KSSR Tahun 5 Curricula & Level Scaling | v1.8 | 0/2 | Not started | — |
 | 44. KSSR Tahun 6 Curricula & Level Scaling | v1.8 | 0/2 | Not started | — |
 | 45. Milestone v1.8 Verification & Release Certification | v1.8 | 0/1 | Not started | — |
