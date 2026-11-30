@@ -60,11 +60,11 @@ import { LevelContentWrapper } from "@/components/kids/layout/level-content-wrap
  */
 
 describe("level-content locale/slug selection", () => {
-  it("keeps all 43 registered slugs in generateStaticParams", async () => {
+  it("keeps all 67 registered slugs in generateStaticParams", async () => {
     const params = await generateStaticParams();
     const slugs = params.map((p) => p.slug).sort();
-    expect(slugs).toHaveLength(43);
-    expect(new Set(slugs).size).toBe(43);
+    expect(slugs).toHaveLength(67);
+    expect(new Set(slugs).size).toBe(67);
     expect(slugs).toEqual(getAllLevels().map((l) => l.slug).sort());
   });
 
@@ -97,10 +97,10 @@ describe("level-content locale/slug selection", () => {
     expect(ms?.Component).not.toBe(en?.Component);
   });
 
-  it("resolves effectiveLocale 'ms' for every one of the 43 registered slugs", async () => {
+  it("resolves effectiveLocale 'ms' for every one of the 67 registered slugs", async () => {
     const levels = getAllLevels();
-    // The corpus must cover exactly the 43-slug registry.
-    expect(levels).toHaveLength(43);
+    // The corpus must cover exactly the 67-slug registry.
+    expect(levels).toHaveLength(67);
     for (const { slug } of levels) {
       const ms = await loadLevelContent("ms", slug);
       const en = await loadLevelContent("en", slug);

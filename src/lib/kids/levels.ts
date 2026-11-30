@@ -297,7 +297,7 @@ export const worlds: World[] = [
         world: 6,
         levelNumber: 3,
         concepts: ["imbuhan-awalan", "imbuhan-akhiran", "kata-hubung"],
-      },,
+      },
       {
         slug: "6-4-bm-ayat-majmuk-peribahasa",
         title: "Ayat Majmuk & Peribahasa Dataran Tinggi",
@@ -367,7 +367,7 @@ export const worlds: World[] = [
         world: 7,
         levelNumber: 3,
         concepts: ["past-simple-verbs", "chronological-connectors", "expedition-log"],
-      },,
+      },
       {
         slug: "7-4-english-past-continuous-adverbs",
         title: "Past Continuous & Vivid Manner Adverbs",
@@ -437,7 +437,7 @@ export const worlds: World[] = [
         world: 8,
         levelNumber: 3,
         concepts: ["pendaraban-nombor", "pengurusan-bajet", "kiraan-langkah-demi-langkah"],
-      },,
+      },
       {
         slug: "8-4-matematik-pecahan-perpuluhan",
         title: "Pecahan Wajar & Penukaran Perpuluhan",
@@ -507,7 +507,7 @@ export const worlds: World[] = [
         world: 9,
         levelNumber: 3,
         concepts: ["kerjasama-sekolah", "bahasa-santun", "kepimpinan-inklusif"],
-      },,
+      },
       {
         slug: "9-4-moral-tanggungjawab-komuniti",
         title: "Tanggungjawab Kejiranan & Hak Bersama",
@@ -577,7 +577,7 @@ export const worlds: World[] = [
         world: 10,
         levelNumber: 3,
         concepts: ["kegigian-haiwan", "ciri-tumbuhan", "pengelasan-saintifik"],
-      },,
+      },
       {
         slug: "10-4-sains-sifat-bahan-fotosintesis",
         title: "Sifat Bahan & Keperluan Fotosintesis",
@@ -647,7 +647,7 @@ export const worlds: World[] = [
         world: 11,
         levelNumber: 3,
         concepts: ["sejarah-kawasan", "pemimpin-tempatan", "fakta-kronologi"],
-      },,
+      },
       {
         slug: "11-4-sejarah-prasejarah-kerajaan-awal",
         title: "Zaman Prasejarah & Kerajaan Melayu Awal",
@@ -717,7 +717,7 @@ export const worlds: World[] = [
         world: 12,
         levelNumber: 3,
         concepts: ["algoritma-berurutan", "litar-elektrik", "transduser-kawalan"],
-      },,
+      },
       {
         slug: "12-4-rbt-pengaturcaraan-asas-scratch",
         title: "Pengaturcaraan Blok Scratch & Algoritma Jujukan",
@@ -787,7 +787,7 @@ export const worlds: World[] = [
         world: 13,
         levelNumber: 3,
         concepts: ["media-campuran", "corak-visual", "harmoni-seni"],
-      },,
+      },
       {
         slug: "13-4-psv-kolaj-cetakan",
         title: "Seni Kolaj & Cetakan Timbul Gelung Adams",

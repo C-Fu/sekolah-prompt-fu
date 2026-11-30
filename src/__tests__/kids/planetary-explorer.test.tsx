@@ -393,12 +393,12 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     const feat0 = marsWorld.features[0];
     const feat1 = marsWorld.features[1];
     const feat2 = marsWorld.features[2];
-    const feat3 = marsWorld.features[3];
+    const feat6 = marsWorld.features[6];
 
     const btn0 = screen.getByTestId(`feature-button-${feat0.id}`);
     const btn1 = screen.getByTestId(`feature-button-${feat1.id}`);
     const btn2 = screen.getByTestId(`feature-button-${feat2.id}`);
-    const btn3 = screen.getByTestId(`feature-button-${feat3.id}`);
+    const btn6 = screen.getByTestId(`feature-button-${feat6.id}`);
 
     // Click feat 0
     btn0.focus();
@@ -415,12 +415,12 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     expect(btn1).toHaveAttribute('aria-pressed', 'true');
     expect(btn2).toHaveAttribute('aria-pressed', 'false');
 
-    // Click neighboring feat 3 (Feature 4, placeholder without mission)
-    btn3.focus();
-    fireEvent.click(btn3);
-    expect(document.activeElement).toBe(btn3);
+    // Click feat 6 (Feature 7, Capstone Boss placeholder without mission)
+    btn6.focus();
+    fireEvent.click(btn6);
+    expect(document.activeElement).toBe(btn6);
     expect(btn1).toHaveAttribute('aria-pressed', 'false');
-    expect(btn3).toHaveAttribute('aria-pressed', 'true');
+    expect(btn6).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByTestId('no-mission-reason')).toBeInTheDocument();
 
     // Click back to feat 1 (Feature 2, active Year 2 mission)
@@ -428,7 +428,7 @@ describe('PlanetaryExplorer Integration (THREE-04, D-01, D-03)', () => {
     fireEvent.click(btn1);
     expect(document.activeElement).toBe(btn1);
     expect(btn1).toHaveAttribute('aria-pressed', 'true');
-    expect(btn3).toHaveAttribute('aria-pressed', 'false');
+    expect(btn6).toHaveAttribute('aria-pressed', 'false');
     expect(status).toHaveTextContent(`Selected: ${feat1.name}. Read the details, then start a mission.`);
 
     // Launch mission from selected feature (feat 1, Feature 2)
