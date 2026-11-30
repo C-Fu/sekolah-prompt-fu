@@ -1,21 +1,21 @@
 ---
-status: diagnosed
+status: resolved
 trigger: "replace bodil with lawak. any rarely used words like bodil should be replaced with a more common variant"
 created: 2026-11-05T00:00:00Z
-updated: 2026-11-05T14:30:00Z
+updated: 2026-11-30T14:05:00Z
 audit_acknowledged:
   milestone: v1.0
   at: 2026-11-07
-  status: diagnosed
+  status: resolved
 ---
 
 ## Current Focus
 <!-- OVERWRITE on each update - reflects NOW -->
 
 hypothesis: A translation pass over the `ms` corpus introduced the non-word "bodil" as a rendering of English "silly", and left a handful of untranslated English content words (superhero, bedtime, level, T-Rex/proper names, master) — no Malay-dictionary/child-vocabulary review gate existed to catch them. Localized, finite, not systemic.
-test: Enumerated every `ms` MDX + `messages/ms.json` string, compared against the English source, and flagged non-words / rarely-used words / untranslated English / typos.
+test: Enumerated every `ms` MDX + `messages/ms.json` string, compared against the English source, and flagged non-words / rarely-used words / untranslated English / typos. Fix applied and verified via greps + `npm run check:vocab` + tsc + vitest.
 expecting: A bounded list of offending tokens with file:line.
-next_action: COMPLETE — root cause confirmed; evidence recorded below. No source files modified (diagnosis-only).
+next_action: COMPLETE — fix verified. MUST/SHOULD items were already landed in commit c325df12 (pre-resume); the JUDGMENT "master"-in-prose item was confirmed in-scope by the user and applied in commit ab5a506e. All gates green.
 
 ## Symptoms
 <!-- Written during gathering, then IMMUTABLE -->
@@ -46,6 +46,21 @@ started: Discovered during UAT (Phase 03)
   checked: Full read of all 19 src/content/kids/ms/*.mdx files + messages/ms.json (212 keys) against their en sources; grep sweeps for non-words, untranslated English content tokens, Indonesian-only/archaic words, typos.
   found: Corpus is otherwise mostly natural kid-level Malay. Residual untranslated English content tokens found (see Findings table). message bundle messages/ms.json is fully translated (keys like "level"/"check" are JSON key names, not content; the "check" values are correctly "Semak!").
   implication: The degradation is a small, finite set of untranslated English content words — not a systemic quality failure. No Indonesian-only/archaic vocabulary beyond the noted items.
+
+- timestamp: 2026-11-30T13:56:00Z
+  checked: Resume (goal=find_and_fix). `grep -rni "bodil" src/content/kids/ms/`, `grep -rniE "\b(superhero|bedtime|level)\b" src/content/kids/ms/`, `git log -- src/content/kids/ms/`.
+  found: All MUST-FIX and SHOULD-FIX sites were ALREADY landed before this resume, committed in c325df12 "fix(03-06): replace non-word 'bodil' and normalize untranslated English words in ms corpus" (2026-11-05) — plus a persistent guard `scripts/check-ms-vocabulary.js` (exposed as `npm run check:vocab` / `lint:ms`). Both greps returned 0 matches; working tree clean for the ms corpus.
+  implication: The c325df12 fix commit is the fix of record for the non-word + untranslated-English items. No re-editing required; only the JUDGMENT "master"-in-prose item remained open.
+
+- timestamp: 2026-11-30T14:01:00Z
+  checked: JUDGMENT item — English "master" in flowing prose. User asked whether 4 in-prose occurrences (5-1:50; 5-4:29,32,57) are in scope vs the accepted standalone-heading exception.
+  found: User confirmed in scope → REPLACE. Applied `master` → `pakar` / `tahap pakar` at 5-1:50 (`prompt tahap master`→`prompt tahap pakar`), 5-4:29 (`prompt tahap master`→`prompt tahap pakar`), 5-4:32 (`Prompt master ini`→`Prompt tahap pakar ini`), 5-4:57 (`seorang master`→`seorang pakar`). Committed atomically as ab5a506e.
+  implication: Remaining `master` occurrences are exactly the 7 accepted standalone headings/headline in 5-1 (8,43,55,67,79,91,96) — the declared exception per .planning/STATE.md:80. The prose gap is closed.
+
+- timestamp: 2026-11-30T14:02:00Z
+  checked: Post-fix gates — `npm run check:vocab`, `npx tsc --noEmit`, `npm test`, and eslint run scoped check.
+  found: check:vocab ✅ (67 files; no bodil/bedtime/superhero; no bare `level`). tsc ✅ exit 0. vitest ✅ 568/568 across 38 files, exit 0. eslint exits 1 with 126 problems (77 errors/49 warnings) but ZERO references to any ms content file — all pre-existing in unrelated .ts/.tsx files (use-reduced-motion.ts, sound.ts, test files); the fix commits touched no .ts/.tsx.
+  implication: Fix is verified; lint failures are a pre-existing unrelated baseline, not a regression from this session.
 
 ## Findings (G-03-4 scope — vocabulary)
 
@@ -87,9 +102,9 @@ Why not caught: no gate existed for this class — there is no vocabulary/dictio
 <!-- OVERWRITE as understanding evolves -->
 
 root_cause: "bodil" is an invented non-word used to translate English "silly" at src/content/kids/ms/2-4-detail-detective.mdx:82 and src/content/kids/ms/3-2-show-dont-tell.mdx:56,58 — a translation-pass artifact with no Malay-vocabulary review gate. The same review gap left untranslated English content words (superhero, bedtime, level) in the ms corpus; the message bundle is fully translated.
-fix: [not applied — diagnosis-only session]
-verification: [n/a — diagnosis-only]
-files_changed: []   # diagnosis-only; NO source files modified
+fix: APPLIED. Non-word + untranslated-English items landed in commit c325df12 (`bodil`→`lawak`; superhero→adiwira; bedtime→sebelum tidur; level→tahap) together with a persistent vocabulary guard scripts/check-ms-vocabulary.js (npm run check:vocab). JUDGMENT "master"-in-prose item (5-1:50; 5-4:29,32,57) applied in commit ab5a506e after user confirmation → `master`→`pakar`/`tahap pakar`. Accepted exception retained: 5-1 standalone headings (8,43,55,67,79,91,96).
+verification: grep -rni "bodil" src/content/kids/ms/ → 0; grep -rniE "\b(superhero|bedtime|level)\b" src/content/kids/ms/ → 0; npm run check:vocab ✅ (67 files); npx tsc --noEmit ✅; npm test ✅ 568/568. eslint failures pre-existing/unrelated (0 ms refs).
+files_changed: [c325df12: src/content/kids/ms/{1-3-being-clear,2-4-detail-detective,3-2-show-dont-tell,3-4-context-champion,4-1-pretend-time,4-4-world-builder,5-2-fix-it-up,5-4-graduation-day}.mdx + scripts/check-ms-vocabulary.js; ab5a506e: src/content/kids/ms/{5-1-perfect-prompt,5-4-graduation-day}.mdx]
 
 ## Files the Gap-Closure Plan Must Touch
 - src/content/kids/ms/2-4-detail-detective.mdx:82  (bodil → lawak)
