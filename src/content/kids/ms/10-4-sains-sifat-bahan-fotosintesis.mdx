@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Jalur Khatulistiwa Selatan di Musytari, Planet Sains! Saya Peromfu, saintis Tahun 4 anda. Hari ini kita melawat stesen penyelidikan terapung di dalam kubah biosfera gergasi. Kita akan belajar merangka prompt sains yang menguji Sifat Bahan (kalis air, kekenyalan, penebat) dan Keperluan Asas Fotosintesis tumbuhan angkasa!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Dalam eksperimen sains, kita tidak boleh mencampurkan pemboleh ubah secara cuai. Jika kita meminta AI "Tanam pokok di Musytari", ia tidak tahu jenis bahan kubah mahupun punca cahaya! Tetapi jika kita menetapkan sifat bahan kalis gas hidrogen dan memastikan cahaya suria mencukupi untuk klorofil berfotosintesis, AI akan meramalkan tumbesaran daun hijau dengan data saintifik yang tepat!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Bahan Penebat & Kalis Gas 📡
+
+Kubah hidroponik Musytari perlu menahan tekanan gas sejuk sambil membenarkan cahaya melaluinya. Bahan manakah yang paling sesuai diarahkan kepada AI untuk menghasilkan dinding kubah?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Sifat Bahan!"
+  instruction="Pilih sifat bahan yang tepat untuk melengkapkan arahan eksperimen sains:"
+  sentence="Dinding kubah biosfera mesti dibina daripada bahan lut sinar yang ____ dan penebat haba yang cekap."
+  options={["kalis gas serta kalis air", "mudah reput", "menyerap cecair", "rapuh dan gelap"]}
+  correctAnswer="kalis gas serta kalis air"
+  explanation="Bahan 'kalis gas serta kalis air' memastikan gas atmosfera Musytari tidak mencemari tanaman dan cecair baja tidak bocor keluar!"
+  aiThinking="Sifat bahan 'kalis gas serta kalis air' membolehkan saya memprogramkan simulasi struktur kubah yang kukuh dan kedap udara!"
+  successMessage="Tepat sekali! Sifat bahan yang jitu memastikan kubah hidroponik kekal selamat!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Keperluan Asas Fotosintesis 📝
+
+Mari kita susun arahan eksperimen fotosintesis mengikut susunan: **[Spesimen Tumbuhan] + [Keperluan Fotosintesis] + [Fungsi Klorofil] + [Hasil Oksigen & Glukosa]**.
+
+<DragDropPrompt
+  title="Susun Syarat Eksperimen Fotosintesis"
+  instruction="Susun blok sains untuk membina prompt simulasi fotosintesis yang lengkap:"
+  pieces={[
+    "Tumbuhan hidroponik di kubah Musytari",
+    "menerima cahaya lampu suria, air, dan karbon dioksida",
+    "untuk membolehkan klorofil menyerap tenaga cahaya,",
+    "lalu menghasilkan oksigen segar serta glukosa makanan."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Susunan pemboleh ubah fotosintesis menghasilkan arahan saintifik yang sangat tepat!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Pemboleh Ubah Sains 🔮
+
+Lengkapkan tempat kosong dengan pemboleh ubah fotosintesis dan sifat bahan yang betul:
+
+<MagicWords
+  title="Lengkapkan Pemboleh Ubah Sains Kubah"
+  sentence="Tanaman memerlukan gas ___ dan cecair nutrien ___, manakala paip hidroponik mesti bersifat ___ agar tidak berkarat."
+  blanks={[
+    { hint: "🌱 gas untuk fotosintesis (karbon dioksida)", answers: ["karbon dioksida", "karbon dioksid"] },
+    { hint: "💧 cecair nutrien asas (air)", answers: ["air", "baja", "larutan"] },
+    { hint: "🛡️ sifat bahan tahan kakisan (plastik / kalis air / tahan karat)", answers: ["kalis air", "plastik", "tahan karat", "penebat"] }
+  ]}
+  successMessage="Syabas! Prompt sains anda tepat mengikut silibus sains Tahun 4!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Eksperimen Tanpa Kawalan 🩺
+
+Peromfu melihat arahan makmal yang mengelirukan: *"Tanam sayur dalam kubah gelap tanpa air."* Mari kita rawat arahan ini dengan memastikan semua keperluan fotosintesis dan sifat bahan dipenuhi!
+
+<PromptDoctor
+  title="Rawat Prompt Makmal Hidroponik"
+  brokenPrompt="Tanam sayur dalam kubah gelap tanpa air."
+  problems={[
+    { issue: "Ketiadaan Cahaya Suria", symptom: "Tumbuhan tidak boleh berfotosintesis dalam gelap.", fix: "Sediakan pencahayaan spektrum suria penuh untuk mengaktifkan klorofil sayuran kubah" },
+    { issue: "Ketiadaan Air & Gas Penting", symptom: "Apakah bahan mentah yang diperlukan untuk menghasilkan glukosa?", fix: "Sediakan pencahayaan spektrum suria penuh serta salurkan bekalan air nutrien dan karbon dioksida secukupnya" },
+    { issue: "Tiada Bahan Perlindungan", symptom: "Bagaimanakah tanaman dilindungi daripada ribut atmosfera?", fix: "Sediakan pencahayaan spektrum suria penuh serta salurkan bekalan air nutrien dan karbon dioksida secukupnya di dalam bekas kaca lut sinar yang kalis gas dan penebat haba, agar sayuran berfotosintesis menghasilkan oksigen segar." }
+  ]}
+  healedPrompt="Sediakan pencahayaan spektrum suria penuh serta salurkan bekalan air nutrien dan karbon dioksida secukupnya di dalam bekas kaca lut sinar yang kalis gas dan penebat haba, agar sayuran berfotosintesis menghasilkan oksigen segar."
+  successMessage="Luar biasa! Arahan yang mustahil berjaya dirawat menjadi protokol eksperimen fotosintesis bertaraf makmal antarabangsa!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Saintis Agresif Musytari! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah, saintis cilik! Anda telah menakluki cabaran Sains Tahun 4 di Jalur Khatulistiwa Musytari dengan menguasai arahan sifat bahan dan pemboleh ubah fotosintesis tumbuhan angkasa!
+</Panel>
+
+<LevelComplete
+  levelSlug="10-4-sains-sifat-bahan-fotosintesis"
+  stars={3}
+  message="Tahniah! Anda menguasai sifat bahan dan fotosintesis di Musytari!"
+/>
+</Section>

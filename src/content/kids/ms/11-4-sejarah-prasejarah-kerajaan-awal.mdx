@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Titik Putih Gergasi di Zuhal, Planet Sejarah! Saya Peromfu, juruarkib masa anda di Tahun 4. Hari ini kita meneroka arkib rekod peradaban purba di stesen atmosfera Zuhal. Kita akan belajar merangka prompt berasaskan garis masa sejarah, merangkumi Zaman Prasejarah dan Kemunculan Kerajaan Melayu Awal!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Sejarah memerlukan ketepatan sumber dan urutan masa. Jika kita meminta AI "Ceritakan kerajaan lama", ia mungkin mencampurkan artifak zaman batu dengan pelabuhan zaman logam! Tetapi jika kita menetapkan garis masa yang tepat—seperti membezakan Zaman Neolitik dengan Kerajaan Kedah Tua di Lembah Bujang—AI akan menjana penceritaan sejarah yang bersandarkan bukti arkeologi autentik!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Kenal Pasti Kerajaan Melayu Awal 📡
+
+Pangkalan arkib Zuhal sedang memetakan laluan perdagangan maritim purba di Selat Melaka. Kerajaan manakah yang masyhur dengan pelabuhan perdagangan awal dan penemuan candi di Lembah Bujang?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Kerajaan Awal!"
+  instruction="Pilih nama Kerajaan Melayu Awal yang tepat untuk melengkapkan arahan prompt sejarah:"
+  sentence="Sila paparkan catatan sejarah pelabuhan maritim purba ____ yang terletak di Lembah Bujang dan masyhur dengan perdagangan besi."
+  options={["Kedah Tua", "Melaka Moden", "Singapura Baharu", "Majapahit Akhir"]}
+  correctAnswer="Kedah Tua"
+  explanation="Kerajaan Kedah Tua ialah salah satu Kerajaan Melayu Awal yang terkenal sejak abad ke-5 Masihi, berpusat di Lembah Bujang sebagai pusat perdagangan maritim dan peleburan besi!"
+  aiThinking="Kerajaan 'Kedah Tua' mengarahkan saya memuatkan artifak candi Lembah Bujang, manik kaca, dan bahan peleburan besi bersejarah!"
+  successMessage="Tepat sekali! Ketepatan fakta sejarah membolehkan AI menjana visual sejarah yang tulen!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Kronologi Prasejarah 📝
+
+Mari kita susun urutan zaman prasejarah mengikut garis masa perkembangan manusia: **[Zaman Paleolitik] + [Zaman Mesolitik] + [Zaman Neolitik] + [Zaman Logam]**.
+
+<DragDropPrompt
+  title="Susun Kronologi Zaman Prasejarah"
+  instruction="Susun blok zaman prasejarah mengikut kronologi yang betul:"
+  pieces={[
+    "Manusia Zaman Paleolitik menggunakan alatan batu kasar,",
+    "kemudian Zaman Mesolitik menggunakan batu yang lebih halus,",
+    "diikuti Zaman Neolitik yang mencipta tembikar dan bercucuk tanam,",
+    "hingga Zaman Logam yang mahir melebur gangsa dan besi."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Kronologi sejarah yang teratur mengajar AI membina garis masa prasejarah yang sahih!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Artifak & Kerajaan Awal 🔮
+
+Lengkapkan tempat kosong dengan bukti arkeologi dan nama kerajaan maritim purba:
+
+<MagicWords
+  title="Lengkapkan Artifak & Kerajaan Sejarah"
+  sentence="Penemuan artifak tulang mawas dan gendang gangsa membuktikan kemajuan Zaman ___, manakala kerajaan ___ dan Gangga Nagara muncul sebagai pusat maritim terbilang."
+  blanks={[
+    { hint: "🗡️ zaman menggunakan alatan gangsa dan besi (Logam)", answers: ["Logam", "logam"] },
+    { hint: "⛵ kerajaan maritim awal di utara Semenanjung (Kedah Tua / Chih-Tu)", answers: ["Kedah Tua", "Chih-Tu", "Chih Tu"] }
+  ]}
+  successMessage="Syabas! Prompt sejarah anda berwibawa dengan bukti arkeologi yang sah!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Campur Aduk Zaman 🩺
+
+Peromfu melihat arahan sejarah yang mengelirukan: *"Lukis orang zaman batu naik kapal besi beli telefon."* Mari kita rawat arahan ini dengan memisahkan ciri zaman prasejarah dan kegiatan perdagangan sebenar secara sahih!
+
+<PromptDoctor
+  title="Rawat Prompt Garis Masa Sejarah"
+  brokenPrompt="Lukis orang zaman batu naik kapal besi beli telefon."
+  problems={[
+    { issue: "Anakronisme Fakta Sejarah", symptom: "Mencampurkan alatan moden dengan zaman purba secara tidak berasas.", fix: "Huraikan kehidupan masyarakat Zaman Neolitik yang menggunakan tembikar tanah liat dan beliung batu" },
+    { issue: "Ketiadaan Bukti Kerajaan Awal", symptom: "Bagaimanakah kapal maritim awal digambarkan?", fix: "Huraikan perbezaan antara petempatan Zaman Neolitik dengan pedagang kapal layar Kerajaan Kedah Tua" },
+    { issue: "Tiada Konteks Perdagangan Sahih", symptom: "Apakah barang dagangan sebenar di pelabuhan Lembah Bujang?", fix: "Gambarkan pedagang maritim Kerajaan Kedah Tua di pelabuhan Lembah Bujang yang memunggah damar, rempah-ratus, dan tembikar di samping kapal layar kayu tradisional, berlandaskan catatan sejarah abad awal." }
+  ]}
+  healedPrompt="Gambarkan pedagang maritim Kerajaan Kedah Tua di pelabuhan Lembah Bujang yang memunggah damar, rempah-ratus, dan tembikar di samping kapal layar kayu tradisional, berlandaskan catatan sejarah abad awal."
+  successMessage="Luar biasa! Prompt yang mengarut berjaya dirawat menjadi rekonstruksi sejarah Kerajaan Melayu Awal yang sangat bernilai!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Juruarkib Terbilang Zuhal! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah, kadet sejarawan! Anda telah menakluki cabaran Sejarah Tahun 4 di Titik Putih Zuhal dengan menguasai garis masa zaman prasejarah dan keagungan Kerajaan Melayu Awal!
+</Panel>
+
+<LevelComplete
+  levelSlug="11-4-sejarah-prasejarah-kerajaan-awal"
+  stars={3}
+  message="Tahniah! Anda menguasai sejarah prasejarah dan kerajaan awal di Zuhal!"
+/>
+</Section>

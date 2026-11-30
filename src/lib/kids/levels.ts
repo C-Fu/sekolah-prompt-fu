@@ -297,7 +297,17 @@ export const worlds: World[] = [
         world: 6,
         levelNumber: 3,
         concepts: ["imbuhan-awalan", "imbuhan-akhiran", "kata-hubung"],
-      },
+      },,
+      {
+        slug: "6-4-bm-ayat-majmuk-peribahasa",
+        title: "Ayat Majmuk & Peribahasa Dataran Tinggi",
+        titleKey: "kids.levels.6_4_bm_ayat_majmuk_peribahasa.title",
+        description: "Bimbing AI membina arahan ayat majmuk dan peribahasa kerjasama di Dataran Tinggi Bulan",
+        descriptionKey: "kids.levels.6_4_bm_ayat_majmuk_peribahasa.description",
+        world: 6,
+        levelNumber: 4,
+        concepts: ["ayat-majmuk","kata-hubung-pancangan","peribahasa"],
+      }
     ],
   },
   {
@@ -337,7 +347,17 @@ export const worlds: World[] = [
         world: 7,
         levelNumber: 3,
         concepts: ["past-simple-verbs", "chronological-connectors", "expedition-log"],
-      },
+      },,
+      {
+        slug: "7-4-english-past-continuous-adverbs",
+        title: "Past Continuous & Vivid Manner Adverbs",
+        titleKey: "kids.levels.7_4_english_past_continuous_adverbs.title",
+        description: "Guide AI with ongoing Past Continuous action and descriptive manner adverbs in Hellas Planitia",
+        descriptionKey: "kids.levels.7_4_english_past_continuous_adverbs.description",
+        world: 7,
+        levelNumber: 4,
+        concepts: ["past-continuous","manner-adverbs","chronology"],
+      }
     ],
   },
   {
@@ -377,7 +397,17 @@ export const worlds: World[] = [
         world: 8,
         levelNumber: 3,
         concepts: ["pendaraban-nombor", "pengurusan-bajet", "kiraan-langkah-demi-langkah"],
-      },
+      },,
+      {
+        slug: "8-4-matematik-pecahan-perpuluhan",
+        title: "Pecahan Wajar & Penukaran Perpuluhan",
+        titleKey: "kids.levels.8_4_matematik_pecahan_perpuluhan.title",
+        description: "Kawal agihan tenaga bateri rover menggunakan pecahan wajar dan padanan perpuluhan di Beta Regio",
+        descriptionKey: "kids.levels.8_4_matematik_pecahan_perpuluhan.description",
+        world: 8,
+        levelNumber: 4,
+        concepts: ["pecahan-wajar","perpuluhan","agihan-kuasa"],
+      }
     ],
   },
   {
@@ -417,7 +447,17 @@ export const worlds: World[] = [
         world: 9,
         levelNumber: 3,
         concepts: ["kerjasama-sekolah", "bahasa-santun", "kepimpinan-inklusif"],
-      },
+      },,
+      {
+        slug: "9-4-moral-tanggungjawab-komuniti",
+        title: "Tanggungjawab Kejiranan & Hak Bersama",
+        titleKey: "kids.levels.9_4_moral_tanggungjawab_komuniti.title",
+        description: "Bimbing AI mengamalkan tanggungjawab kejiranan, toleransi dan gotong-royong di Rachmaninoff",
+        descriptionKey: "kids.levels.9_4_moral_tanggungjawab_komuniti.description",
+        world: 9,
+        levelNumber: 4,
+        concepts: ["tanggungjawab-kejiranan","hak-bersama","gotong-royong"],
+      }
     ],
   },
   {
@@ -457,7 +497,17 @@ export const worlds: World[] = [
         world: 10,
         levelNumber: 3,
         concepts: ["kegigian-haiwan", "ciri-tumbuhan", "pengelasan-saintifik"],
-      },
+      },,
+      {
+        slug: "10-4-sains-sifat-bahan-fotosintesis",
+        title: "Sifat Bahan & Keperluan Fotosintesis",
+        titleKey: "kids.levels.10_4_sains_sifat_bahan_fotosintesis.title",
+        description: "Uji sifat bahan kubah dan keperluan fotosintesis daun di Jalur Khatulistiwa Musytari",
+        descriptionKey: "kids.levels.10_4_sains_sifat_bahan_fotosintesis.description",
+        world: 10,
+        levelNumber: 4,
+        concepts: ["sifat-bahan","fotosintesis","penebat-haba"],
+      }
     ],
   },
   {
@@ -497,7 +547,17 @@ export const worlds: World[] = [
         world: 11,
         levelNumber: 3,
         concepts: ["sejarah-kawasan", "pemimpin-tempatan", "fakta-kronologi"],
-      },
+      },,
+      {
+        slug: "11-4-sejarah-prasejarah-kerajaan-awal",
+        title: "Zaman Prasejarah & Kerajaan Melayu Awal",
+        titleKey: "kids.levels.11_4_sejarah_prasejarah_kerajaan_awal.title",
+        description: "Bina garis masa prasejarah dan kegemilangan pelabuhan Kedah Tua di Titik Putih Zuhal",
+        descriptionKey: "kids.levels.11_4_sejarah_prasejarah_kerajaan_awal.description",
+        world: 11,
+        levelNumber: 4,
+        concepts: ["garis-masa-prasejarah","kedah-tua","arkeologi"],
+      }
     ],
   },
   {
@@ -537,7 +597,17 @@ export const worlds: World[] = [
         world: 12,
         levelNumber: 3,
         concepts: ["algoritma-berurutan", "litar-elektrik", "transduser-kawalan"],
-      },
+      },,
+      {
+        slug: "12-4-rbt-pengaturcaraan-asas-scratch",
+        title: "Pengaturcaraan Blok Scratch & Algoritma Jujukan",
+        titleKey: "kids.levels.12_4_rbt_pengaturcaraan_asas_scratch.title",
+        description: "Programkan algoritma jujukan visual rover di Dataran Kabus Metana Uranus",
+        descriptionKey: "kids.levels.12_4_rbt_pengaturcaraan_asas_scratch.description",
+        world: 12,
+        levelNumber: 4,
+        concepts: ["algoritma-jujukan","blok-scratch","carta-alir"],
+      }
     ],
   },
   {
@@ -577,7 +647,17 @@ export const worlds: World[] = [
         world: 13,
         levelNumber: 3,
         concepts: ["media-campuran", "corak-visual", "harmoni-seni"],
-      },
+      },,
+      {
+        slug: "13-4-psv-kolaj-cetakan",
+        title: "Seni Kolaj & Cetakan Timbul Gelung Adams",
+        titleKey: "kids.levels.13_4_psv_kolaj_cetakan.title",
+        description: "Gubah karya media campuran menggunakan teknik kolaj dan cetakan timbul di Gelung Neptun",
+        descriptionKey: "kids.levels.13_4_psv_kolaj_cetakan.description",
+        world: 13,
+        levelNumber: 4,
+        concepts: ["kolaj-koyakan","cetakan-timbul","jalinan-tampak"],
+      }
     ],
   },
 ];

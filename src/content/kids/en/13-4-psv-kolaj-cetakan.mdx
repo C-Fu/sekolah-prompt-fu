@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Adams Ring Arcs of Neptune, the Visual Arts Education (PSV) World! I am Peromfu, your Year 4 cosmic art curator. Today, we visit an ethereal floating atelier nestled among celestial ice rings. We will discover how to compose artistic prompts harnessing Collage Techniques, Relief Printmaking, and Tactile/Visual Texture Harmony!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Visual arts prompting thrives on rich descriptions of medium, relief, and color harmony. If we merely tell an AI to "Paint a blue ring", the result is flat and lackluster! But when we specify torn paper collage layering, relief block printing with repeating ice motifs, and deep sapphire-silver contrast, the AI synthesizes breathtaking mixed-media artwork rich in depth and dimensional texture!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose the Printmaking Technique 📡
+
+The Neptunian studio wants to imprint repeating ring particle patterns using handcrafted relief molds. What visual art technique transfers ink or paint from a relief block onto paper?
+
+<WordPredictor
+  title="Help Peromfu Choose the Printmaking Technique!"
+  instruction="Select the accurate art technique to complete the design instruction:"
+  sentence="Proses memindahkan corak daripada blok acuan berukir ke atas kertas secara berulang dikenali sebagai teknik ____."
+  options={["cetakan", "tiupan", "anyaman tikar", "lukisan arang"]}
+  correctAnswer="cetakan"
+  explanation="Printmaking ('cetakan') produces visual art by transferring pigment or ink from an engraved relief mold onto another medium!"
+  aiThinking="The keyword 'cetakan' instructs me to generate textured relief stamps with rhythmic, balanced repeating patterns!"
+  successMessage="Spot on! Printmaking introduces rhythm, repetition, and balanced visual harmony!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Mixed-Media & Collage Prompt 📝
+
+Let's assemble a rich artistic prompt following this composition sequence: **[Art Style & Medium] + [Torn Paper Collage Layering] + [Relief Block Printing] + [Color Balance Principle]**.
+
+<DragDropPrompt
+  title="Sequence the Adams Ring Collage Directive"
+  instruction="Order the blocks to construct an evocative visual art prompt:"
+  pieces={[
+    "Karya seni media campuran gelung Neptun",
+    "menggabungkan teknik kolaj cebisan kertas berjalinan kasar,",
+    "disulami cetakan blok timbul motif bintang ais,",
+    "dengan imbangan kontras warna biru nilam dan perak berkilau."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Brilliant! Blending collage techniques with relief printmaking produces an exquisite, gallery-grade visual design prompt!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Visual Art Elements 🔮
+
+Fill in the blanks with correct visual art vocabulary regarding texture and design principles:
+
+<MagicWords
+  title="Complete the Elements of Visual Art"
+  sentence="Gubahan kolaj ini memaparkan jalinan ___ yang kasar, serta mengaplikasikan prinsip ___ melalui susunan motif cetakan yang harmoni."
+  blanks={[
+    { hint: "🎨 visual/tactile texture element (tampak / sentuh)", answers: ["tampak", "sentuh"] },
+    { hint: "⚖️ design principle of balance/harmony (imbangan / kesatuan / irama)", answers: ["imbangan", "kesatuan", "irama", "harmoni"] }
+  ]}
+  successMessage="Awesome! Your mastery of visual art elements and design principles aligns directly with Year 4 curriculum standards!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal a Flat, Lifeless Art Prompt 🩺
+
+Peromfu noticed an uninspired instruction: *"Lukis gelung biru tampal kertas."* Let's heal this into a dynamic mixed-media prompt specifying collage textures, relief stamping, and sapphire-silver luminescence!
+
+<PromptDoctor
+  title="Heal the Flat Visual Art Directive"
+  brokenPrompt="Lukis gelung biru tampal kertas."
+  problems={[
+    { issue: "Missing Collage Specifics", symptom: "What textured papers and materials are layered?", fix: "Cipta karya seni kolaj menggunakan cebisan kertas pelbagai tekstur biru nilam" },
+    { issue: "Missing Printmaking Motifs", symptom: "How is rhythmic relief stamping integrated?", fix: "Cipta karya seni kolaj cebisan kertas berjalinan biru nilam, disulami cetakan blok corak kristal ais berulang" },
+    { issue: "Missing Harmony & Radiant Contrast", symptom: "What design balance and tonal luminescence are desired?", fix: "Cipta karya seni kolaj cebisan kertas berjalinan biru nilam, disulami cetakan blok corak kristal ais berulang dengan prinsip imbangan simetri dan sentuhan kilauan perak, menzahirkan keindahan Lengkok Gelung Adams yang anggun." }
+  ]}
+  healedPrompt="Cipta karya seni kolaj cebisan kertas berjalinan biru nilam, disulami cetakan blok corak kristal ais berulang dengan prinsip imbangan simetri dan sentuhan kilauan perak, menzahirkan keindahan Lengkok Gelung Adams yang anggun."
+  successMessage="Outstanding! You transformed a flat, boring command into an inspiring masterpiece prompt worthy of a fine arts exhibition!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Neptune Visual Arts Master! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Heartiest congratulations, young artist! You have triumphed over the Year 4 Visual Arts challenge at Neptune's Adams Ring Arcs by directing AI with paper collage, relief printmaking, and artistic texture balance!
+</Panel>
+
+<LevelComplete
+  levelSlug="13-4-psv-kolaj-cetakan"
+  stars={3}
+  message="Congratulations! You mastered collage and printmaking techniques on Neptune!"
+/>
+</Section>

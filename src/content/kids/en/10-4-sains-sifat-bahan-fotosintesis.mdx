@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the South Equatorial Belt on Jupiter, the Science World! I am Peromfu, your Year 4 scientific researcher. Today, we visit a floating biosphere greenhouse inside Jupiter's turbulent atmosphere. We will learn how to engineer scientific prompts specifying Material Properties (waterproof, elasticity, insulation) and the Essential Conditions for Plant Photosynthesis!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? In scientific experiments, we cannot carelessly omit variables. If we instruct an AI to simply "Grow plants on Jupiter", it knows neither the dome's structural material nor the light source! But when we specify gas-impermeable materials and ensure sufficient simulated sunlight for chlorophyll photosynthesis, the AI simulates leafy plant growth with authentic botanical precision!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Select the Insulating & Gas-Proof Material 📡
+
+Our Jovian hydroponic dome must withstand cold atmospheric gas pressure while transmitting full-spectrum light. Which material property should be directed to the AI architect?
+
+<WordPredictor
+  title="Help Peromfu Choose Material Properties!"
+  instruction="Select the accurate material properties to complete the scientific prompt:"
+  sentence="Dinding kubah biosfera mesti dibina daripada bahan lut sinar yang ____ dan penebat haba yang cekap."
+  options={["kalis gas serta kalis air", "mudah reput", "menyerap cecair", "rapuh dan gelap"]}
+  correctAnswer="kalis gas serta kalis air"
+  explanation="'Kalis gas serta kalis air' (gas-proof and waterproof) ensures the Jovian atmosphere does not contaminate the crops and nutrient liquid never leaks!"
+  aiThinking="The material constraint 'kalis gas serta kalis air' directs me to model an airtight, pressure-resistant biosphere dome!"
+  successMessage="Correct! Exact material properties ensure the research dome remains secure!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Photosynthesis Conditions Prompt 📝
+
+Let's organize the experimental variables in this logical scientific order: **[Plant Specimen] + [Photosynthesis Inputs] + [Chlorophyll Function] + [Oxygen & Glucose Output]**.
+
+<DragDropPrompt
+  title="Sequence Photosynthesis Variables"
+  instruction="Arrange the blocks to build a comprehensive photosynthesis simulation prompt:"
+  pieces={[
+    "Tumbuhan hidroponik di kubah Musytari",
+    "menerima cahaya lampu suria, air, dan karbon dioksida",
+    "untuk membolehkan klorofil menyerap tenaga cahaya,",
+    "lalu menghasilkan oksigen segar serta glukosa makanan."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Superb! Structured scientific variables produce an exact biological simulation prompt!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Scientific Variables 🔮
+
+Fill in the blanks with the essential photosynthesis conditions and durable material properties:
+
+<MagicWords
+  title="Complete the Biosphere Variables"
+  sentence="Tanaman memerlukan gas ___ dan cecair nutrien ___, manakala paip hidroponik mesti bersifat ___ agar tidak berkarat."
+  blanks={[
+    { hint: "🌱 essential gas for photosynthesis (karbon dioksida)", answers: ["karbon dioksida", "karbon dioksid"] },
+    { hint: "💧 base nutrient liquid (air)", answers: ["air", "baja", "larutan"] },
+    { hint: "🛡️ corrosion-resistant material property (kalis air / plastik)", answers: ["kalis air", "plastik", "tahan karat", "penebat"] }
+  ]}
+  successMessage="Awesome! Your scientific prompt perfectly aligns with Year 4 science curriculum standards!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal an Uncontrolled Experiment 🩺
+
+Peromfu noticed a biologically flawed instruction: *"Tanam sayur dalam kubah gelap tanpa air."* Let's heal this into a valid photosynthesis protocol specifying light, water, gas, and insulated enclosures!
+
+<PromptDoctor
+  title="Heal the Uncontrolled Hydroponic Prompt"
+  brokenPrompt="Tanam sayur dalam kubah gelap tanpa air."
+  problems={[
+    { issue: "Absence of Light", symptom: "Plants cannot perform photosynthesis in total darkness.", fix: "Sediakan pencahayaan spektrum suria penuh untuk mengaktifkan klorofil sayuran kubah" },
+    { issue: "Missing Water & Essential Gases", symptom: "What raw inputs are required to synthesize glucose?", fix: "Sediakan pencahayaan spektrum suria penuh serta salurkan bekalan air nutrien dan karbon dioksida secukupnya" },
+    { issue: "Missing Protective Enclosure", symptom: "How are the plants shielded from exterior gases?", fix: "Sediakan pencahayaan spektrum suria penuh serta salurkan bekalan air nutrien dan karbon dioksida secukupnya di dalam bekas kaca lut sinar yang kalis gas dan penebat haba, agar sayuran berfotosintesis menghasilkan oksigen segar." }
+  ]}
+  healedPrompt="Sediakan pencahayaan spektrum suria penuh serta salurkan bekalan air nutrien dan karbon dioksida secukupnya di dalam bekas kaca lut sinar yang kalis gas dan penebat haba, agar sayuran berfotosintesis menghasilkan oksigen segar."
+  successMessage="Brilliant! You healed an impossible command into a rigorous, internationally certified greenhouse photosynthesis protocol!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Jupiter Science Pioneer! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, young researcher! You have mastered the Year 4 Science challenge in Jupiter's South Equatorial Belt by commanding AI with authentic material properties and essential photosynthesis conditions!
+</Panel>
+
+<LevelComplete
+  levelSlug="10-4-sains-sifat-bahan-fotosintesis"
+  stars={3}
+  message="Congratulations! You mastered material properties and photosynthesis on Jupiter!"
+/>
+</Section>

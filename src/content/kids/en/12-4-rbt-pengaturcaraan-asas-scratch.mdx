@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Methane Fog Plains of Uranus, the Design & Technology (RBT) World! I am Peromfu, your Year 4 computational thinking mentor. Today, we navigate the ice plains by programming our rover using visual block-based algorithm concepts (Scratch). We will learn how to engineer algorithmic prompts incorporating Sequential Control Structures, Flowcharts, and Block Logics!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Visual block programming requires step-by-step sequential instructions that never skip steps. If we casually ask an AI to "Drive the rover and don't hit ice rocks", it might guess erratic trajectories! But when we enforce an algorithmic sequence—"1. When green flag clicked, 2. Move 10 steps, 3. Scan with ultrasonic distance sensor, 4. Turn 90 degrees"—the AI adheres to computational logic flawlessly!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Identify the Algorithmic Control Structure 📡
+
+Our icy explorer must drive forward, scan a methane crystal, and then sound a success buzzer. What type of control structure executes tasks consecutively from top to bottom?
+
+<WordPredictor
+  title="Help Peromfu Identify the Control Structure!"
+  instruction="Select the accurate programming concept to complete the algorithmic instruction:"
+  sentence="Susunan langkah arahan rover yang dilaksanakan berturutan satu demi satu dari atas ke bawah dikenali sebagai struktur kawalan ____."
+  options={["jujukan", "pilihan tunggal", "pengulangan tanpa henti", "rawak"]}
+  correctAnswer="jujukan"
+  explanation="The sequential control structure ('jujukan' / sequence) executes command blocks line-by-line in orderly chronological succession without skipping!"
+  aiThinking="The sequential structure 'jujukan' instructs me to evaluate Scratch blocks in an uninterrupted linear order!"
+  successMessage="Correct! The sequential control structure ensures the rover carries out actions in strict order!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Scratch Block Algorithm Prompt 📝
+
+Let's assemble a block-based visual algorithm following standard programming logic: **[Event Starter Block] + [Motion Block] + [Sensor Scanning Block] + [Sound Output Block]**.
+
+<DragDropPrompt
+  title="Sequence the Uranus Rover Code Blocks"
+  instruction="Order the pseudocode blocks to build a valid sequential algorithm:"
+  pieces={[
+    "Apabila bendera hijau diklik,",
+    "gerakkan rover 10 langkah ke hadapan di dataran metana,",
+    "imbas suhu permukaan menggunakan penderia inframerah,",
+    "lalu bunyikan nada buzzer selesai selama 1 saat."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Splendid! The sequential arrangement of blocks constructs an executable, error-free rover program!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Flowchart & Pseudocode Symbols 🔮
+
+Fill in the blanks with correct flowchart terminology and block programming definitions:
+
+<MagicWords
+  title="Complete Flowchart & Programming Terminology"
+  sentence="Dalam carta alir, bentuk bujur menandakan terminal ___, manakala bentuk segi empat tepat menunjukkan proses ___ langkah demi langkah."
+  blanks={[
+    { hint: "🚦 oval terminal marker (Mula / Tamat)", answers: ["Mula", "Tamat", "mula", "tamat"] },
+    { hint: "⚙️ rectangle box process (arahan / tindakan / jujukan)", answers: ["arahan", "tindakan", "jujukan", "operasi"] }
+  ]}
+  successMessage="Awesome! Your understanding of flowcharts and algorithmic sequencing matches Year 4 RBT curriculum specifications!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal a Broken Non-Sequential Command 🩺
+
+Peromfu noticed a chaotic, non-algorithmic command: *"Kutip ais terus balik jangan langgar batu."* Let's heal this into a structured sequential algorithm specifying start events, sensor checks, and robot arm actions!
+
+<PromptDoctor
+  title="Heal the Fragmented Programming Command"
+  brokenPrompt="Kutip ais terus balik jangan langgar batu."
+  problems={[
+    { issue: "Missing Event Trigger", symptom: "No initiating event block to trigger program execution.", fix: "Apabila program dimulakan, gerakkan rover peninjau perlahan-lahan ke hadapan" },
+    { issue: "Unspecified Obstacle Sensing", symptom: "How does the robot measure obstacle distance?", fix: "Apabila program dimulakan, gerakkan rover perlahan-lahan, aktifkan penderia jarak untuk mengelak halangan batu ais" },
+    { issue: "Missing Sequential Completion", symptom: "What is the full sequence for arm retrieval and signal broadcast?", fix: "Apabila program dimulakan, gerakkan rover perlahan-lahan ke hadapan, gunakan penderia jarak ultrasonik untuk mengelak batu kawah, ambil sampel ais metana menggunakan lengan robotik, dan hantar isyarat selamat kembali ke stesen pangkalan." }
+  ]}
+  healedPrompt="Apabila program dimulakan, gerakkan rover perlahan-lahan ke hadapan, gunakan penderia jarak ultrasonik untuk mengelak batu kawah, ambil sampel ais metana menggunakan lengan robotik, dan hantar isyarat selamat kembali ke stesen pangkalan."
+  successMessage="Outstanding! You reformed a chaotic command into an elegant, sequential Scratch algorithm ready for autonomous rover execution!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Uranus Programming Prodigy! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, software pioneer! You have conquered the Year 4 RBT challenge on the Methane Plains of Uranus by commanding AI with Scratch block structures, sequential algorithms, and flowchart logic!
+</Panel>
+
+<LevelComplete
+  levelSlug="12-4-rbt-pengaturcaraan-asas-scratch"
+  stars={3}
+  message="Congratulations! You mastered sequential algorithms and Scratch on Uranus!"
+/>
+</Section>

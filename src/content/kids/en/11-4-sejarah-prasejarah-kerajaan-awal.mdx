@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Great White Spot on Saturn, the History World! I am Peromfu, your Year 4 historical archivist. Today, we delve into the civilization records preserved within Saturn's atmospheric memory vaults. We will master how to engineer chronological historical prompts covering the Prehistoric Eras and the Emergence of Early Malay Kingdoms!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Historical inquiries demand authentic chronological rigor. If we tell an AI to simply "Tell a story about ancient kingdoms", it might confound stone-age artifacts with metal-age ocean harbors! But when we specify precise historical boundaries—such as distinguishing Neolithic settlements from the maritime port of Kedah Tua in Bujang Valley—the AI constructs compelling narratives grounded in real archaeological evidence!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Identify the Early Maritime Kingdom 📡
+
+Our Saturnian chronometer is mapping ancient maritime trade routes along the Straits of Malacca. Which early kingdom was renowned for its Bujang Valley port and flourishing iron smelting?
+
+<WordPredictor
+  title="Help Peromfu Choose the Early Kingdom!"
+  instruction="Select the accurate Early Malay Kingdom to complete the historical prompt:"
+  sentence="Sila paparkan catatan sejarah pelabuhan maritim purba ____ yang terletak di Lembah Bujang dan masyhur dengan perdagangan besi."
+  options={["Kedah Tua", "Melaka Moden", "Singapura Baharu", "Majapahit Akhir"]}
+  correctAnswer="Kedah Tua"
+  explanation="Kedah Tua was a prominent Early Malay Kingdom dating back to the 5th century CE, centered around Bujang Valley as a major hub for maritime commerce and iron smelting!"
+  aiThinking="The keyword 'Kedah Tua' instructs me to summon authentic archaeological motifs: Bujang Valley candi ruins, trade glassware, and iron smelting relics!"
+  successMessage="Correct! Accurate historical facts allow the AI to recreate genuine historical imagery!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Sequence Prehistoric Eras Chronologically 📝
+
+Let's organize human prehistoric development in sequential order: **[Paleolithic Era] + [Mesolithic Era] + [Neolithic Era] + [Metal Age]**.
+
+<DragDropPrompt
+  title="Sequence Prehistoric Eras"
+  instruction="Arrange the blocks in accurate prehistoric chronological progression:"
+  pieces={[
+    "Manusia Zaman Paleolitik menggunakan alatan batu kasar,",
+    "kemudian Zaman Mesolitik menggunakan batu yang lebih halus,",
+    "diikuti Zaman Neolitik yang mencipta tembikar dan bercucuk tanam,",
+    "hingga Zaman Logam yang mahir melebur gangsa dan besi."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Superb! Proper historical chronology teaches AI to respect archaeological timelines without error!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Prehistoric Artifacts & Kingdoms 🔮
+
+Fill in the blanks with verified archaeological evidence and early trading kingdom names:
+
+<MagicWords
+  title="Complete Archaeological Clues"
+  sentence="Penemuan artifak tulang mawas dan gendang gangsa membuktikan kemajuan Zaman ___, manakala kerajaan ___ dan Gangga Nagara muncul sebagai pusat maritim terbilang."
+  blanks={[
+    { hint: "🗡️ prehistoric era of bronze and iron smelting (Logam)", answers: ["Logam", "logam"] },
+    { hint: "⛵ early maritime kingdom in northern Peninsular Malaysia (Kedah Tua)", answers: ["Kedah Tua", "Chih-Tu", "Chih Tu"] }
+  ]}
+  successMessage="Awesome! Your historical prompt is fortified with verified archaeological evidence!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Anachronistic Time Confusion 🩺
+
+Peromfu noticed an absurd, historically confused prompt: *"Lukis orang zaman batu naik kapal besi beli telefon."* Let's heal this into an authentic portrayal of prehistoric craft and early maritime commerce!
+
+<PromptDoctor
+  title="Heal the Anachronistic History Prompt"
+  brokenPrompt="Lukis orang zaman batu naik kapal besi beli telefon."
+  problems={[
+    { issue: "Historical Anachronism", symptom: "Carelessly mixes modern consumer tech with stone age life.", fix: "Huraikan kehidupan masyarakat Zaman Neolitik yang menggunakan tembikar tanah liat dan beliung batu" },
+    { issue: "Missing Trade Context", symptom: "How should early seafaring merchants be represented?", fix: "Huraikan perbezaan antara petempatan Zaman Neolitik dengan pedagang kapal layar Kerajaan Kedah Tua" },
+    { issue: "Missing Authentic Commerce", symptom: "What were the genuine trade commodities at Bujang Valley?", fix: "Gambarkan pedagang maritim Kerajaan Kedah Tua di pelabuhan Lembah Bujang yang memunggah damar, rempah-ratus, dan tembikar di samping kapal layar kayu tradisional, berlandaskan catatan sejarah abad awal." }
+  ]}
+  healedPrompt="Gambarkan pedagang maritim Kerajaan Kedah Tua di pelabuhan Lembah Bujang yang memunggah damar, rempah-ratus, dan tembikar di samping kapal layar kayu tradisional, berlandaskan catatan sejarah abad awal."
+  successMessage="Brilliant! You reformed anachronistic nonsense into a scholarly, historically sound reconstruction of the Early Malay Kingdoms!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Saturn History Master! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, young historian! You have mastered the Year 4 History challenge at Saturn's Great White Spot by commanding AI with authentic prehistoric timelines and the heritage of Early Malay Kingdoms!
+</Panel>
+
+<LevelComplete
+  levelSlug="11-4-sejarah-prasejarah-kerajaan-awal"
+  stars={3}
+  message="Congratulations! You mastered prehistoric eras and early kingdoms on Saturn!"
+/>
+</Section>

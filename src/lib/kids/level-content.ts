@@ -150,6 +150,14 @@ const L_en__12_3_rbt_algoritma_litar_elektrik = () => import("@/content/kids/en/
 const L_en__13_1_psv_warna_imaginasi = () => import("@/content/kids/en/13-1-psv-warna-imaginasi.mdx");
 const L_en__13_2_psv_warna_sekunder_jalinan = () => import("@/content/kids/en/13-2-psv-warna-sekunder-jalinan.mdx");
 const L_en__13_3_psv_media_campuran_corak = () => import("@/content/kids/en/13-3-psv-media-campuran-corak.mdx");
+const L_en__6_4_bm_ayat_majmuk_peribahasa = () => import("@/content/kids/en/6-4-bm-ayat-majmuk-peribahasa.mdx");
+const L_en__7_4_english_past_continuous_adverbs = () => import("@/content/kids/en/7-4-english-past-continuous-adverbs.mdx");
+const L_en__8_4_matematik_pecahan_perpuluhan = () => import("@/content/kids/en/8-4-matematik-pecahan-perpuluhan.mdx");
+const L_en__9_4_moral_tanggungjawab_komuniti = () => import("@/content/kids/en/9-4-moral-tanggungjawab-komuniti.mdx");
+const L_en__10_4_sains_sifat_bahan_fotosintesis = () => import("@/content/kids/en/10-4-sains-sifat-bahan-fotosintesis.mdx");
+const L_en__11_4_sejarah_prasejarah_kerajaan_awal = () => import("@/content/kids/en/11-4-sejarah-prasejarah-kerajaan-awal.mdx");
+const L_en__12_4_rbt_pengaturcaraan_asas_scratch = () => import("@/content/kids/en/12-4-rbt-pengaturcaraan-asas-scratch.mdx");
+const L_en__13_4_psv_kolaj_cetakan = () => import("@/content/kids/en/13-4-psv-kolaj-cetakan.mdx");
 const L_es__1_1_meet_peromfu = () => import("@/content/kids/es/1-1-meet-peromfu.mdx");
 const L_es__1_2_first_words = () => import("@/content/kids/es/1-2-first-words.mdx");
 const L_es__1_3_being_clear = () => import("@/content/kids/es/1-3-being-clear.mdx");
@@ -402,6 +410,14 @@ const L_ms__12_3_rbt_algoritma_litar_elektrik = () => import("@/content/kids/ms/
 const L_ms__13_1_psv_warna_imaginasi = () => import("@/content/kids/ms/13-1-psv-warna-imaginasi.mdx");
 const L_ms__13_2_psv_warna_sekunder_jalinan = () => import("@/content/kids/ms/13-2-psv-warna-sekunder-jalinan.mdx");
 const L_ms__13_3_psv_media_campuran_corak = () => import("@/content/kids/ms/13-3-psv-media-campuran-corak.mdx");
+const L_ms__6_4_bm_ayat_majmuk_peribahasa = () => import("@/content/kids/ms/6-4-bm-ayat-majmuk-peribahasa.mdx");
+const L_ms__7_4_english_past_continuous_adverbs = () => import("@/content/kids/ms/7-4-english-past-continuous-adverbs.mdx");
+const L_ms__8_4_matematik_pecahan_perpuluhan = () => import("@/content/kids/ms/8-4-matematik-pecahan-perpuluhan.mdx");
+const L_ms__9_4_moral_tanggungjawab_komuniti = () => import("@/content/kids/ms/9-4-moral-tanggungjawab-komuniti.mdx");
+const L_ms__10_4_sains_sifat_bahan_fotosintesis = () => import("@/content/kids/ms/10-4-sains-sifat-bahan-fotosintesis.mdx");
+const L_ms__11_4_sejarah_prasejarah_kerajaan_awal = () => import("@/content/kids/ms/11-4-sejarah-prasejarah-kerajaan-awal.mdx");
+const L_ms__12_4_rbt_pengaturcaraan_asas_scratch = () => import("@/content/kids/ms/12-4-rbt-pengaturcaraan-asas-scratch.mdx");
+const L_ms__13_4_psv_kolaj_cetakan = () => import("@/content/kids/ms/13-4-psv-kolaj-cetakan.mdx");
 
 const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLevelContent }>>> = {
   ar: {
@@ -532,6 +548,14 @@ const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLe
     "13-1-psv-warna-imaginasi": L_en__13_1_psv_warna_imaginasi,
     "13-2-psv-warna-sekunder-jalinan": L_en__13_2_psv_warna_sekunder_jalinan,
     "13-3-psv-media-campuran-corak": L_en__13_3_psv_media_campuran_corak,
+    "6-4-bm-ayat-majmuk-peribahasa": L_en__6_4_bm_ayat_majmuk_peribahasa,
+    "7-4-english-past-continuous-adverbs": L_en__7_4_english_past_continuous_adverbs,
+    "8-4-matematik-pecahan-perpuluhan": L_en__8_4_matematik_pecahan_perpuluhan,
+    "9-4-moral-tanggungjawab-komuniti": L_en__9_4_moral_tanggungjawab_komuniti,
+    "10-4-sains-sifat-bahan-fotosintesis": L_en__10_4_sains_sifat_bahan_fotosintesis,
+    "11-4-sejarah-prasejarah-kerajaan-awal": L_en__11_4_sejarah_prasejarah_kerajaan_awal,
+    "12-4-rbt-pengaturcaraan-asas-scratch": L_en__12_4_rbt_pengaturcaraan_asas_scratch,
+    "13-4-psv-kolaj-cetakan": L_en__13_4_psv_kolaj_cetakan,
   },
   es: {
     "1-1-meet-peromfu": L_es__1_1_meet_peromfu,
@@ -808,6 +832,14 @@ const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLe
     "13-1-psv-warna-imaginasi": L_ms__13_1_psv_warna_imaginasi,
     "13-2-psv-warna-sekunder-jalinan": L_ms__13_2_psv_warna_sekunder_jalinan,
     "13-3-psv-media-campuran-corak": L_ms__13_3_psv_media_campuran_corak,
+    "6-4-bm-ayat-majmuk-peribahasa": L_ms__6_4_bm_ayat_majmuk_peribahasa,
+    "7-4-english-past-continuous-adverbs": L_ms__7_4_english_past_continuous_adverbs,
+    "8-4-matematik-pecahan-perpuluhan": L_ms__8_4_matematik_pecahan_perpuluhan,
+    "9-4-moral-tanggungjawab-komuniti": L_ms__9_4_moral_tanggungjawab_komuniti,
+    "10-4-sains-sifat-bahan-fotosintesis": L_ms__10_4_sains_sifat_bahan_fotosintesis,
+    "11-4-sejarah-prasejarah-kerajaan-awal": L_ms__11_4_sejarah_prasejarah_kerajaan_awal,
+    "12-4-rbt-pengaturcaraan-asas-scratch": L_ms__12_4_rbt_pengaturcaraan_asas_scratch,
+    "13-4-psv-kolaj-cetakan": L_ms__13_4_psv_kolaj_cetakan,
   },
 };
 
