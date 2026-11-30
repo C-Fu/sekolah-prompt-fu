@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Dragon Storm Expanse on Saturn, the History World! I am Peromfu, your Year 5 royal court historian. Today, we open the chronicles of the Malacca Malay Sultanate preserved within the atmospheric memory banks of Saturn. We will learn how to engineer authoritative historical prompts covering Distinguished Personalities (Tokoh Terbilang), the Four-Fold Dignitary Administrative System, and Sovereignty!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? The golden age of a civilization is forged through visionary leadership, institutional integrity, and citizen loyalty. If we ask an AI to simply "Tell a story about Hang Tuah and the king", it may blend myth without factual historical context! But when we specify designated historical roles—differentiating the statecraft wisdom of Bendahara Tun Perak from the maritime valor of Laksamana Hang Tuah—the AI composes historically rigorous accounts grounded in authentic classical texts!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Identify the Prime Minister Role (Bendahara) 📡
+
+Within the Four-Fold Dignitary System of the Malacca Malay Sultanate, which dignitary served as the chief administrative advisor to the Sultan and head of government?
+
+<WordPredictor
+  title="Help Peromfu Identify the Chief Minister!"
+  instruction="Select the accurate historical office to complete the prompt:"
+  sentence="Jawatan pembesar utama yang bertindak sebagai ketua pentadbir kerajaan dan penasihat raja di Melaka dipegang oleh ____."
+  options={["Bendahara", "Syahbandar", "Temenggung", "Laksamana"]}
+  correctAnswer="Bendahara"
+  explanation="The Bendahara (such as Bendahara Tun Perak) was the chief royal advisor, head of civil administration, and regent during the Sultan's absence!"
+  aiThinking="The title 'Bendahara' prompts me to render diplomatic statecraft, the Laws of Malacca (Undang-Undang Melaka), and strategic council governance!"
+  successMessage="Correct! The Bendahara steered the stability and commercial glory of Malacca!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build the Four-Fold Administrative Hierarchy 📝
+
+Let's organize the royal governing hierarchy in proper constitutional order: **[Sovereign Sultan] + [Chief Minister Bendahara] + [City Justice Temenggung] + [Naval Commander Laksamana]**.
+
+<DragDropPrompt
+  title="Sequence the Four-Fold Governing Dignitaries"
+  instruction="Arrange the blocks in proper administrative governance hierarchy:"
+  pieces={[
+    "Sultan memerintah sebagai lambang kedaulatan negeri,",
+    "dibantu oleh Bendahara sebagai penasihat utama pentadbiran,",
+    "Temenggung yang menjaga keselamatan kota dan keadilan darat,",
+    "serta Laksamana sebagai ketua angkatan laut perkasa."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Superb! Your administrative hierarchy accurately mirrors the classical governance structure of the Malacca Sultanate!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Distinguished Personalities 🔮
+
+Fill in the blanks with the verified names and contributions of Malacca's legendary leaders:
+
+<MagicWords
+  title="Complete Distinguished Historical Figures"
+  sentence="Pengasas kerajaan Melaka yang berwawasan ialah ___, manakala kebijaksanaan diplomasi antarabangsa dipimpin oleh Bendahara ___."
+  blanks={[
+    { hint: "👑 founder of the Malacca Malay Sultanate (Parameswara)", answers: ["Parameswara", "Sultan Iskandar Shah"] },
+    { hint: "📜 illustrious Grand Bendahara (Tun Perak)", answers: ["Tun Perak", "Bendahara Tun Perak"] }
+  ]}
+  successMessage="Awesome! Your knowledge of Malacca's founding leaders matches Year 5 history syllabus benchmarks!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Confused Role Blending 🩺
+
+Peromfu noticed a chaotic, historically inaccurate prompt: *"Hang Tuah jadi sultan terus perang roket lawan lanun."* Let's heal this into an authentic portrayal of Admiral Hang Tuah's naval duty and undying loyalty to the sovereign Sultan of Malacca!
+
+<PromptDoctor
+  title="Heal the Distorted Malacca History Prompt"
+  brokenPrompt="Hang Tuah jadi sultan terus perang roket lawan lanun."
+  problems={[
+    { issue: "Role Conflation", symptom: "Hang Tuah was not the Sultan, but the Laksamana (Fleet Admiral).", fix: "Gambarkan peranan Laksamana Hang Tuah sebagai ketua angkatan laut Kesultanan Melayu Melaka" },
+    { issue: "Anachronistic Weapons", symptom: "Erroneously attributes modern sci-fi weapons to maritime Malacca.", fix: "Gambarkan peranan Laksamana Hang Tuah mengemudi armada perahu layar menjaga keselamatan laluan Selat Melaka" },
+    { issue: "Missing Duty & Royal Allegiance", symptom: "How is his classical chivalry and loyalty to the crown portrayed?", fix: "Gambarkan keperwiraan Laksamana Hang Tuah mengemudi armada perahu layar tradisional di Selat Melaka, menumpaskan ancaman lanun berlandaskan undang-undang laut Melaka, dan menjunjung taat setia mutlak kepada kedaulatan Sultan Melaka." }
+  ]}
+  healedPrompt="Gambarkan keperwiraan Laksamana Hang Tuah mengemudi armada perahu layar tradisional di Selat Melaka, menumpaskan ancaman lanun berlandaskan undang-undang laut Melaka, dan menjunjung taat setia mutlak kepada kedaulatan Sultan Melaka."
+  successMessage="Masterful! You restored an absurd mashup into a historically authentic tribute to the warrior ethics of the Malacca Sultanate!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Saturn Court Chronicler! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, royal chronicler! You have conquered the Year 5 History challenge in Saturn's Dragon Storm Expanse by commanding AI with the Four-Fold Dignitary system and the inspiring legacy of the Malacca Sultanate!
+</Panel>
+
+<LevelComplete
+  levelSlug="11-5-sejarah-tokoh-terbilang-kedaulatan"
+  stars={3}
+  message="Congratulations! You mastered the Malacca Sultanate dignitaries on Saturn!"
+/>
+</Section>

@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Lembangan Raditladi di Utarid, Planet Pendidikan Moral! Saya Peromfu, pembimbing integriti anda di Tahun 5. Hari ini kita meneroka kawasan penempatan geologi yang bertingkat dan penuh cabaran etika. Kita akan belajar merangka prompt berprinsip yang menekankan Keadilan Pengagihan Tugas, Keberanian Mempertahankan Kebenaran, dan Ketelusan Integriti!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Keadilan bukan bermaksud semua orang mendapat perkara yang sama rata tanpa mengira keperluan, sebaliknya memberikan hak secara saksama dan adil mengikut bebanan tugas. Jika kita meminta AI "Bagi tugas secara rawak", ia mungkin membebankan rakan yang kurang mahir. Tetapi jika kita menetapkan prinsip keadilan dan ketelusan, AI akan merangka jadual giliran tugas yang adil, telus, dan dihormati oleh semua anggota komuniti!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Nilai Keadilan Saksama 📡
+
+Ketua ekspedisi Raditladi perlu membahagikan jadual rondaan stesen luar. Tindakan beretika manakah yang paling wajar diarahkan kepada AI bagi memastikan keadilan terlaksana?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Nilai Keadilan!"
+  instruction="Pilih frasa etika keadilan yang tepat untuk melengkapkan arahan prompt:"
+  sentence="Sila agihkan giliran bertugas rondaan stesen secara adil ____ semua anggota memikul tanggungjawab mengikut keupayaan fizikal masing-masing."
+  options={["berdasarkan pertimbangan saksama agar", "dengan mengutamakan kawan rapat supaya", "secara paksaan tegar walaupun", "mengikut bayaran wang kerana"]}
+  correctAnswer="berdasarkan pertimbangan saksama agar"
+  explanation="'Berdasarkan pertimbangan saksama agar' menegakkan nilai keadilan moral yang mengiktiraf kebolehan dan keperluan setiap individu tanpa pilih kasih!"
+  aiThinking="Prinsip 'pertimbangan saksama' mengarahkan saya menyusun giliran bertugas yang seimbang dari segi bebanan masa dan tahap keletihan kru!"
+  successMessage="Tepat sekali! Pertimbangan saksama menjamin keharmonian dan keadilan dalam pasukan!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Keberanian Moral Mempertahankan Kebenaran 📝
+
+Mari kita susun arahan integriti mengikut urutan: **[Prinsip Integriti] + [Tindakan Berani] + [Keadilan Prosedur] + [Kesan Kebenaran]**.
+
+<DragDropPrompt
+  title="Susun Arahan Keberanian Moral Raditladi"
+  instruction="Susun blok etika untuk membina prompt integriti yang berani dan telus:"
+  pieces={[
+    "Apabila berlaku kesilapan rekod data stesen,",
+    "setiap anggota hendaklah berani menegakkan kebenaran secara jujur,",
+    "dengan melaporkan fakta sebenar tanpa menyembunyikan bukti,",
+    "demi memelihara keadilan dan keselamatan seluruh ekspedisi."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Susunan nilai keberanian moral dan kejujuran menegakkan integriti stesen dengan cemerlang!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Nilai Keadilan & Kejujuran 🔮
+
+Lengkapkan tempat kosong dengan nilai moral murni berkaitan ketelusan dan keadilan:
+
+<MagicWords
+  title="Lengkapkan Nilai Integriti Moral"
+  sentence="Seorang pemimpin stesen yang berwibawa sentiasa bersikap ___ dalam membuat keputusan dan mempunyai ___ untuk mengakui kesilapan."
+  blanks={[
+    { hint: "⚖️ nilai adil / saksama (adil / telus / saksama)", answers: ["adil", "telus", "saksama"] },
+    { hint: "🦁 sifat berani / keberanian moral (keberanian / integriti)", answers: ["keberanian", "integriti", "kejujuran"] }
+  ]}
+  successMessage="Syabas! Nilai moral yang anda lengkapkan membentuk asas etika kepimpinan yang berwibawa!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Ketidakadilan Pilih Kasih 🩺
+
+Peromfu melihat arahan pentadbiran yang berat sebelah: *"Bagi kawan baik rehat lama, bagi orang baru kerja sampai penat."* Mari kita rawat arahan ini menjadi polisi pengagihan tugasan yang telus, adil, dan berprinsip moral tinggi!
+
+<PromptDoctor
+  title="Rawat Prompt Ketidakadilan Tugas Utarid"
+  brokenPrompt="Bagi kawan baik rehat lama, bagi orang baru kerja sampai penat."
+  problems={[
+    { issue: "Sikap Pilih Kasih & Tidak Adil", symptom: "Mendiskriminasi anggota baharu dan mengutamakan kroni.", fix: "Rangka jadual giliran bertugas stesen berdasarkan prinsip keadilan sejagat" },
+    { issue: "Ketiadaan Kriteria Telus", symptom: "Bagaimanakah beban tugas diukur secara saksama?", fix: "Rangka jadual giliran bertugas stesen berdasarkan prinsip keadilan dengan membahagikan jam kerja dan rehat secara sama rata mengikut kepakaran" },
+    { issue: "Tiada Mekanisme Semakan Terbuka", symptom: "Bagaimanakah ketelusan dapat dipastikan?", fix: "Rangka jadual giliran bertugas stesen berlandaskan prinsip keadilan mutlak, bahagikan waktu kerja dan rehat secara saksama mengikut keupayaan anggota, serta paparkan jadual tersebut secara telus agar hak kebajikan setiap kru terpelihara." }
+  ]}
+  healedPrompt="Rangka jadual giliran bertugas stesen berlandaskan prinsip keadilan mutlak, bahagikan waktu kerja dan rehat secara saksama mengikut keupayaan anggota, serta paparkan jadual tersebut secara telus agar hak kebajikan setiap kru terpelihara."
+  successMessage="Luar biasa! Arahan berat sebelah berjaya dirawat menjadi piagam keadilan dan etika profesional bertaraf teladan!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Pejuang Keadilan Raditladi! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah, pemimpin beretika! Anda telah menakluki cabaran Pendidikan Moral Tahun 5 di Lembangan Raditladi Utarid dengan membimbing AI menjunjung tinggi keadilan saksama, integriti telus, dan keberanian mempertahankan kebenaran!
+</Panel>
+
+<LevelComplete
+  levelSlug="9-5-moral-keadilan-keberanian"
+  stars={3}
+  message="Tahniah! Anda menguasai keadilan dan keberanian moral di Utarid!"
+/>
+</Section>

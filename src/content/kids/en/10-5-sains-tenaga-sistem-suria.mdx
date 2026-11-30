@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Polar Cyclone Ring on Jupiter, the Science World! I am Peromfu, your Year 5 astrophysicist. Today, we explore the awe-inspiring cyclonic vortex storms dancing around Jupiter's polar cap. We will learn how to engineer scientific prompts centered on Energy Transformations, Renewable Energy Sources, and Solar System Orbital Dynamics!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Energy can neither be created nor destroyed; it only transforms from one state to another. If we tell an AI to simply "Analyze Jupiter's storm", it misses the vital link between atmospheric kinetic energy and habitat power generation! But when we specify scientific laws—such as "Transform atmospheric kinetic wind energy into electrical power via electromagnetic turbines"—the AI constructs authentic physical models!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Identify the Sustainable Renewable Energy 📡
+
+Our Jovian polar station requires an inexhaustible, sustainable power source to heat its scientific biosphere. Which energy classification represents inexhaustible natural sources?
+
+<WordPredictor
+  title="Help Peromfu Choose the Renewable Energy Classification!"
+  instruction="Select the accurate scientific classification to complete the prompt:"
+  sentence="Penjana kuasa stesen angkasa menggunakan tenaga ____ daripada sinaran matahari dan tenaga angin yang tidak akan pupus."
+  options={["boleh baharu", "bahan api fosil", "arang batu pupus", "minyak mentah"]}
+  correctAnswer="boleh baharu"
+  explanation="Renewable energy ('tenaga boleh baharu' / solar, wind, hydro) continuously replenishes naturally and will never deplete!"
+  aiThinking="The classification 'tenaga boleh baharu' prompts me to model solar photovoltaic arrays and atmospheric wind generator grids!"
+  successMessage="Correct! Renewable energy ensures the long-term sustainability of the polar habitat!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build an Energy Transformation Chain 📝
+
+Let's organize the physical transformation of energy in proper scientific order: **[Initial Source Energy] + [Absorption Mechanism] + [Conversion Process] + [Final Useful Energy Forms]**.
+
+<DragDropPrompt
+  title="Sequence the Energy Transformation Chain"
+  instruction="Arrange the blocks to build a complete scientific energy transformation prompt:"
+  pieces={[
+    "Sinaran cahaya matahari membekalkan tenaga suria,",
+    "diserap oleh panel sel fotovoltaik stesen kutub Musytari,",
+    "lalu diubah menjadi tenaga elektrik yang disimpan dalam bateri,",
+    "untuk menghasilkan tenaga haba dan cahaya di dalam kubah penyelidikan."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Superb! Your energy transformation chain aligns strictly with Year 5 scientific laws of conservation!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Solar System Orbital Motions 🔮
+
+Fill in the blanks with the correct planetary motion and orbital mechanics terminology:
+
+<MagicWords
+  title="Complete Planetary Movements"
+  sentence="Musytari berputar pada paksinya dari barat ke timur menyebabkan kejadian ___, manakala peredarannya mengelilingi matahari mengikut ___ yang berbentuk elips."
+  blanks={[
+    { hint: "⏳ planetary axial rotation effect (siang dan malam)", answers: ["siang dan malam", "siang malam"] },
+    { hint: "🪐 pathway revolving around the Sun (orbit)", answers: ["orbit", "garis orbit"] }
+  ]}
+  successMessage="Awesome! Your astronomical orbital definitions are accurate and scientifically grounded!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Violations of Conservation Laws 🩺
+
+Peromfu noticed a scientifically invalid prompt: *"Cipta tenaga elektrik daripada ketiadaan apa-apa buat selama-lamanya."* Let's heal this into a valid thermodynamic protocol harvesting atmospheric kinetic storm energy!
+
+<PromptDoctor
+  title="Heal the Broken Energy Conservation Prompt"
+  brokenPrompt="Cipta tenaga elektrik daripada ketiadaan apa-apa buat selama-lamanya."
+  problems={[
+    { issue: "Violation of Conservation of Energy", symptom: "Energy cannot be conjured from nothingness.", fix: "Manfaatkan tenaga kinetik daripada ribut angin atmosfera Musytari" },
+    { issue: "Missing Conversion Hardware", symptom: "What mechanical transducer converts the wind force?", fix: "Manfaatkan tenaga kinetik ribut angin melalui turbin aerodinamik stesen kutub" },
+    { issue: "Missing Useful Thermal Destination", symptom: "How is the converted electricity deployed?", fix: "Manfaatkan tenaga kinetik daripada ribut taufan polar Musytari menggunakan turbin angin aerodinamik, ubahkannya kepada tenaga elektrik berkuasa tinggi, dan salurkan untuk membekalkan tenaga haba bagi melindungi kubah stesen daripada suhu sejuk melampau." }
+  ]}
+  healedPrompt="Manfaatkan tenaga kinetik daripada ribut taufan polar Musytari menggunakan turbin angin aerodinamik, ubahkannya kepada tenaga elektrik berkuasa tinggi, dan salurkan untuk membekalkan tenaga haba bagi melindungi kubah stesen daripada suhu sejuk melampau."
+  successMessage="Brilliant transformation! You replaced a pseudo-scientific violation with a robust, authentic renewable energy harvesting protocol!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Jupiter Energy Maestro! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, astrophysicist! You have conquered the Year 5 Science challenge in Jupiter's Polar Cyclone Ring by commanding AI with energy transformations, renewable resources, and Solar System orbital laws!
+</Panel>
+
+<LevelComplete
+  levelSlug="10-5-sains-tenaga-sistem-suria"
+  stars={3}
+  message="Congratulations! You mastered energy and the Solar System on Jupiter!"
+/>
+</Section>

@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the highlands of Lada Terra on Venus, the Mathematics World! I am Peromfu, your Year 5 logistics analyst. Today, we oversee the critical resource budgeting and cargo distribution for our volcanic research base. We will learn how to engineer mathematical prompts utilizing Percentages, Ratios, and Proportions!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Ratios and percentages serve as the universal language of logistical data science. If we casually ask an AI to "Save battery and bring plenty of water", the instruction cannot be computationally verified. But when we specify precise mathematical constraints—such as "The ratio of water to oxygen canisters must be 2:3, and reserve battery percentage must stay above 25%"—the AI allocates cargo with zero margin of error!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Calculate Reserve Percentage 📡
+
+The Lada Terra base holds 500 units of solar power capacity. If our protocol dictates preserving exactly 20% as an untouchable emergency reserve, how many units must be safeguarded?
+
+<WordPredictor
+  title="Help Peromfu Calculate the Reserve Percentage!"
+  instruction="Select the accurate numerical value to complete the prompt:"
+  sentence="Sila simpan 20% daripada jumlah 500 unit tenaga, iaitu bersamaan tepat ____ unit tenaga rizab kecemasan."
+  options={["100", "50", "200", "25"]}
+  correctAnswer="100"
+  explanation="20% of 500 = (20 / 100) × 500 = 100 energy units!"
+  aiThinking="Calculating 20% of 500 establishes an exact 100-unit safety threshold that must never be drawn during routine exploration!"
+  successMessage="Correct! Accurate percentage computation guarantees that the habitat maintains its life-support reserve!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Cargo Ratio Logistics Prompt 📝
+
+Let's assemble a structured resource allocation prompt in this sequence: **[Cargo System] + [Numerical Ratio] + [Percentage Threshold] + [Sum Verification]**.
+
+<DragDropPrompt
+  title="Sequence the Lada Terra Logistics Directive"
+  instruction="Order the blocks to build a rigorous resource allocation instruction:"
+  pieces={[
+    "Pengagihan muatan modul roket",
+    "mesti mematuhi nisbah makanan kepada air iaitu 1:3,",
+    "dengan memastikan berat keseluruhan tidak melebihi 80% kapasiti,",
+    "serta sahkan bahawa jumlah nisbah memenuhi jumlah 4 bahagian seimbang."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Superb! Combining ratio proportions with maximum percentage caps establishes an airtight logistical blueprint!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Matching Ratios & Percentages 🔮
+
+Fill in the blanks with the complementary ratio value and percentage equivalent:
+
+<MagicWords
+  title="Complete Ratio & Percentage Equivalents"
+  sentence="Nisbah bateri penyejuk kepada motor ialah 2:___, yang mewakili peratusan penyejuk sebanyak 40% dan motor sebanyak ___%."
+  blanks={[
+    { hint: "🔢 complementary ratio term (3)", answers: ["3"] },
+    { hint: "📊 complementary percentage to 100% (60%)", answers: ["60%", "60"] }
+  ]}
+  successMessage="Awesome! Your ratio-to-percentage transformations are mathematically balanced!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Loose, Subjective Estimates 🩺
+
+Peromfu noticed careless logistical notes: *"Muatkan barang banyak-banyak, lebihkan air sikit, jangan berat sangat."* Let's heal this into a mathematically bounded prompt with explicit ratios, percentage bounds, and capacity verifications!
+
+<PromptDoctor
+  title="Heal the Vague Logistics Directive"
+  brokenPrompt="Muatkan barang banyak-banyak, lebihkan air sikit, jangan berat sangat."
+  problems={[
+    { issue: "Vague Quantity Description", symptom: "What is the exact ratio between water and food rations?", fix: "Kira agihan kargo mengikut nisbah tepat 2 bahagian air kepada 1 bahagian makanan (2:1)" },
+    { issue: "Missing Capacity Cap", symptom: "What is the maximum permissible payload percentage?", fix: "Kira agihan kargo mengikut nisbah 2:1 antara air dan makanan dengan mengehadkan muatan kepada maksimum 75% daripada had roket" },
+    { issue: "Missing Reserve Allocation", symptom: "How is the remaining 25% payload capacity utilized?", fix: "Kira agihan kargo mengikut nisbah 2:1 antara air dan makanan, hadkan muatan keseluruhan kepada 75% daripada kapasiti roket, dan tetapkan baki 25% sebagai ruang rizab peralatan saintifik kecemasan." }
+  ]}
+  healedPrompt="Kira agihan kargo mengikut nisbah 2:1 antara air dan makanan, hadkan muatan keseluruhan kepada 75% daripada kapasiti roket, dan tetapkan baki 25% sebagai ruang rizab peralatan saintifik kecemasan."
+  successMessage="Outstanding! You upgraded loose guesses into a rock-solid mathematical cargo manifest!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Venus Logistics Master! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, mathematician! You have conquered the Year 5 Mathematics challenge at Lada Terra on Venus by commanding AI with strict percentage thresholds and proportional ratios!
+</Panel>
+
+<LevelComplete
+  levelSlug="8-5-matematik-peratus-nisbah"
+  stars={3}
+  message="Congratulations! You mastered percentages and ratios on Venus!"
+/>
+</Section>

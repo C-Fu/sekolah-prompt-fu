@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Epsilon Ring Shard on Uranus, the Design & Technology (RBT) World! I am Peromfu, your Year 5 mechatronics and engineering mentor. Today, we visit an orbiting research station experimenting with automated electrical circuitry and sustainable closed-loop aquaponic ecosystems. We will learn how to engineer technical prompts specifying Electrical Schematics, Switch/Motor Components, and Aquaponic Cycles!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Engineering design blends physical electrical hardware with natural symbiotic biology. In an aquaponic system, fish waste is converted by beneficial bacteria into nutrients for vegetables, while plant roots naturally filter the water returning to the fish tank. When we specify electrical hardware—such as solar DC pumps, control switches, and water-level floats—the AI produces sustainable, working engineering prototypes!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose the Circuit Control Component 📡
+
+When designing an automated aquaponic water circulation circuit, which electrical component connects or breaks the flow of electric current to control the pump?
+
+<WordPredictor
+  title="Help Peromfu Choose the Electrical Component!"
+  instruction="Select the accurate electrical component to complete the technical prompt:"
+  sentence="Sila pasangkan komponen ____ pada litar pam akuaponik untuk menyambung atau memutuskan aliran arus elektrik secara selamat."
+  options={["suis", "mentol", "dawai pemanas", "magnet"]}
+  correctAnswer="suis"
+  explanation="The switch ('suis') connects or breaks an electrical circuit to safely control the operation of motorized appliances!"
+  aiThinking="The component 'suis' instructs me to diagram circuit schematics featuring standardized open and closed switch symbols!"
+  successMessage="Correct! The switch component provides essential, safe circuit control!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build an Aquaponic Symbiosis Cycle 📝
+
+Let's organize the ecological aquaponic loop in proper functional sequence: **[Fish Tank & Waste] + [Solar Water Pump] + [Biological Plant Filtration] + [Filtered Clean Water Return]**.
+
+<DragDropPrompt
+  title="Sequence the Uranus Aquaponic Cycle"
+  instruction="Arrange the blocks to assemble a complete closed-loop aquaponic prompt:"
+  pieces={[
+    "Sisa ammonia daripada kolam ikan air tawar",
+    "disedut naik menggunakan pam elektrik berkuasa suria,",
+    "diserap oleh bakteria baik dan akar tanaman sayuran sebagai nutrien,",
+    "lalu mengalirkan air yang telah ditapis bersih kembali ke tangki ikan."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Superb! Your closed-loop aquaponic cycle precisely models Year 5 sustainable technology design principles!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Circuit & Aquaponic Mechanisms 🔮
+
+Fill in the blanks with verified electrical and aquaponic design terms:
+
+<MagicWords
+  title="Complete Aquaponic Circuit Terminology"
+  sentence="Sistem akuaponik kaedah ___ menggunakan loceng sifon untuk mengawal takungan air, manakala litar elektrik digerakkan oleh motor ___."
+  blanks={[
+    { hint: "🌊 ebb and flow method (pasang surut)", answers: ["pasang surut", "Ebb and Flow", "takung"] },
+    { hint: "⚡ direct current pump motor (arus terus / DC)", answers: ["arus terus", "DC", "elektrik", "pam"] }
+  ]}
+  successMessage="Awesome! Your technical knowledge of electrical loads and aquaponic plumbing is spot on!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal an Unsafe, Switchless Circuit 🩺
+
+Peromfu noticed a dangerous, unregulated wiring sketch: *"Sambung wayar bateri terus ke pam tak payah suis nanti pokok mati."* Let's heal this into a safe, illustrated electrical schematic complete with fuses, switches, and symbiotic plumbing!
+
+<PromptDoctor
+  title="Heal the Hazardous Wiring Directive"
+  brokenPrompt="Sambung wayar bateri terus ke pam tak payah suis nanti pokok mati."
+  problems={[
+    { issue: "Short-Circuit Hazard & No Control", symptom: "No switch to safely cut power or prevent motor burnout.", fix: "Reka bentuk litar elektrik pam akuaponik yang dilengkapi suis kawalan keselamatan" },
+    { issue: "Missing Protective Elements", symptom: "How is voltage overflow prevented?", fix: "Reka bentuk litar elektrik pam akuaponik lengkap dengan bateri, fius perlindungan, dan suis kawalan" },
+    { issue: "Unintegrated Ecological Cycle", symptom: "How does the pump regulate the ebb-and-flow cycle?", fix: "Reka bentuk litar elektrik bergambar pam akuaponik lengkap dengan bateri, fius keselamatan, suis mikro, dan motor pam air arus terus, yang menyalurkan nutrien secara kitaran pasang surut antara kolam ikan dan palung tanaman hidroponik." }
+  ]}
+  healedPrompt="Reka bentuk litar elektrik bergambar pam akuaponik lengkap dengan bateri, fius keselamatan, suis mikro, dan motor pam air arus terus, yang menyalurkan nutrien secara kitaran pasang surut antara kolam ikan dan palung tanaman hidroponik."
+  successMessage="Masterful! You turned a dangerous wiring shortcut into a professional, safe, and sustainable aquaponic engineering blueprint!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Uranus Sustainable Engineer! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, young engineer! You have conquered the Year 5 RBT challenge at Uranus's Epsilon Ring Shard by commanding AI with safe electrical circuits, control switches, and symbiotic aquaponic design!
+</Panel>
+
+<LevelComplete
+  levelSlug="12-5-rbt-reka-bentuk-elektrik-akuaponik"
+  stars={3}
+  message="Congratulations! You mastered electrical circuits and aquaponics on Uranus!"
+/>
+</Section>

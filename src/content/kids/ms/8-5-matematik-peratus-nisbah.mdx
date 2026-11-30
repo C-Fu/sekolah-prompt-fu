@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Dataran Tinggi Lada Terra di Zuhrah, Planet Matematik! Saya Peromfu, perunding kewangan stesen anda di Tahun 5. Hari ini kita bertanggungjawab menguruskan belanjawan sumber bekalan mineral dan nisbah agihan logistik pangkalan. Kita akan belajar cara merangka prompt matematik melibatkan Peratusan, Nisbah, dan Kadaran!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Nisbah dan peratusan ialah bahasa sejagat pengurusan data saintifik. Jika kita sekadar berkata "Jimatkan bateri dan bawa lebih air", arahan itu tidak dapat disahkan oleh komputer. Tetapi jika kita menetapkan nisbah tegas—seperti "Nisbah tangki air kepada tangki oksigen mestilah 2:3 dan peratusan rizab bateri kekal sekurang-kurangnya 25%"—AI akan mengira logistik kargo dengan kejituan sifar ralat!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Kira Peratusan Rizab Tenaga 📡
+
+Pangkalan Lada Terra mempunyai kapasiti penuh 500 unit tenaga suria. Jika kita perlu mengekalkan 20% sebagai rizab kecemasan, berapakah unit tenaga yang mesti disimpan?
+
+<WordPredictor
+  title="Bantu Peromfu Mengira Peratusan Rizab!"
+  instruction="Pilih nilai berangka peratusan yang tepat untuk melengkapkan arahan prompt:"
+  sentence="Sila simpan 20% daripada jumlah 500 unit tenaga, iaitu bersamaan tepat ____ unit tenaga rizab kecemasan."
+  options={["100", "50", "200", "25"]}
+  correctAnswer="100"
+  explanation="20% daripada 500 = (20 / 100) × 500 = 100 unit tenaga!"
+  aiThinking="Kiraan 20% daripada 500 menghasilkan had sekatan 100 unit tenaga yang tidak boleh disentuh semasa operasi rutin!"
+  successMessage="Tepat sekali! Pengiraan peratusan anda memastikan pangkalan sentiasa mempunyai bekalan rizab yang selamat!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Nisbah Logistik Kargo 📝
+
+Mari kita susun arahan nisbah agihan kargo mengikut susunan: **[Subjek Kargo] + [Nisbah Berangka] + [Syarat Had Peratusan] + [Semakan Imbangan]**.
+
+<DragDropPrompt
+  title="Susun Arahan Nisbah Logistik Lada Terra"
+  instruction="Susun blok nisbah matematik untuk memprogramkan pengagihan kargo:"
+  pieces={[
+    "Pengagihan muatan modul roket",
+    "mesti mematuhi nisbah makanan kepada air iaitu 1:3,",
+    "dengan memastikan berat keseluruhan tidak melebihi 80% kapasiti,",
+    "serta sahkan bahawa jumlah nisbah memenuhi jumlah 4 bahagian seimbang."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Susunan nisbah dan peratusan had kapasiti menghasilkan formula pengurusan logistik yang sangat mantap!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Nisbah & Peratusan 🔮
+
+Lengkapkan tempat kosong dengan nilai nisbah dan penukaran peratusan yang betul:
+
+<MagicWords
+  title="Lengkapkan Formula Nisbah Zuhrah"
+  sentence="Nisbah bateri penyejuk kepada motor ialah 2:___, yang mewakili peratusan penyejuk sebanyak 40% dan motor sebanyak ___%."
+  blanks={[
+    { hint: "🔢 nisbah pelengkap (3)", answers: ["3"] },
+    { hint: "📊 peratusan pelengkap kepada 100% (60%)", answers: ["60%", "60"] }
+  ]}
+  successMessage="Syabas! Penukaran nisbah kepada peratusan anda sangat tepat dan seimbang!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Pengagihan Kabur 🩺
+
+Peromfu mendapati arahan kargo yang tidak jelas: *"Muatkan barang banyak-banyak, lebihkan air sikit, jangan berat sangat."* Mari kita rawat arahan ini dengan nisbah berangka, peratusan muatan maksimum, dan formula semakan!
+
+<PromptDoctor
+  title="Rawat Prompt Logistik Zuhrah"
+  brokenPrompt="Muatkan barang banyak-banyak, lebihkan air sikit, jangan berat sangat."
+  problems={[
+    { issue: "Kuantiti Barangan Kabur", symptom: "Apakah nisbah sebenar antara air dan bekalan lain?", fix: "Kira agihan kargo mengikut nisbah tepat 2 bahagian air kepada 1 bahagian makanan (2:1)" },
+    { issue: "Tiada Had Had Peratusan Maksimum", symptom: "Berapakah peratusan muatan maksimum yang dibenarkan?", fix: "Kira agihan kargo mengikut nisbah 2:1 antara air dan makanan dengan mengehadkan muatan kepada maksimum 75% daripada had roket" },
+    { issue: "Ketiadaan Semakan Baki Kapasiti", symptom: "Bagaimanakah baki 25% kapasiti digunakan?", fix: "Kira agihan kargo mengikut nisbah 2:1 antara air dan makanan, hadkan muatan keseluruhan kepada 75% daripada kapasiti roket, dan tetapkan baki 25% sebagai ruang rizab peralatan saintifik kecemasan." }
+  ]}
+  healedPrompt="Kira agihan kargo mengikut nisbah 2:1 antara air dan makanan, hadkan muatan keseluruhan kepada 75% daripada kapasiti roket, dan tetapkan baki 25% sebagai ruang rizab peralatan saintifik kecemasan."
+  successMessage="Luar biasa! Arahan kabur berjaya dirawat menjadi protokol logistik berangka yang tepat, selamat, dan bebas ralat!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Pakar Logistik Zuhrah! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Syabas, pakar angka! Anda telah menakluki cabaran Matematik Tahun 5 di Lada Terra Zuhrah dengan menguasai arahan peratusan, nisbah, dan pengurusan logistik berangka yang jitu!
+</Panel>
+
+<LevelComplete
+  levelSlug="8-5-matematik-peratus-nisbah"
+  stars={3}
+  message="Tahniah! Anda menguasai peratus dan nisbah di Zuhrah!"
+/>
+</Section>

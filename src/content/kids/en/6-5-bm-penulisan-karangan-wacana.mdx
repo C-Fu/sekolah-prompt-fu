@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Far-Side Highlands of the Moon, the Bahasa Melayu World! I am Peromfu, your Year 5 essay writing mentor. Today, we venture across the mysterious lunar territory that perpetually faces away from Earth. We will master how to engineer formal essay prompts structured with cohesive Discourse Markers (Penanda Wacana) and smooth paragraph transitions!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Great essays rely on logical flow and seamless transitions between paragraphs. If we ask an AI to simply "Write an essay about the moon", the response may be disorganized! But when we supply an orderly outline fortified with discourse markers like "Oleh itu" (Therefore), "Selain itu" (Furthermore), and "Sehubungan dengan itu" (In connection with this), the AI generates authoritative, persuasive discourse!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose the Additive Discourse Marker 📡
+
+Our rover report wants to introduce an important discovery of deep crater ice after discussing soil minerals. Which discourse marker best introduces this supporting factual addition?
+
+<WordPredictor
+  title="Help Peromfu Select the Discourse Connector!"
+  instruction="Select the accurate additive discourse marker to complete the prompt:"
+  sentence="Tanah dataran tinggi kaya dengan mineral feldspar. ____, penderia spektrometer mengesan mendapan ais air tulen di celah kawah kekal gelap."
+  options={["Selain itu", "Walau bagaimanapun", "Namun begitu", "Sebaliknya"]}
+  correctAnswer="Selain itu"
+  explanation="'Selain itu' (Furthermore / In addition) is an additive discourse marker used to reinforce and expand upon the previous factual point!"
+  aiThinking="The connector 'Selain itu' instructs me to structure an additive paragraph that elaborates seamlessly upon the preceding soil analysis!"
+  successMessage="Correct! Additive discourse connectors build logical, coherent factual progression!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Structured Essay Prompt 📝
+
+Let's organize the formal essay directive following standard expository composition rules: **[Report Subject] + [Conclusive Discourse Marker] + [Factual Justification] + [Future Outlook]**.
+
+<DragDropPrompt
+  title="Sequence the Lunar Essay Framework"
+  instruction="Arrange the blocks to build a cohesive formal essay directive:"
+  pieces={[
+    "Laporan ekspedisi Dataran Tinggi Sebelah Jauh",
+    "wajar disimpulkan dengan penanda wacana 'Oleh hal yang demikian',",
+    "bagi menegaskan kepentingan stesen radio astronomi di kawasan hening,",
+    "demi kemajuan sains angkasa negara pada masa hadapan."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Splendid! The harmonious integration of discourse markers and reasoned evidence crafts a compelling composition directive!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Discourse Marker Linkages 🔮
+
+Fill in the blanks with the appropriate contextual discourse markers:
+
+<MagicWords
+  title="Complete the Essay Discourse Markers"
+  sentence="Kawasan kawah terlindung daripada gangguan radio bumi. ___, stesen teleskop dapat merakam isyarat bintang jelas. ___, kru penyelidik dapat menjalankan cerapan malam."
+  blanks={[
+    { hint: "📌 consequential marker (Oleh itu / Justeru)", answers: ["Oleh itu", "Justeru", "Oleh hal yang demikian"] },
+    { hint: "➕ additive marker (Selain itu / Di samping itu)", answers: ["Selain itu", "Di samping itu", "Tambahan pula"] }
+  ]}
+  successMessage="Awesome! Your chain of discourse markers ensures the essay flows with fluid elegance!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal a Disjointed Draft 🩺
+
+Peromfu noticed a chaotic, rambling prompt: *"Tulis pasal stesen bulan banyak batu cantik nak buat teleskop sekian terima kasih."* Let's heal this into a structured essay prompt with clear introduction, body paragraphs, discourse markers, and an inspiring conclusion!
+
+<PromptDoctor
+  title="Heal the Disorganized Essay Prompt"
+  brokenPrompt="Tulis pasal stesen bulan banyak batu cantik nak buat teleskop sekian terima kasih."
+  problems={[
+    { issue: "Missing Essay Architecture", symptom: "Ideas are jumbled without defined paragraphs or formal thesis.", fix: "Tulis esei fakta bertajuk 'Potensi Astronomi di Dataran Tinggi Sebelah Jauh Bulan'" },
+    { issue: "Absence of Discourse Connectors", symptom: "How are arguments bridged across paragraphs?", fix: "Tulis esei fakta teratur dengan perenggan isi yang dihubungkan menggunakan penanda wacana 'Selain itu' dan 'Oleh hal yang demikian'" },
+    { issue: "Lack of Scholarly Register", symptom: "What academic tone and forward-looking conclusion are required?", fix: "Tulis karangan fakta berwibawa bertajuk 'Potensi Astronomi di Dataran Tinggi Sebelah Jauh Bulan', mengandungi pendahuluan, tiga perenggan isi bertaut penanda wacana, serta penutup yang optimistik tentang penyelidikan galaksi." }
+  ]}
+  healedPrompt="Tulis karangan fakta berwibawa bertajuk 'Potensi Astronomi di Dataran Tinggi Sebelah Jauh Bulan', mengandungi pendahuluan, tiga perenggan isi bertaut penanda wacana, serta penutup yang optimistik tentang penyelidikan galaksi."
+  successMessage="Brilliant transformation! You turned an incoherent note into an academic, high-caliber essay prompt!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Lunar Master Essayist! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, master writer! You have conquered the Year 5 Bahasa Melayu challenge in the Moon's Far-Side Highlands by commanding AI with formal essay structures and robust discourse markers!
+</Panel>
+
+<LevelComplete
+  levelSlug="6-5-bm-penulisan-karangan-wacana"
+  stars={3}
+  message="Congratulations! You mastered essay composition and discourse markers on the Moon!"
+/>
+</Section>

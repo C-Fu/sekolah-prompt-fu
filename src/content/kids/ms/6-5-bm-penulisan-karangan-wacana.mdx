@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Dataran Tinggi Sebelah Jauh di Bulan, Planet Bahasa Melayu! Saya Peromfu, pembimbing penulisan anda di Tahun 5. Hari ini kita meneroka kawasan misteri yang tidak pernah menghadap Bumi secara terus. Kita akan belajar merangka prompt penulisan karangan berformat dengan memanfaatkan Penanda Wacana mantap dan Pautan Idea yang kohesif!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Karangan yang baik memerlukan kesinambungan idea antara perenggan. Jika kita meminta AI "Tulis karangan tentang bulan", hasilnya mungkin berterabur! Tetapi apabila kita membekalkan struktur perenggan yang kemas dengan penanda wacana seperti "Oleh itu", "Selain itu", dan "Sehubungan dengan itu", AI dapat menjana wacana yang lancar, meyakinkan, dan berwibawa tinggi!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Penanda Wacana Tambahan Idea 📡
+
+Perenggan laporan rover kita ingin menambah maklumat penting tentang penemuan ais kawah purba selepas menerangkan komposisi tanah. Penanda wacana manakah yang paling sesuai?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Penanda Wacana!"
+  instruction="Pilih penanda wacana tambahan idea yang tepat untuk melengkapkan arahan prompt:"
+  sentence="Tanah dataran tinggi kaya dengan mineral feldspar. ____, penderia spektrometer mengesan mendapan ais air tulen di celah kawah kekal gelap."
+  options={["Selain itu", "Walau bagaimanapun", "Namun begitu", "Sebaliknya"]}
+  correctAnswer="Selain itu"
+  explanation="'Selain itu' ialah penanda wacana tambahan yang digunakan untuk menyambung dan memperkukuh hujah atau fakta seterusnya!"
+  aiThinking="Penanda wacana 'Selain itu' memberi isyarat kepada saya untuk membina perenggan kedua yang harmoni dengan isi pertama!"
+  successMessage="Tepat sekali! Penanda wacana tambahan menghasilkan kesinambungan fakta yang sangat kukuh!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Karangan Wacana Padu 📝
+
+Mari kita susun arahan perenggan isi karangan mengikut struktur karangan berformat: **[Subjek Laporan] + [Penanda Wacana Kesimpulan] + [Fakta Huraian] + [Harapan Masa Hadapan]**.
+
+<DragDropPrompt
+  title="Susun Kerangka Wacana Karangan Bulan"
+  instruction="Susun blok penulisan untuk membentuk arahan karangan wacana yang teratur:"
+  pieces={[
+    "Laporan ekspedisi Dataran Tinggi Sebelah Jauh",
+    "wajar disimpulkan dengan penanda wacana 'Oleh hal yang demikian',",
+    "bagi menegaskan kepentingan stesen radio astronomi di kawasan hening,",
+    "demi kemajuan sains angkasa negara pada masa hadapan."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Susunan penanda wacana dan hujah menegaskan kesepaduan karangan yang sangat meyakinkan!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Rangkaian Penanda Wacana 🔮
+
+Lengkapkan tempat kosong dengan penanda wacana yang sesuai mengikut konteks:
+
+<MagicWords
+  title="Lengkapkan Penanda Wacana Perenggan"
+  sentence="Kawasan kawah terlindung daripada gangguan radio bumi. ___, stesen teleskop dapat merakam isyarat bintang jelas. ___, kru penyelidik dapat menjalankan cerapan malam."
+  blanks={[
+    { hint: "📌 penanda akibat / kesimpulan (Oleh itu / Justeru)", answers: ["Oleh itu", "Justeru", "Oleh hal yang demikian"] },
+    { hint: "➕ penanda tambahan isi (Selain itu / Di samping itu)", answers: ["Selain itu", "Di samping itu", "Tambahan pula"] }
+  ]}
+  successMessage="Syabas! Rangkaian penanda wacana anda menjadikan perenggan karangan mengalir dengan sangat lancar!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Karangan Tanpa Wacana 🩺
+
+Peromfu melihat arahan karangan yang kucar-kacir: *"Tulis pasal stesen bulan banyak batu cantik nak buat teleskop sekian terima kasih."* Mari kita rawat arahan ini menjadi kerangka karangan formal dengan perenggan pendahuluan, isi, dan penutup yang diperkaya penanda wacana!
+
+<PromptDoctor
+  title="Rawat Prompt Karangan Ilmiah Bulan"
+  brokenPrompt="Tulis pasal stesen bulan banyak batu cantik nak buat teleskop sekian terima kasih."
+  problems={[
+    { issue: "Tiada Format Wacana Jelas", symptom: "Idea bercampur aduk tanpa perenggan fakta tersusun.", fix: "Tulis esei fakta bertajuk 'Potensi Astronomi di Dataran Tinggi Sebelah Jauh Bulan'" },
+    { issue: "Ketiadaan Penanda Wacana", symptom: "Bagaimanakah isi disambungkan dari satu hujah ke hujah seterusnya?", fix: "Tulis esei fakta teratur dengan perenggan isi yang dihubungkan menggunakan penanda wacana 'Selain itu' dan 'Oleh hal yang demikian'" },
+    { issue: "Tiada Laras Bahasa Tinggi", symptom: "Apakah bahasa ilmiah dan kesimpulan formal yang diperlukan?", fix: "Tulis karangan fakta berwibawa bertajuk 'Potensi Astronomi di Dataran Tinggi Sebelah Jauh Bulan', mengandungi pendahuluan, tiga perenggan isi bertaut penanda wacana, serta penutup yang optimistik tentang penyelidikan galaksi." }
+  ]}
+  healedPrompt="Tulis karangan fakta berwibawa bertajuk 'Potensi Astronomi di Dataran Tinggi Sebelah Jauh Bulan', mengandungi pendahuluan, tiga perenggan isi bertaut penanda wacana, serta penutup yang optimistik tentang penyelidikan galaksi."
+  successMessage="Luar biasa! Arahan berterabur berjaya dirawat menjadi prompt penulisan karangan formal yang sangat bermutu tinggi!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Pujangga Agung Bulan! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah, penulis cemerlang! Anda telah menakluki cabaran Bahasa Melayu Tahun 5 di Dataran Tinggi Sebelah Jauh Bulan dengan menguasai penulisan karangan berformat dan penanda wacana yang mantap!
+</Panel>
+
+<LevelComplete
+  levelSlug="6-5-bm-penulisan-karangan-wacana"
+  stars={3}
+  message="Tahniah! Anda menguasai penulisan karangan dan penanda wacana di Bulan!"
+/>
+</Section>

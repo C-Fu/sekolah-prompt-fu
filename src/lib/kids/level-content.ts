@@ -158,6 +158,14 @@ const L_en__10_4_sains_sifat_bahan_fotosintesis = () => import("@/content/kids/e
 const L_en__11_4_sejarah_prasejarah_kerajaan_awal = () => import("@/content/kids/en/11-4-sejarah-prasejarah-kerajaan-awal.mdx");
 const L_en__12_4_rbt_pengaturcaraan_asas_scratch = () => import("@/content/kids/en/12-4-rbt-pengaturcaraan-asas-scratch.mdx");
 const L_en__13_4_psv_kolaj_cetakan = () => import("@/content/kids/en/13-4-psv-kolaj-cetakan.mdx");
+const L_en__6_5_bm_penulisan_karangan_wacana = () => import("@/content/kids/en/6-5-bm-penulisan-karangan-wacana.mdx");
+const L_en__7_5_english_conditionals_persuasion = () => import("@/content/kids/en/7-5-english-conditionals-persuasion.mdx");
+const L_en__8_5_matematik_peratus_nisbah = () => import("@/content/kids/en/8-5-matematik-peratus-nisbah.mdx");
+const L_en__9_5_moral_keadilan_keberanian = () => import("@/content/kids/en/9-5-moral-keadilan-keberanian.mdx");
+const L_en__10_5_sains_tenaga_sistem_suria = () => import("@/content/kids/en/10-5-sains-tenaga-sistem-suria.mdx");
+const L_en__11_5_sejarah_tokoh_terbilang_kedaulatan = () => import("@/content/kids/en/11-5-sejarah-tokoh-terbilang-kedaulatan.mdx");
+const L_en__12_5_rbt_reka_bentuk_elektrik_akuaponik = () => import("@/content/kids/en/12-5-rbt-reka-bentuk-elektrik-akuaponik.mdx");
+const L_en__13_5_psv_catan_mobail = () => import("@/content/kids/en/13-5-psv-catan-mobail.mdx");
 const L_es__1_1_meet_peromfu = () => import("@/content/kids/es/1-1-meet-peromfu.mdx");
 const L_es__1_2_first_words = () => import("@/content/kids/es/1-2-first-words.mdx");
 const L_es__1_3_being_clear = () => import("@/content/kids/es/1-3-being-clear.mdx");
@@ -418,6 +426,14 @@ const L_ms__10_4_sains_sifat_bahan_fotosintesis = () => import("@/content/kids/m
 const L_ms__11_4_sejarah_prasejarah_kerajaan_awal = () => import("@/content/kids/ms/11-4-sejarah-prasejarah-kerajaan-awal.mdx");
 const L_ms__12_4_rbt_pengaturcaraan_asas_scratch = () => import("@/content/kids/ms/12-4-rbt-pengaturcaraan-asas-scratch.mdx");
 const L_ms__13_4_psv_kolaj_cetakan = () => import("@/content/kids/ms/13-4-psv-kolaj-cetakan.mdx");
+const L_ms__6_5_bm_penulisan_karangan_wacana = () => import("@/content/kids/ms/6-5-bm-penulisan-karangan-wacana.mdx");
+const L_ms__7_5_english_conditionals_persuasion = () => import("@/content/kids/ms/7-5-english-conditionals-persuasion.mdx");
+const L_ms__8_5_matematik_peratus_nisbah = () => import("@/content/kids/ms/8-5-matematik-peratus-nisbah.mdx");
+const L_ms__9_5_moral_keadilan_keberanian = () => import("@/content/kids/ms/9-5-moral-keadilan-keberanian.mdx");
+const L_ms__10_5_sains_tenaga_sistem_suria = () => import("@/content/kids/ms/10-5-sains-tenaga-sistem-suria.mdx");
+const L_ms__11_5_sejarah_tokoh_terbilang_kedaulatan = () => import("@/content/kids/ms/11-5-sejarah-tokoh-terbilang-kedaulatan.mdx");
+const L_ms__12_5_rbt_reka_bentuk_elektrik_akuaponik = () => import("@/content/kids/ms/12-5-rbt-reka-bentuk-elektrik-akuaponik.mdx");
+const L_ms__13_5_psv_catan_mobail = () => import("@/content/kids/ms/13-5-psv-catan-mobail.mdx");
 
 const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLevelContent }>>> = {
   ar: {
@@ -556,6 +572,14 @@ const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLe
     "11-4-sejarah-prasejarah-kerajaan-awal": L_en__11_4_sejarah_prasejarah_kerajaan_awal,
     "12-4-rbt-pengaturcaraan-asas-scratch": L_en__12_4_rbt_pengaturcaraan_asas_scratch,
     "13-4-psv-kolaj-cetakan": L_en__13_4_psv_kolaj_cetakan,
+    "6-5-bm-penulisan-karangan-wacana": L_en__6_5_bm_penulisan_karangan_wacana,
+    "7-5-english-conditionals-persuasion": L_en__7_5_english_conditionals_persuasion,
+    "8-5-matematik-peratus-nisbah": L_en__8_5_matematik_peratus_nisbah,
+    "9-5-moral-keadilan-keberanian": L_en__9_5_moral_keadilan_keberanian,
+    "10-5-sains-tenaga-sistem-suria": L_en__10_5_sains_tenaga_sistem_suria,
+    "11-5-sejarah-tokoh-terbilang-kedaulatan": L_en__11_5_sejarah_tokoh_terbilang_kedaulatan,
+    "12-5-rbt-reka-bentuk-elektrik-akuaponik": L_en__12_5_rbt_reka_bentuk_elektrik_akuaponik,
+    "13-5-psv-catan-mobail": L_en__13_5_psv_catan_mobail,
   },
   es: {
     "1-1-meet-peromfu": L_es__1_1_meet_peromfu,
@@ -840,6 +864,14 @@ const loaders: Record<string, Record<string, () => Promise<{ default: CompiledLe
     "11-4-sejarah-prasejarah-kerajaan-awal": L_ms__11_4_sejarah_prasejarah_kerajaan_awal,
     "12-4-rbt-pengaturcaraan-asas-scratch": L_ms__12_4_rbt_pengaturcaraan_asas_scratch,
     "13-4-psv-kolaj-cetakan": L_ms__13_4_psv_kolaj_cetakan,
+    "6-5-bm-penulisan-karangan-wacana": L_ms__6_5_bm_penulisan_karangan_wacana,
+    "7-5-english-conditionals-persuasion": L_ms__7_5_english_conditionals_persuasion,
+    "8-5-matematik-peratus-nisbah": L_ms__8_5_matematik_peratus_nisbah,
+    "9-5-moral-keadilan-keberanian": L_ms__9_5_moral_keadilan_keberanian,
+    "10-5-sains-tenaga-sistem-suria": L_ms__10_5_sains_tenaga_sistem_suria,
+    "11-5-sejarah-tokoh-terbilang-kedaulatan": L_ms__11_5_sejarah_tokoh_terbilang_kedaulatan,
+    "12-5-rbt-reka-bentuk-elektrik-akuaponik": L_ms__12_5_rbt_reka_bentuk_elektrik_akuaponik,
+    "13-5-psv-catan-mobail": L_ms__13_5_psv_catan_mobail,
   },
 };
 

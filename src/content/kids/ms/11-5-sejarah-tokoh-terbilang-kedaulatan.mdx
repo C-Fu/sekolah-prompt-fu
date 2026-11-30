@@ -1,0 +1,95 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Dataran Ribut Naga di Zuhal, Planet Sejarah! Saya Peromfu, sejarawan istana anda di Tahun 5. Hari ini kita meneroka arkib keagungan Kesultanan Melayu Melaka yang terpelihara rapi di stesen atmosferik Zuhal. Kita akan belajar merangka prompt sejarah berwibawa mengenai Tokoh Terbilang, Struktur Pentadbiran Pembesar Empat Lipatan, dan Kedaulatan Negeri Melaka!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Kegemilangan sesebuah tamadun dibina atas permuafakatan pemimpin yang berintegriti dan taat setia rakyat. Jika kita sekadar meminta AI "Ceritakan pasal Hang Tuah dan sultan", AI mungkin mencampuradukkan mitos tanpa rujukan sejarah! Tetapi jika kita menetapkan peranan khusus—seperti membezakan kebijaksanaan Bendahara Tun Perak dengan keperwiraan Laksamana Hang Tuah—AI akan membina naratif sejarah yang berlandaskan naskhah Sulalatus Salatin dan fakta autentik!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Kenal Pasti Peranan Bendahara Melaka 📡
+
+Dalam sistem Pembesar Empat Lipatan Kesultanan Melayu Melaka, pembesar manakah yang memegang gelaran penasihat utama Sultan dan ketua pentadbir kerajaan?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Tokoh Terbilang!"
+  instruction="Pilih jawatan pembesar yang tepat untuk melengkapkan arahan sejarah:"
+  sentence="Jawatan pembesar utama yang bertindak sebagai ketua pentadbir kerajaan dan penasihat raja di Melaka dipegang oleh ____."
+  options={["Bendahara", "Syahbandar", "Temenggung", "Laksamana"]}
+  correctAnswer="Bendahara"
+  explanation="Bendahara (seperti Bendahara Tun Perak) ialah penasihat utama raja, ketua pentadbir, dan pemangku sultan semasa ketiadaan baginda!"
+  aiThinking="Jawatan 'Bendahara' memprogramkan saya memaparkan kebijaksanaan pentadbiran diplomasi, undang-undang kanun Melaka, dan nasihat strategik diraja!"
+  successMessage="Tepat sekali! Bendahara memacu kestabilan dan kemakmuran Kesultanan Melayu Melaka!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Struktur Pembesar Empat Lipatan 📝
+
+Mari kita susun hierarki pentadbiran Melaka mengikut susunan rasmi: **[Sultan Yang Berdaulat] + [Bendahara Pentadbir] + [Temenggung Keselamatan] + [Laksamana Panglima Laut]**.
+
+<DragDropPrompt
+  title="Susun Hierarki Pembesar Empat Lipatan"
+  instruction="Susun blok pembesar Melaka mengikut hierarki pentadbiran yang betul:"
+  pieces={[
+    "Sultan memerintah sebagai lambang kedaulatan negeri,",
+    "dibantu oleh Bendahara sebagai penasihat utama pentadbiran,",
+    "Temenggung yang menjaga keselamatan kota dan keadilan darat,",
+    "serta Laksamana sebagai ketua angkatan laut perkasa."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Hierarki pembesar empat lipatan anda tersusun rapi mengikut sistem perlembagaan Melaka purba!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Tokoh Terbilang Melaka 🔮
+
+Lengkapkan tempat kosong dengan nama dan peranan tokoh terbilang Melaka:
+
+<MagicWords
+  title="Lengkapkan Tokoh Terbilang Sejarah"
+  sentence="Pengasas kerajaan Melaka yang berwawasan ialah ___, manakala kebijaksanaan diplomasi antarabangsa dipimpin oleh Bendahara ___."
+  blanks={[
+    { hint: "👑 pengasas Kesultanan Melayu Melaka (Parameswara)", answers: ["Parameswara", "Sultan Iskandar Shah"] },
+    { hint: "📜 bendahara terbilang Melaka (Tun Perak)", answers: ["Tun Perak", "Bendahara Tun Perak"] }
+  ]}
+  successMessage="Syabas! Pengetahuan tokoh terbilang anda sangat terperinci mengikut sukatan Sejarah Tahun 5!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Percampuran Fakta Sejarah 🩺
+
+Peromfu melihat arahan sejarah yang berselerak: *"Hang Tuah jadi sultan terus perang roket lawan lanun."* Mari kita rawat arahan ini dengan mengasingkan peranan Laksamana Hang Tuah sebagai panglima angkatan laut yang taat setia kepada Sultan Melaka!
+
+<PromptDoctor
+  title="Rawat Prompt Tokoh Sejarah Melaka"
+  brokenPrompt="Hang Tuah jadi sultan terus perang roket lawan lanun."
+  problems={[
+    { issue: "Kekeliruan Peranan Jawatan", symptom: "Hang Tuah bukan sultan tetapi Laksamana ketua angkatan laut.", fix: "Gambarkan peranan Laksamana Hang Tuah sebagai ketua angkatan laut Kesultanan Melayu Melaka" },
+    { issue: "Anakronisme Senjata & Misi", symptom: "Mencampurkan teknologi moden dengan sejarah maritim Melaka.", fix: "Gambarkan peranan Laksamana Hang Tuah mengemudi armada perahu layar menjaga keselamatan laluan Selat Melaka" },
+    { issue: "Ketiadaan Nilai Ketaatsetiaan Diraja", symptom: "Apakah nilai kesetiaan tokoh terbilang kepada kedaulatan Sultan?", fix: "Gambarkan keperwiraan Laksamana Hang Tuah mengemudi armada perahu layar tradisional di Selat Melaka, menumpaskan ancaman lanun berlandaskan undang-undang laut Melaka, dan menjunjung taat setia mutlak kepada kedaulatan Sultan Melaka." }
+  ]}
+  healedPrompt="Gambarkan keperwiraan Laksamana Hang Tuah mengemudi armada perahu layar tradisional di Selat Melaka, menumpaskan ancaman lanun berlandaskan undang-undang laut Melaka, dan menjunjung taat setia mutlak kepada kedaulatan Sultan Melaka."
+  successMessage="Luar biasa! Arahan keliru berjaya dirawat menjadi potret sejarah pahlawan Melaka yang berwibawa, berani, dan berdaulat!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Pengarkib Daulat Zuhal! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah, pahlawan sejarah! Anda telah menakluki cabaran Sejarah Tahun 5 di Ribut Naga Zuhal dengan menguasai sistem pembesar empat lipatan, sumbangan tokoh terbilang, dan kedaulatan Kesultanan Melayu Melaka!
+</Panel>
+
+<LevelComplete
+  levelSlug="11-5-sejarah-tokoh-terbilang-kedaulatan"
+  stars={3}
+  message="Tahniah! Anda menguasai tokoh terbilang Kesultanan Melaka di Zuhal!"
+/>
+</Section>
