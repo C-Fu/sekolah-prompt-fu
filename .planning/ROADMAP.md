@@ -84,7 +84,9 @@ Plans:
   1. 8 complete bilingual lessons authored in BM and EN covering Year 5 curriculum (Penulisan Karangan, Conditionals, Peratus & Nisbah, Keadilan, Tenaga, Tokoh Terbilang, Reka Bentuk Elektrik, Catan).
   2. Levels 6.5–13.5 fully wired into `levels.ts`, `level-content.ts`, and `section-titles.ts`.
   3. All 8 lessons test green with interactive prompt evaluation and speech narration.
-**Plans**: 2 plans
+**Plans**: 1/1 plans complete
+Plans:
+- [x] 43-01-PLAN.md — Author 8 Bilingual Tahun 5 KSSR Lessons and Scale Registry to 59 Levels
 
 ---
 
@@ -119,7 +121,7 @@ Plans:
 | 40. Planetary Cartography & HUD Activation (Features 4–6) | v1.8 | 1/1 | Complete    | 2026-11-30 |
 | 41. KSSR Tahun 4 Inner Planets Curricula | v1.8 | 1/1 | Complete    | 2026-11-30 |
 | 42. KSSR Tahun 4 Outer Planets Curricula & Registry Expansion | v1.8 | 1/1 | Complete    | 2026-11-30 |
-| 43. KSSR Tahun 5 Curricula & Level Scaling | v1.8 | 0/2 | Not started | — |
+| 43. KSSR Tahun 5 Curricula & Level Scaling | v1.8 | 1/1 | Complete    | 2026-11-30 |
 | 44. KSSR Tahun 6 Curricula & Level Scaling | v1.8 | 0/2 | Not started | — |
 | 45. Milestone v1.8 Verification & Release Certification | v1.8 | 0/1 | Not started | — |
 
