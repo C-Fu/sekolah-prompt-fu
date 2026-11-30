@@ -56,7 +56,9 @@ Plans:
   1. 4 complete bilingual lessons authored in `src/content/kids/ms/` and `src/content/kids/en/` covering BM (Ayat Majmuk & Peribahasa), English (Past Continuous & Adverbs), Matematik (Pecahan & Perpuluhan), and Moral (Hormat & Tanggungjawab Komuniti).
   2. All lessons implement 7 sequential `<Section>` stages with rich interactive widgets (`WordPredictor`, `DragDropPrompt`, `MagicWords`, `PromptDoctor`, `<LevelComplete>`).
   3. Zero English residual in Malay MDX files and zero lint/parse errors.
-**Plans**: 1 plan
+**Plans**: 1/1 plans complete
+Plans:
+- [x] 41-01-PLAN.md — Author 4 Bilingual KSSR Tahun 4 Inner Planets Lessons
 
 ---
 
@@ -113,7 +115,7 @@ Plans:
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 40. Planetary Cartography & HUD Activation (Features 4–6) | v1.8 | 1/1 | Complete    | 2026-11-30 |
-| 41. KSSR Tahun 4 Inner Planets Curricula | v1.8 | 0/1 | Not started | — |
+| 41. KSSR Tahun 4 Inner Planets Curricula | v1.8 | 1/1 | Complete    | 2026-11-30 |
 | 42. KSSR Tahun 4 Outer Planets Curricula & Registry Expansion | v1.8 | 0/1 | Not started | — |
 | 43. KSSR Tahun 5 Curricula & Level Scaling | v1.8 | 0/2 | Not started | — |
 | 44. KSSR Tahun 6 Curricula & Level Scaling | v1.8 | 0/2 | Not started | — |
