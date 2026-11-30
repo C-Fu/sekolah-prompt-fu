@@ -112,7 +112,9 @@ Plans:
   1. 100% unit and integration test pass rate across all components and level structures.
   2. Clean `npm run check:vocab` pass across all 67 Malay MDX lesson files.
   3. `scripts/verify-project.js` passes with zero diagnostics, verifying all 67 static HTML level routes in `out/level/[slug]/index.html`.
-**Plans**: 1 plan
+**Plans**: 1/1 plans complete
+Plans:
+- [x] 45-01-PLAN.md — Milestone v1.8 Verification & Release Certification
 
 ---
 
@@ -125,7 +127,7 @@ Plans:
 | 42. KSSR Tahun 4 Outer Planets Curricula & Registry Expansion | v1.8 | 1/1 | Complete    | 2026-11-30 |
 | 43. KSSR Tahun 5 Curricula & Level Scaling | v1.8 | 1/1 | Complete    | 2026-11-30 |
 | 44. KSSR Tahun 6 Curricula & Level Scaling | v1.8 | 1/1 | Complete    | 2026-11-30 |
-| 45. Milestone v1.8 Verification & Release Certification | v1.8 | 0/1 | In Progress | — |
+| 45. Milestone v1.8 Verification & Release Certification | v1.8 | 1/1 | Complete    | 2026-11-30 |
 
 ---
 
