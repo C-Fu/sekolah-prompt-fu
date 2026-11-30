@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Dataran Gunung Berapi Beta Regio di Zuhrah, Planet Matematik! Saya Peromfu, jurutera angka anda di Tahun 4. Hari ini kita perlu menguruskan pembahagian kuasa bateri rover dan bekalan cecair penyejuk menghadapi haba tebal Zuhrah. Kita akan belajar cara merangka prompt pecahan wajar, nombor bercampur, dan perpuluhan untuk mengawal simulasi AI dengan tepat!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Jika kita sekadar meminta "Kira tenaga bateri", AI mungkin memberi anggaran kasar yang tidak selamat untuk rover. Tetapi jika kita menetapkan syarat pecahan dan perpuluhan yang ketat—seperti "bahagikan 3/4 rizab bateri kepada pendorongan dan 0.25 kepada penyejuk optik"—AI akan menghasilkan jadual kiraan matematik yang jitu tanpa kesilapan!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Pecahan Kuasa Penyejuk 📡
+
+Rover kita mempunyai 4 unit kuasa bateri. Jika 3 daripada 4 unit itu digunakan untuk perisai haba, apakah pecahan wajar yang betul untuk diarahkan kepada komputer analisis?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Pecahan Wajar!"
+  instruction="Pilih pecahan wajar yang tepat untuk melengkapkan arahan prompt:"
+  sentence="Sila agihkan ____ daripada jumlah kapasiti bateri rover untuk mengaktifkan perisai haba sulfurik."
+  options={["3/4", "4/3", "1/2", "5/4"]}
+  correctAnswer="3/4"
+  explanation="'3/4' ialah pecahan wajar (pengangka lebih kecil daripada penyebut) yang mewakili 3 bahagian daripada 4 bahagian keseluruhan!"
+  aiThinking="Pecahan wajar '3/4' memberi nilai berangka 75% kapasiti bagi menjana perisai haba secara matematik!"
+  successMessage="Tepat sekali! Nilai pecahan wajar memastikan AI menetapkan had tenaga dengan sangat tepat!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Agihan Pecahan & Perpuluhan 📝
+
+Mari kita susun arahan peruntukan tenaga mengikut format: **[Subjek Sistem] + [Agihan Pecahan] + [Padanan Perpuluhan] + [Tujuan Keselamatan]**.
+
+<DragDropPrompt
+  title="Susun Arahan Agihan Kuasa Beta Regio"
+  instruction="Susun blok arahan matematik untuk mengawal penggunaan tenaga bateri:"
+  pieces={[
+    "Sistem penjana rover Zuhrah",
+    "mesti memperuntukkan 1/2 kuasa bateri",
+    "bersamaan 0.5 rizab kecemasan",
+    "agar modul penyejuk cecair kekal aktif sepanjang misi."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Gabungan pecahan dan penukaran perpuluhan mengajar AI mengira nisbah dengan sangat teratur!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Formula Pecahan & Perpuluhan 🔮
+
+Lengkapkan tempat kosong dengan nilai pecahan setara dan perpuluhan untuk memprogram rover:
+
+<MagicWords
+  title="Lengkapkan Nilai Angka Rover"
+  sentence="Sila tukarkan pecahan ___ kepada perpuluhan ___, lalu pastikan baki tenaga sebanyak ___ sentiasa disimpan di pangkalan."
+  blanks={[
+    { hint: "⚡ pecahan satu perdua atau satu perempat (1/2 atau 1/4)", answers: ["1/2", "1/4", "3/4"] },
+    { hint: "🔢 nilai perpuluhan setara (0.5 atau 0.25)", answers: ["0.5", "0.25", "0.75"] },
+    { hint: "🔋 baki pecahan simpanan (1/4 atau 1/2)", answers: ["1/4", "1/2", "0.25", "0.5"] }
+  ]}
+  successMessage="Syabas! Penukaran pecahan kepada perpuluhan anda amat jitu dan memudahkan analisis AI!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Pengiraan Kabur 🩺
+
+Peromfu mendapati juruteknik menulis prompt yang kabur: *"Bagi sikit bateri kat penyejuk dan jalan."* Mari kita rawat arahan ini dengan pecahan wajar, perpuluhan, dan semakan baki tenaga!
+
+<PromptDoctor
+  title="Rawat Prompt Kuasa Bateri Zuhrah"
+  brokenPrompt="Bagi sikit bateri kat penyejuk dan jalan."
+  problems={[
+    { issue: "Kuantiti Angka Kabur", symptom: "Apakah jumlah pecahan sebenar bagi 'sikit bateri'?", fix: "Peruntukkan tepat 3/5 kuasa bateri bersamaan 0.6 bahagian untuk sistem penyejuk" },
+    { issue: "Tiada Agihan Pergerakan", symptom: "Berapakah baki pecahan untuk motor pendorongan?", fix: "Peruntukkan tepat 3/5 kuasa bateri bersamaan 0.6 bahagian untuk penyejuk dan 2/5 (0.4) untuk motor pendorongan" },
+    { issue: "Tiada Semakan Jumlah Keseluruhan", symptom: "Adakah jumlah keseluruhan bersamaan 1 unit penuh (1.0)?", fix: "Peruntukkan tepat 3/5 kuasa bateri (0.6) untuk penyejuk dan 2/5 (0.4) untuk motor, serta sahkan bahawa jumlah kedua-duanya bersamaan 1 unit penuh (1.0) tanpa sebarang pembaziran voltan." }
+  ]}
+  healedPrompt="Peruntukkan tepat 3/5 kuasa bateri (0.6) untuk penyejuk dan 2/5 (0.4) untuk motor, serta sahkan bahawa jumlah kedua-duanya bersamaan 1 unit penuh (1.0) tanpa sebarang pembaziran voltan."
+  successMessage="Luar biasa! Arahan kabur berjaya dirawat menjadi prompt pengiraan pecahan dan perpuluhan bertaraf saintifik!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Pakar Matematik Zuhrah! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Syabas, kadet jurutera! Anda telah menakluki cabaran Matematik Tahun 4 di Beta Regio dengan menguasai arahan pecahan wajar, perpuluhan, dan kawalan tenaga rover yang sangat tepat!
+</Panel>
+
+<LevelComplete
+  levelSlug="8-4-matematik-pecahan-perpuluhan"
+  stars={3}
+  message="Tahniah! Anda menguasai pecahan dan perpuluhan di Zuhrah!"
+/>
+</Section>

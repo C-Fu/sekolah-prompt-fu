@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Dataran Hellas Planitia di Marikh, Planet English! Saya Peromfu, pembimbing Tahun 4 anda. Hari ini kita meneroka lembah hentaman gergasi yang berdebu merah. Kita akan belajar menguasai struktur Past Continuous Tense dan kata keterangan gaya (Adverbs of Manner & Time) untuk membina prompt penceritaan ekspedisi yang sangat hidup!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Ayat masa lampau ringkas seperti "The rover drove" tidak memberitahu AI tentang suasana atau kejadian yang sedang berlangsung serentak. Apabila kita menggunakan Past Continuous ("was exploring", "were scanning") bersama kata keterangan seperti "cautiously" dan "abruptly", AI dapat menggambarkan detik dramatik ketika ribut pasir melanda dengan begitu terperinci!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Tindakan Sedang Berlaku (Past Continuous) 📡
+
+Rover kita sedang meneliti sampel mineral apabila antena satelit tiba-tiba bergetar. Frasa kerja manakah yang betul dalam format Past Continuous?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Kata Kerja Past Continuous!"
+  instruction="Pilih frasa Past Continuous yang tepat untuk melengkapkan arahan prompt:"
+  sentence="The scout rover ____ the red basin soil cautiously when the dust storm began."
+  options={["was examining", "examines", "will examine", "has examined"]}
+  correctAnswer="was examining"
+  explanation="'Was examining' ialah bentuk Past Continuous untuk subjek tunggal (the scout rover) yang menunjukkan perbuatan sedang berlangsung pada masa lampau!"
+  aiThinking="Bentuk Past Continuous 'was examining' memberitahu saya untuk menjana babak rover yang aktif mengimbas tanah tepat ketika ribut pasir bermula!"
+  successMessage="Tepat sekali! AI kini dapat menghasilkan babak yang mendalam dan dramatik!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Penceritaan Masa Lampau 📝
+
+Mari kita susun arahan deskriptif yang teratur mengikut formula: **[Subjek Penjelajah] + [Past Continuous & Kata Keterangan] + [Kata Hubung Masa Lampau] + [Peristiwa Menggemparkan]**.
+
+<DragDropPrompt
+  title="Susun Kronologi Penjelajahan Hellas"
+  instruction="Susun blok frasa untuk menghasilkan prompt penceritaan masa lampau yang dramatik:"
+  pieces={[
+    "Our robotic research rover",
+    "was navigating the rugged canyon meticulously",
+    "when an unexpected red dust storm",
+    "abruptly enveloped the horizon."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Susunan kronologi dan kata keterangan adverbs menghasilkan penceritaan masa lampau yang sangat memukau!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Adverbs & Kata Kerja Lampau 🔮
+
+Lengkapkan tempat kosong dengan kata kerja Past Continuous dan kata keterangan cara (Adverbs of Manner) yang sesuai:
+
+<MagicWords
+  title="Lengkapkan Frasa Masa Lampau Marikh"
+  sentence="The astronaut team ___ through the crater ___ while communication drones were broadcasting telemetry ___."
+  blanks={[
+    { hint: "🚀 Past Continuous bagi trek (were trekking)", answers: ["were trekking", "was trekking"] },
+    { hint: "🔍 kata keterangan berhati-hati (cautiously / carefully)", answers: ["cautiously", "carefully", "slowly"] },
+    { hint: "📡 kata keterangan lancar (smoothly / reliably / clearly)", answers: ["smoothly", "reliably", "clearly"] }
+  ]}
+  successMessage="Syabas! Prompt penulisan English anda kini penuh dengan gaya penceritaan bernilai sastera!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Ayat Lampau Kaku 🩺
+
+Peromfu melihat arahan ini terlalu kaku dan tiada suasana: *"Rover drove. Wind blew. Camera stopped."* Mari kita rawat arahan ini dengan struktur Past Continuous, kata keterangan, dan hubungan sebab akibat!
+
+<PromptDoctor
+  title="Rawat Prompt Catatan Penjelajahan Marikh"
+  brokenPrompt="Rover drove. Wind blew. Camera stopped."
+  problems={[
+    { issue: "Ayat Kaku & Terpisah", symptom: "Tiada gambaran suasana yang sedang berlangsung serentak.", fix: "The autonomous explorer rover was driving cautiously across Hellas Planitia" },
+    { issue: "Tiada Kata Keterangan Gaya & Cuaca", symptom: "Bagaimanakah angin bertiup dan apakah kesannya?", fix: "The autonomous explorer rover was driving cautiously across Hellas Planitia while fierce Martian gusts were howling loudly" },
+    { issue: "Tiada Resolusi Krisis Kronologi", symptom: "Apakah yang berlaku kepada kamera kanta optik?", fix: "The autonomous explorer rover was driving cautiously across Hellas Planitia while fierce gusts were howling loudly, until dust temporarily clouded its optical sensors." }
+  ]}
+  healedPrompt="The autonomous explorer rover was driving cautiously across Hellas Planitia while fierce gusts were howling loudly, until dust temporarily clouded its optical sensors."
+  successMessage="Luar biasa! Arahan kaku berjaya diubah menjadi penceritaan sinematik masa lampau yang berkualiti tinggi!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Wira Penceritaan Marikh! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah, kadet angkasa! Anda berjaya menakluki cabaran English Tahun 4 di Hellas Planitia dengan menguasai Past Continuous Tense dan kata keterangan deskriptif yang memikat!
+</Panel>
+
+<LevelComplete
+  levelSlug="7-4-english-past-continuous-adverbs"
+  stars={3}
+  message="Tahniah! Anda menguasai Past Continuous dan Adverbs di Marikh!"
+/>
+</Section>

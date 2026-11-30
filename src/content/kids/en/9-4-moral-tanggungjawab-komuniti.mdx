@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Rachmaninoff Basin on Mercury, the Moral Education World! I am Peromfu, your Year 4 ethical advisor. Today, we visit an interconnected space research settlement along the basin ridge. We will discover how to construct ethical, socially conscious prompts centered on Neighborhood Responsibility, Respecting Community Rights, and Cooperative Mutual Assistance!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? If we give selfish commands—like "Clear a path for my rover immediately"—an AI system might plan a route that severs the power cables of neighboring stations! But when we include moral guidelines like "respect neighbors' peace" and "prioritize community safety", the AI devises fair, considerate solutions that benefit everyone living on the outpost!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose the Civic Responsibility Value 📡
+
+Our research base needs to test an emergency security siren. What ethical constraint should we communicate to the AI scheduler so adjacent outposts are not disturbed?
+
+<WordPredictor
+  title="Help Peromfu Select the Ethical Instruction!"
+  instruction="Select the civic principle to complete the scheduling prompt:"
+  sentence="Sila jadualkan ujian penggera rover pada waktu tengah hari ____ stesen penyelidikan jiran tidak terganggu semasa waktu rehat."
+  options={["agar hak ketenteraman", "supaya keuntungan", "walaupun kebisingan", "kerana kemarahan"]}
+  correctAnswer="agar hak ketenteraman"
+  explanation="'Agar hak ketenteraman' (so that the right to peaceful rest) embodies mutual respect for community neighbors' wellbeing!"
+  aiThinking="The principle of 'hak ketenteraman' guides me to schedule decibel testing exclusively during agreed mid-day working windows!"
+  successMessage="Correct! The AI now factors community wellbeing and social responsibility into its operational schedule!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Community Cooperation Prompt 📝
+
+Let's assemble a cooperative community prompt following this sequence: **[Community Residents] + [Mutual Assistance Action] + [Tolerance Principle] + [Shared Harmony]**.
+
+<DragDropPrompt
+  title="Assemble the Community Cooperation Prompt"
+  instruction="Order the moral value phrases to formulate a harmonious community directive:"
+  pieces={[
+    "Semua anggota stesen Rachmaninoff",
+    "bergotong-royong membersihkan debu panel suria komuniti",
+    "dengan memupuk sikap tolak ansur dan saling menghormati,",
+    "demi menjamin keselamatan dan keselesaan hidup bersama."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Wonderful! The blend of mutual assistance, tolerance, and respect crafts an inspiring community directive!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Moral Values & Civic Virtues 🔮
+
+Fill in the blanks with essential community virtues and neighborly considerations:
+
+<MagicWords
+  title="Complete Neighborly Values"
+  sentence="Sebagai jiran yang prihatin, kita hendaklah mengamalkan sikap ___ ketika berkongsi laluan, bersedia ___ jiran yang memerlukan, dan menjaga ___ stesen."
+  blanks={[
+    { hint: "🤝 tolerance / patience (tolak ansur / sabar)", answers: ["tolak ansur", "sabar", "bertolak ansur", "berhemah"] },
+    { hint: "🆘 helping action (membantu / menolong)", answers: ["membantu", "menolong", "menyokong"] },
+    { hint: "🏡 cleanliness / peace (kebersihan / keharmonian)", answers: ["kebersihan", "keharmonian", "ketenteraman", "keselamatan"] }
+  ]}
+  successMessage="Superb! Your prompt champions uplifting civic virtues that sustain a caring and safe community!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Selfish Directives 🩺
+
+Peromfu spotted a self-centered command: *"Tutup lampu lorong luar, jimat bateri aku."* Let's heal this into a considerate prompt that protects neighbors walking at night!
+
+<PromptDoctor
+  title="Heal the Self-Centered Mercury Directive"
+  brokenPrompt="Tutup lampu lorong luar, jimat bateri aku."
+  problems={[
+    { issue: "Selfish Mindset", symptom: "Ignores the safety of neighbors walking down dark paths.", fix: "Rancang penjimatan tenaga lampu lorong komuniti secara berhemah" },
+    { issue: "No Neighborly Consultation", symptom: "How is neighborly safety maintained?", fix: "Rancang penjimatan tenaga lampu lorong komuniti secara berhemah dengan berunding bersama jiran stesen" },
+    { issue: "Missing Win-Win Solution", symptom: "How can power be saved while keeping walking paths illuminated?", fix: "Rancang penjimatan tenaga lampu lorong komuniti secara berhemah dengan memasang penderia gerakan pintar, agar tenaga bateri dijimatkan tanpa mengabaikan hak keselamatan jiran yang berjalan pada waktu malam." }
+  ]}
+  healedPrompt="Rancang penjimatan tenaga lampu lorong komuniti secara berhemah dengan memasang penderia gerakan pintar, agar tenaga bateri dijimatkan tanpa mengabaikan hak keselamatan jiran yang berjalan pada waktu malam."
+  successMessage="Outstanding! You reformed a selfish shortcut into an ethical, smart solution protecting the whole community!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Mercury Community Role Model! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Heartiest congratulations, cadet! You have conquered the Year 4 Moral Education challenge in the Rachmaninoff Basin of Mercury by commanding AI with civic responsibility, mutual respect, and neighborly cooperation!
+</Panel>
+
+<LevelComplete
+  levelSlug="9-4-moral-tanggungjawab-komuniti"
+  stars={3}
+  message="Congratulations! You mastered community responsibility on Mercury!"
+/>
+</Section>

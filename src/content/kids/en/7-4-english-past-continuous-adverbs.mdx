@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to Hellas Planitia on Mars, the English Language World! I am Peromfu, your Year 4 flight navigator. Today, we venture across a colossal, ancient impact crater plain. We will master Past Continuous Tense and vivid Adverbs of Manner and Time to construct dynamic, narrative-rich mission prompts!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Simple past statements like "The rover drove" do not convey ongoing actions or simultaneous drama to an AI model. When we apply the Past Continuous tense ("was exploring", "were scanning") combined with expressive adverbs such as "cautiously" and "abruptly", AI can render intense, cinematic storytelling of our Martian expedition!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Identify Ongoing Action (Past Continuous) 📡
+
+Our robotic scout was analyzing soil minerals when a massive dust devil swept across the plain. Which verb phrase correctly completes the ongoing past action?
+
+<WordPredictor
+  title="Help Peromfu Choose the Past Continuous Verb!"
+  instruction="Select the accurate Past Continuous phrase to complete the mission prompt:"
+  sentence="The scout rover ____ the red basin soil cautiously when the dust storm began."
+  options={["was examining", "examines", "will examine", "has examined"]}
+  correctAnswer="was examining"
+  explanation="'Was examining' is the singular Past Continuous form indicating that the examination was in progress when the storm struck!"
+  aiThinking="The Past Continuous tense 'was examining' prompts me to render an active, ongoing scientific scan interrupted by the sudden storm!"
+  successMessage="Spot on! The AI now depicts simultaneous, dramatic action with historical fidelity!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Chronological Narrative Prompt 📝
+
+Let's assemble a descriptive narrative prompt following this storytelling formula: **[Explorer Subject] + [Past Continuous & Manner Adverb] + [Past Time Connector] + [Dramatic Event]**.
+
+<DragDropPrompt
+  title="Sequence the Hellas Expedition Story"
+  instruction="Order the phrase blocks to formulate an engaging chronological prompt:"
+  pieces={[
+    "Our robotic research rover",
+    "was navigating the rugged canyon meticulously",
+    "when an unexpected red dust storm",
+    "abruptly enveloped the horizon."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Splendid! The balance of ongoing actions, vivid adverbs, and narrative connectors creates an enthralling scene!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Adverbs & Past Continuous Verbs 🔮
+
+Fill in the blanks with the correct Past Continuous verbs and descriptive adverbs of manner:
+
+<MagicWords
+  title="Complete the Martian Mission Log"
+  sentence="The astronaut team ___ through the crater ___ while communication drones were broadcasting telemetry ___."
+  blanks={[
+    { hint: "🚀 Past Continuous for trek (were trekking)", answers: ["were trekking", "was trekking"] },
+    { hint: "🔍 manner adverb for careful motion (cautiously / carefully)", answers: ["cautiously", "carefully", "slowly"] },
+    { hint: "📡 manner adverb for smooth transmission (smoothly / reliably / clearly)", answers: ["smoothly", "reliably", "clearly"] }
+  ]}
+  successMessage="Superb! Your prompt is rich with descriptive literary adverbs and proper past continuous grammar!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Stiff, Disconnected Notes 🩺
+
+Peromfu spotted stiff, flat field notes: *"Rover drove. Wind blew. Camera stopped."* Let's heal this into a suspenseful, well-structured past continuous narrative!
+
+<PromptDoctor
+  title="Heal the Martian Field Log Prompt"
+  brokenPrompt="Rover drove. Wind blew. Camera stopped."
+  problems={[
+    { issue: "Flat Disconnected Sentences", symptom: "No simultaneous action or progressive context.", fix: "The autonomous explorer rover was driving cautiously across Hellas Planitia" },
+    { issue: "Missing Descriptive Adverbs & Atmosphere", symptom: "How was the wind blowing and what tension arose?", fix: "The autonomous explorer rover was driving cautiously across Hellas Planitia while fierce Martian gusts were howling loudly" },
+    { issue: "Missing Narrative Resolution", symptom: "What happened to the camera sensors?", fix: "The autonomous explorer rover was driving cautiously across Hellas Planitia while fierce gusts were howling loudly, until dust temporarily clouded its optical sensors." }
+  ]}
+  healedPrompt="The autonomous explorer rover was driving cautiously across Hellas Planitia while fierce gusts were howling loudly, until dust temporarily clouded its optical sensors."
+  successMessage="Brilliant transformation! You turned dry, fragmented notes into a captivating cinematic mission log!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Mars Storytelling Hero! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Sensational effort, cadet! You have triumphed over the Year 4 English challenge at Hellas Planitia on Mars by mastering Past Continuous actions and vivid descriptive adverbs!
+</Panel>
+
+<LevelComplete
+  levelSlug="7-4-english-past-continuous-adverbs"
+  stars={3}
+  message="Congratulations! You mastered Past Continuous and Adverbs on Mars!"
+/>
+</Section>

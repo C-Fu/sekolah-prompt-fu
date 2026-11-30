@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Selamat datang ke Dataran Tinggi Selatan di Bulan, Planet Bahasa Melayu! Saya Peromfu, rakan angkasa anda di Tahun 4. Hari ini kita meneroka kawasan pergunungan kawah purba yang mencabar. Untuk mengendalikan pasukan rover penyelidik dengan cemerlang, kita akan belajar membina arahan prompt menggunakan Ayat Majmuk, Kata Hubung Pancangan, dan Peribahasa Melayu yang indah!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Tahukah anda? Ayat tunggal yang terpisah seperti "Rover bergerak. Rover mengambil batu." membosankan dan kurang jelas tentang kaitan sebab dan akibat. Apabila kita menggabungkannya menjadi ayat majmuk dengan kata hubung pancangan seperti "kerana", "sekiranya", dan "agar", serta menyelitkan peribahasa seperti "bagai aur dengan tebing", AI dapat memahami kerjasama berpasukan dan matlamat misi dengan mendalam!
+</Panel>
+</Section>
+
+<Section>
+## Cabaran 1: Pilih Kata Hubung Pancangan Keterangan 📡
+
+Pasukan rover perlu mendaki tebing curam Dataran Tinggi Selatan untuk memasang pemancar suria. Kata hubung manakah yang paling sesuai untuk menerangkan tujuan tindakan ini?
+
+<WordPredictor
+  title="Bantu Peromfu Memilih Kata Hubung Tujuan!"
+  instruction="Lengkapkan arahan prompt ini dengan kata hubung pancangan tujuan yang tepat:"
+  sentence="Pasukan rover mendaki tebing kawah curam ____ stesen pangkalan menerima bekalan tenaga suria tanpa gangguan."
+  options={["agar", "tetapi", "manakala", "lalu"]}
+  correctAnswer="agar"
+  explanation="'Agar' (atau 'supaya') ialah kata hubung pancangan keterangan tujuan yang menerangkan matlamat sesuatu perbuatan dilakukan!"
+  aiThinking="Kata hubung 'agar' menjelaskan matlamat pendakian tebing, membolehkan saya merangka simulasi penempatan panel suria!"
+  successMessage="Tepat sekali! AI memahami tujuan pendakian tebing berkat penggunaan kata hubung tujuan yang jitu!"
+/>
+</Section>
+
+<Section>
+## Cabaran 2: Bina Prompt Ayat Majmuk & Peribahasa 📝
+
+Mari kita susun arahan lengkap yang menggabungkan prinsip kerjasama rover di Dataran Tinggi Selatan mengikut susunan: **[Pasukan Rover] + [Tindakan Kerjasama] + [Kata Hubung Pancangan] + [Peribahasa Panduan]**.
+
+<DragDropPrompt
+  title="Susun Arahan Kerjasama Rover Dataran Tinggi"
+  instruction="Susun blok perkataan untuk membina prompt ayat majmuk berunsur peribahasa:"
+  pieces={[
+    "Pasukan rover angkasa",
+    "bekerjasama memindahkan batu penghalang",
+    "kerana mengamalkan semangat perpaduan",
+    "bagai aur dengan tebing di muka bumi."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Hebat! Gabungan ayat majmuk dan peribahasa menghasilkan arahan yang sangat bermakna dan teratur!"
+/>
+</Section>
+
+<Section>
+## Cabaran 3: Lengkapkan Kata Hubung & Nilai Kerjasama 🔮
+
+Lengkapkan tempat kosong dengan kata hubung pancangan dan kata hikmah yang sesuai untuk membimbing rover navigasi:
+
+<MagicWords
+  title="Lengkapkan Kata Hubung Ayat Majmuk"
+  sentence="Rover peninjau mengimbas laluan batuan ___ selamat dilalui, ___ rover pengangkut bergerak ___ berat sama dipikul ringan sama dijinjing."
+  blanks={[
+    { hint: "🎯 kata hubung tujuan (supaya/agar)", answers: ["supaya", "agar"] },
+    { hint: "⏳ kata hubung masa/syarat (sementara/apabila)", answers: ["sementara", "apabila", "semasa"] },
+    { hint: "🤝 kata hubung perbandingan (seperti/ibarat)", answers: ["seperti", "ibarat", "bagai"] }
+  ]}
+  successMessage="Syabas! Ayat majmuk anda tersusun rapi dengan padanan kata hubung dan peribahasa yang mantap!"
+/>
+</Section>
+
+<Section>
+## Cabaran 4: Doktor Prompt — Rawat Ayat Tunggal Terputus 🩺
+
+Peromfu mendapati arahan rover ini terlalu terputus dan tidak mempunyai hubungan logik: *"Rover tolak batu. Batu berat. Pangkalan selamat."* Mari kita rawat prompt ini menjadi ayat majmuk yang padu dengan kata hubung pancangan dan peribahasa!
+
+<PromptDoctor
+  title="Rawat Prompt Penyelidikan Dataran Tinggi"
+  brokenPrompt="Rover tolak batu. Batu berat. Pangkalan selamat."
+  problems={[
+    { issue: "Ayat Terputus-putus", symptom: "Tiada kata hubung yang menyambungkan punca dan tindakan.", fix: "Dua rover mekanikal berganding bahu menolak bongkah batu kawah" },
+    { issue: "Tiada Hubungan Logik & Peribahasa", symptom: "Bagaimanakah mereka bekerjasama menghadapi cabaran berat?", fix: "Dua rover mekanikal berganding bahu menolak bongkah batu kawah dengan semangat berat sama dipikul ringan sama dijinjing" },
+    { issue: "Tiada Keterangan Matlamat Akhir", symptom: "Mengapakah laluan itu perlu dibersihkan untuk stesen?", fix: "Dua rover mekanikal berganding bahu menolak bongkah batu kawah dengan semangat berat sama dipikul ringan sama dijinjing agar laluan kecemasan ke pangkalan Dataran Tinggi Selatan sentiasa selamat dan lapang." }
+  ]}
+  healedPrompt="Dua rover mekanikal berganding bahu menolak bongkah batu kawah dengan semangat berat sama dipikul ringan sama dijinjing agar laluan kecemasan ke pangkalan Dataran Tinggi Selatan sentiasa selamat dan lapang."
+  successMessage="Luar biasa! Prompt kini menjadi ayat majmuk yang indah, gramatis, dan penuh hikmah peribahasa!"
+/>
+</Section>
+
+<Section>
+## Cabaran Unggul: Jaguh Ayat Majmuk Dataran Tinggi! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Tahniah, kadet cemerlang! Anda berjaya menakluki cabaran Bahasa Melayu Tahun 4 di Dataran Tinggi Selatan Bulan dengan menguasai ayat majmuk, kata hubung pancangan, dan peribahasa kerjasama!
+</Panel>
+
+<LevelComplete
+  levelSlug="6-4-bm-ayat-majmuk-peribahasa"
+  stars={3}
+  message="Tahniah! Anda menguasai ayat majmuk dan peribahasa di Bulan!"
+/>
+</Section>

@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the volcanic rift plains of Beta Regio on Venus, the Mathematics World! I am Peromfu, your Year 4 numerical flight engineer. Today, we must optimize our rover's energy grid against the crushing heat of Venus. We will learn how to formulate prompts with proper fractions, decimals, and conservation constraints to guide AI calculations with scientific precision!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? If we casually ask an AI to "calculate some battery power", it might make rough, non-deterministic guesses that could leave our rover stranded. But when we enforce strict fractional and decimal boundaries—such as "allocate 3/4 of battery power to propulsion and 0.25 to cooling systems"—the AI outputs deterministic mathematical calculations without error!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Select the Proper Fraction 📡
+
+Our rover has 4 standardized power cells. If 3 of those 4 cells must be channeled to the thermal shield, which proper fraction should be communicated to the navigation computer?
+
+<WordPredictor
+  title="Help Peromfu Choose the Proper Fraction!"
+  instruction="Select the accurate proper fraction to complete the mathematical prompt:"
+  sentence="Please allocate ____ of total rover battery capacity to activate the sulfuric thermal shield."
+  options={["3/4", "4/3", "1/2", "5/4"]}
+  correctAnswer="3/4"
+  explanation="'3/4' is a proper fraction (numerator smaller than denominator) representing 3 out of 4 equal parts of the total battery reserve!"
+  aiThinking="The proper fraction '3/4' establishes a strict 75% mathematical constraint for thermal shield generation!"
+  successMessage="Correct! The proper fraction ensures the AI computes exact power thresholds!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Fraction & Decimal Energy Prompt 📝
+
+Let's assemble a structured energy allocation command following this format: **[Power System] + [Fractional Allocation] + [Equivalent Decimal] + [Safety Objective]**.
+
+<DragDropPrompt
+  title="Assemble the Beta Regio Power Allocation Prompt"
+  instruction="Order the blocks to construct an exact mathematical instruction:"
+  pieces={[
+    "The Venusian rover generator system",
+    "must allocate 1/2 of primary power",
+    "equivalent to exactly 0.5 emergency reserves",
+    "so that the liquid cooling module remains active throughout the mission."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Brilliant! Pairing fractional constraints with decimal equivalents teaches the AI to verify mathematical sums!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Fraction & Decimal Equivalents 🔮
+
+Fill in the blanks with matching fraction and decimal values to program the rover's power matrix:
+
+<MagicWords
+  title="Complete the Numerical Equivalents"
+  sentence="Please convert fraction ___ into decimal ___, and ensure the remaining ___ of battery reserve is preserved in storage."
+  blanks={[
+    { hint: "⚡ common fraction (1/2 or 1/4)", answers: ["1/2", "1/4", "3/4"] },
+    { hint: "🔢 matching decimal value (0.5 or 0.25)", answers: ["0.5", "0.25", "0.75"] },
+    { hint: "🔋 remaining fraction reserve (1/4 or 1/2)", answers: ["1/4", "1/2", "0.25", "0.5"] }
+  ]}
+  successMessage="Awesome! Your fraction-to-decimal conversion enables clear, deterministic AI telemetry!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Vague Estimations 🩺
+
+Peromfu noticed a careless prompt: *"Give a little battery to cooling and drive."* Let's heal this into a precise instruction using proper fractions, decimal equivalents, and sum verification!
+
+<PromptDoctor
+  title="Heal the Venusian Energy Directive"
+  brokenPrompt="Give a little battery to cooling and drive."
+  problems={[
+    { issue: "Vague Quantity", symptom: "What exact numeric amount is 'a little battery'?", fix: "Allocate exactly 3/5 of total battery capacity (0.6) to the cooling unit" },
+    { issue: "Missing Drive Ratio", symptom: "What fraction remains for propulsion?", fix: "Allocate exactly 3/5 of total battery capacity (0.6) to cooling and 2/5 (0.4) to motor propulsion" },
+    { issue: "Missing Conservation Check", symptom: "Does the total sum equal exactly 1.0?", fix: "Allocate exactly 3/5 of battery capacity (0.6) to cooling and 2/5 (0.4) to propulsion, and verify that the sum equals exactly 1.0 whole unit without voltage waste." }
+  ]}
+  healedPrompt="Allocate exactly 3/5 of battery capacity (0.6) to cooling and 2/5 (0.4) to propulsion, and verify that the sum equals exactly 1.0 whole unit without voltage waste."
+  successMessage="Outstanding! You transformed a vague estimation into a rock-solid mathematical engineering prompt!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Venus Mathematics Expert! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, engineer! You have mastered the Year 4 Mathematics challenge at Beta Regio on Venus by commanding AI with proper fractions, decimals, and energy balance verification!
+</Panel>
+
+<LevelComplete
+  levelSlug="8-4-matematik-pecahan-perpuluhan"
+  stars={3}
+  message="Congratulations! You mastered fractions and decimals on Venus!"
+/>
+</Section>

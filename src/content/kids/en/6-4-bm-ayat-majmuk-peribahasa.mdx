@@ -1,0 +1,96 @@
+<Section>
+<Panel character="peromfu" mood="excited">
+Welcome to the Southern Highlands of the Moon, the Bahasa Melayu World! I am Peromfu, your Year 4 space companion. Today, we navigate ancient rugged mountain crater terrain. To command our scientific rover expedition effectively, we will learn how to engineer multi-clause prompts using Compound Sentences (Ayat Majmuk), Subordinating Conjunctions (Kata Hubung Pancangan), and traditional Malay proverbs (Peribahasa)!
+</Panel>
+</Section>
+
+<Section>
+<Panel character="peromfu" mood="thinking">
+Did you know? Isolated, simple sentences like "Rover moves. Rover grabs rock." fail to communicate purpose and cause-and-effect relationships to AI models. When we connect ideas into compound sentences with subordinating conjunctions such as "agar" (in order that), "kerana" (because), and "sekiranya" (if), enriched with teamwork proverbs like "bagai aur dengan tebing" (like bamboo and the riverbank), AI grasps the collective mission objective with deep precision!
+</Panel>
+</Section>
+
+<Section>
+## Challenge 1: Choose the Purpose Conjunction 📡
+
+Our rover team must ascend the steep Southern Highlands crater ridge to install a solar beacon. Which conjunction best conveys the intentional purpose of this action?
+
+<WordPredictor
+  title="Help Peromfu Choose the Purpose Conjunction!"
+  instruction="Complete the prompt instruction with the correct Malay purpose conjunction:"
+  sentence="Pasukan rover mendaki tebing kawah curam ____ stesen pangkalan menerima bekalan tenaga suria tanpa gangguan."
+  options={["agar", "tetapi", "manakala", "lalu"]}
+  correctAnswer="agar"
+  explanation="'Agar' (so that / in order that) is a subordinating conjunction of purpose that explains why the action is performed!"
+  aiThinking="The conjunction 'agar' clarifies the exact objective of ascending the ridge, allowing me to simulate optimal solar panel positioning!"
+  successMessage="Spot on! The AI clearly understands the purpose of the climb thanks to your accurate conjunction choice!"
+/>
+</Section>
+
+<Section>
+## Challenge 2: Build a Compound Prompt with Proverbs 📝
+
+Let's assemble a complete multi-clause prompt incorporating cooperative rover teamwork in the Southern Highlands: **[Rover Team] + [Cooperative Action] + [Subordinating Conjunction] + [Teamwork Proverb]**.
+
+<DragDropPrompt
+  title="Assemble the Highlands Rover Teamwork Prompt"
+  instruction="Arrange the phrase blocks to construct an expressive compound prompt:"
+  pieces={[
+    "Pasukan rover angkasa",
+    "bekerjasama memindahkan batu penghalang",
+    "kerana mengamalkan semangat perpaduan",
+    "bagai aur dengan tebing di muka bumi."
+  ]}
+  correctOrder={[0, 1, 2, 3]}
+  successMessage="Brilliant! Blending compound syntax with cultural proverbs produces a clear, meaningful mission directive!"
+/>
+</Section>
+
+<Section>
+## Challenge 3: Complete Conjunctions & Collaboration Wisdom 🔮
+
+Fill in the blanks with the appropriate subordinating conjunctions and comparison markers to steer rover navigation:
+
+<MagicWords
+  title="Fill In the Compound Sentence Connectors"
+  sentence="Rover peninjau mengimbas laluan batuan ___ selamat dilalui, ___ rover pengangkut bergerak ___ berat sama dipikul ringan sama dijinjing."
+  blanks={[
+    { hint: "🎯 purpose conjunction (supaya/agar)", answers: ["supaya", "agar"] },
+    { hint: "⏳ time/conditional marker (sementara/apabila)", answers: ["sementara", "apabila", "semasa"] },
+    { hint: "🤝 comparison conjunction (seperti/ibarat)", answers: ["seperti", "ibarat", "bagai"] }
+  ]}
+  successMessage="Awesome work! Your compound sentence is grammatically polished with fitting conjunctions and proverbs!"
+/>
+</Section>
+
+<Section>
+## Challenge 4: Prompt Doctor — Heal Choppy Disjointed Clauses 🩺
+
+Peromfu noticed a choppy prompt lacking logical flow: *"Rover tolak batu. Batu berat. Pangkalan selamat."* Let's heal this into an eloquent compound prompt with purpose conjunctions and a teamwork proverb!
+
+<PromptDoctor
+  title="Heal the Highlands Expedition Directive"
+  brokenPrompt="Rover tolak batu. Batu berat. Pangkalan selamat."
+  problems={[
+    { issue: "Disconnected Clauses", symptom: "No conjunction connects the subject to the cause and action.", fix: "Dua rover mekanikal berganding bahu menolak bongkah batu kawah" },
+    { issue: "Missing Logical Flow & Wisdom", symptom: "How are they overcoming the heavy obstacle together?", fix: "Dua rover mekanikal berganding bahu menolak bongkah batu kawah dengan semangat berat sama dipikul ringan sama dijinjing" },
+    { issue: "Missing Purpose Goal", symptom: "Why must the pathway be cleared for the base?", fix: "Dua rover mekanikal berganding bahu menolak bongkah batu kawah dengan semangat berat sama dipikul ringan sama dijinjing agar laluan kecemasan ke pangkalan Dataran Tinggi Selatan sentiasa selamat dan lapang." }
+  ]}
+  healedPrompt="Dua rover mekanikal berganding bahu menolak bongkah batu kawah dengan semangat berat sama dipikul ringan sama dijinjing agar laluan kecemasan ke pangkalan Dataran Tinggi Selatan sentiasa selamat dan lapang."
+  successMessage="Outstanding! The prompt is now a rich, cohesive compound sentence grounded in purpose and collaboration!"
+/>
+</Section>
+
+<Section>
+## Master Challenge: Highlands Grammar Champion! 🏆
+
+<Panel character="peromfu" mood="celebrating">
+Congratulations, cadet! You have conquered the Year 4 Bahasa Melayu challenge in the Moon's Southern Highlands by mastering compound sentences, purpose conjunctions, and collaborative proverbs!
+</Panel>
+
+<LevelComplete
+  levelSlug="6-4-bm-ayat-majmuk-peribahasa"
+  stars={3}
+  message="Congratulations! You mastered compound sentences and proverbs on the Moon!"
+/>
+</Section>
