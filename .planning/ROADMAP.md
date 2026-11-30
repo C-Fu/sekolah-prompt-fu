@@ -42,7 +42,9 @@ Milestone v1.8 completes the primary school KSSR Semakan prompt-learning curricu
   1. All 8 celestial bodies (Moon, Mars, Venus, Mercury, Jupiter, Saturn, Uranus, Neptune) have `hasMission: true` and defined `missionSlug` on Features 4, 5, and 6 in `src/lib/kids/planets.ts`.
   2. `planetary-hud.tsx` renders distinct Year badges for Tahun 4 (Blue/Indigo), Tahun 5 (Purple/Violet), and Tahun 6 (Rose/Crimson) with correct test IDs.
   3. Clicking mission launch buttons on Features 4–6 initiates 3D Cosmic Warp Flight transitions and routes cleanly to `/level/[slug]?origin=planets&world=[slug]`.
-**Plans**: 1 plan
+**Plans**: 1/1 plans complete
+Plans:
+- [x] 40-01-PLAN.md — Planetary Cartography & HUD Activation (Features 4–6)
 
 ---
 
@@ -110,7 +112,7 @@ Milestone v1.8 completes the primary school KSSR Semakan prompt-learning curricu
 
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
-| 40. Planetary Cartography & HUD Activation (Features 4–6) | v1.8 | 0/1 | Not started | — |
+| 40. Planetary Cartography & HUD Activation (Features 4–6) | v1.8 | 1/1 | Complete    | 2026-11-30 |
 | 41. KSSR Tahun 4 Inner Planets Curricula | v1.8 | 0/1 | Not started | — |
 | 42. KSSR Tahun 4 Outer Planets Curricula & Registry Expansion | v1.8 | 0/1 | Not started | — |
 | 43. KSSR Tahun 5 Curricula & Level Scaling | v1.8 | 0/2 | Not started | — |
