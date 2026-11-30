@@ -1,64 +1,50 @@
-# Milestone v1.7 Requirements: Tahun 3 Curriculum Expansion & Cosmic Flight Transitions
+# Requirements: Milestone v1.8
 
-## Overview
-Expand Sekolah Prompt-Fu with KSSR Year 3 (Tahun 3) prompt-learning curricula across all 8 celestial worlds, integrated with a bidirectional 3D Three.js cosmic warp flight transition overlay and procedural Web Audio API sound effects.
+**Milestone:** v1.8 — Complete KSSR Primary Curriculum (Tahun 4–6) & Celestial Cartography  
+**Status:** Approved  
+**Updated:** 2026-11-25
 
-## Requirements
+---
 
-### 3D Cosmic Warp Flight Engine & Procedural Audio
-- [x] **WARP-01**: User experiences a bidirectional fullscreen Three.js cosmic warp flight transition overlay (`CosmicWarpOverlay`) featuring starfield acceleration, camera FOV expansion (dolly zoom 50° to 105°), destination planet color tinting, and arrival deceleration when launching missions from planetary cartography (`onLaunchMission`) and returning to orbit.
-- [x] **WARP-02**: User hears real-time procedural Web Audio API sound effects (`src/lib/kids/sound.ts`) synthesizing warp charge, thruster rumble, and hyperdrive whoosh with 0 KB audio downloads, strictly ducking background music to 20% and canceling active speech synthesis.
-- [x] **WARP-03**: User can immediately skip the warp animation at any time via a prominent visible "Langkau / Skip" button (minimum 44×44px hit target) or `Escape` key, and users with `prefers-reduced-motion` bypass 3D star streaks completely in favor of an instant crossfade.
+## Milestone v1.8 Requirements
 
-### Inner Planets Tahun 3 KSSR Curriculum
-- [x] **CURR-IN-01**: User can play Tahun 3 interactive prompt lesson for Bulan (BM: Imbuhan, Kata Hubung & Kembangan Cerita / Connecting Compound Prompt Directives) set in Eastern Maria across 7 canonical stages with rich widgets (`WordPredictor`, `PromptDoctor`, `DragDropPrompt`, `LevelComplete`).
-- [x] **CURR-IN-02**: User can play Tahun 3 interactive prompt lesson for Marikh (English: Past Simple & Chronological Sequencing / Multi-Step Narrative Prompts) set in Syrtis Major Planum across 7 canonical stages with rich widgets.
-- [ ] **CURR-IN-03**: User can play Tahun 3 interactive prompt lesson for Zuhrah (Matematik: Operasi Darab & Bajet Kewangan <RM10,000 / Budgetary Constraint Prompts) set in Aphrodite Terra across 7 canonical stages with rich widgets.
-- [ ] **CURR-IN-04**: User can play Tahun 3 interactive prompt lesson for Utarid (Pendidikan Moral: Menghormati Warga Sekolah & Kerjasama Komuniti / Empathy & Social Roleplay Prompts) set in Beethoven Basin across 7 canonical stages with rich widgets.
+### 1. Planetary Cartography & HUD Activation (CARTO)
+- [ ] **CARTO-01**: Activate Features 4, 5, and 6 across all 8 celestial bodies in `src/lib/kids/planets.ts` with `hasMission: true` and authentic `missionSlug` references.
+- [ ] **CARTO-02**: Enhance `src/components/kids/planets/planetary-hud.tsx` to render Tahun 4, 5, and 6 badges with authentic styling and direct mission launching.
+- [ ] **CARTO-03**: Preserve bidirectional `?origin=planets&world=[slug]` navigation and trigger 3D Cosmic Warp Flight transitions on mission launches and returns.
 
-### Outer Planets Tahun 3 KSSR Curriculum
-- [ ] **CURR-OUT-01**: User can play Tahun 3 interactive prompt lesson for Musytari (Sains: Tabiat Pemakanan Haiwan & Struktur Gigi / Classification & Comparative Schema Prompts) set in North Temperate Belt across 7 canonical stages with rich widgets.
-- [ ] **CURR-OUT-02**: User can play Tahun 3 interactive prompt lesson for Zuhal (Sejarah: Sejarah Kawasan Setempat & Tokoh Pemimpin / Historical Roleplay & Anti-anachronism Constraints) set in Encke Gap Horizon across 7 canonical stages with rich widgets.
-- [ ] **CURR-OUT-03**: User can play Tahun 3 interactive prompt lesson for Uranus (RBT: Algoritma, Carta Alir & Litar Elektrik / Step-by-Step Logic & Debugging Prompts) set in Retrograde Cloud Belt across 7 canonical stages with rich widgets.
-- [ ] **CURR-OUT-04**: User can play Tahun 3 interactive prompt lesson for Neptun (PSV: Media Campuran, Kolaj & Montaj / Multimodal Aesthetic Prompts & Critique) set in Scooter Cirrus Clouds across 7 canonical stages with rich widgets.
-- [ ] **CURR-OUT-05**: All 8 new lessons are symmetrically authored in both Bahasa Melayu (`src/content/kids/ms/`) and English (`src/content/kids/en/`) with zero silent fallbacks and strict compliance with `scripts/check-ms-vocabulary.js`.
+### 2. KSSR Tahun 4 Curriculum (THN4)
+- [ ] **THN4-01**: Author 4 interactive KSSR Year 4 prompt lessons (7 stages) in BM and EN for Inner Planets (Bulan: BM, Marikh: English, Zuhrah: Matematik, Utarid: Pendidikan Moral).
+- [ ] **THN4-02**: Author 4 interactive KSSR Year 4 prompt lessons (7 stages) in BM and EN for Outer Planets (Musytari: Sains, Zuhal: Sejarah, Uranus: RBT, Neptun: PSV).
+- [ ] **THN4-03**: Register all 8 Tahun 4 lessons in `levels.ts`, `level-content.ts`, and `section-titles.ts` (levels 6.4 to 13.4), scaling total registered levels from 43 to 51.
 
-### Planetary HUD & Level Routing
-- [x] **NAV-01**: Feature 3 (Tahun 3 geological landmark) across all 8 celestial bodies in `planetary-hud.tsx` is wired with active mission launch buttons, destination-tinted flight triggers, and "Tahun 3 / Year 3" visual badges.
-- [x] **NAV-02**: New levels (6.3, 7.3, 8.3, 9.3, 10.3, 11.3, 12.3, 13.3) registered in `levels.ts`, `level-content.ts`, and `section-titles.ts`, expanding total application level count from 35 to 43 with bidirectional origin tracking (`?origin=planets&world=[slug]`).
+### 3. KSSR Tahun 5 Curriculum (THN5)
+- [ ] **THN5-01**: Author 4 interactive KSSR Year 5 prompt lessons (7 stages) in BM and EN for Inner Planets (Bulan: BM, Marikh: English, Zuhrah: Matematik, Utarid: Pendidikan Moral).
+- [ ] **THN5-02**: Author 4 interactive KSSR Year 5 prompt lessons (7 stages) in BM and EN for Outer Planets (Musytari: Sains, Zuhal: Sejarah, Uranus: RBT, Neptun: PSV).
+- [ ] **THN5-03**: Register all 8 Tahun 5 lessons in `levels.ts`, `level-content.ts`, and `section-titles.ts` (levels 6.5 to 13.5), scaling total registered levels from 51 to 59.
 
-### Quality, Verification & Performance
-- [x] **VERIF-01**: Unit and integration test suites cover cosmic warp engine, procedural sound synthesis, HUD routing, and all 8 new lessons across all 7 stages with 100% test pass rate (~550+ tests).
-- [x] **VERIF-02**: `npm run verify` certifies TypeScript (0 errors), ESLint (0 errors), vocabulary checks (scanned across all 43 MDX files), import closure across all modules, and 100% static production build export (`out/`).
+### 4. KSSR Tahun 6 Curriculum (THN6)
+- [ ] **THN6-01**: Author 4 interactive KSSR Year 6 prompt lessons (7 stages) in BM and EN for Inner Planets (Bulan: BM, Marikh: English, Zuhrah: Matematik, Utarid: Pendidikan Moral) emphasizing KBAT prompt evaluation.
+- [ ] **THN6-02**: Author 4 interactive KSSR Year 6 prompt lessons (7 stages) in BM and EN for Outer Planets (Musytari: Sains, Zuhal: Sejarah, Uranus: RBT, Neptun: PSV) emphasizing KBAT prompt synthesis and debugging.
+- [ ] **THN6-03**: Register all 8 Tahun 6 lessons in `levels.ts`, `level-content.ts`, and `section-titles.ts` (levels 6.6 to 13.6), scaling total registered levels from 59 to 67.
 
-## Future Requirements
-- **FUTR-01**: Author Year 4 to Year 6 (Tahun 4–6) curriculum lessons for all 8 celestial subject worlds.
-- **FUTR-02**: Feature 7 Capstone Boss ("Cabaran Unggul") interactive challenge arenas on all worlds.
-- **FUTR-03**: Planetary Cadet Passport & Trophy Room displaying earned badges.
+### 5. Static Export & Quality Verification (VERIF)
+- [ ] **VERIF-01**: Verify module import closure (`npm run check:closure`) and zero Malay vocabulary violations (`npm run check:vocab`) across all 48 newly authored MDX files.
+- [ ] **VERIF-02**: Verify 100% green unit and integration test suite and certify prerendered static release export across all 67 level routes via `scripts/verify-project.js`.
+
+---
+
+## Future Requirements (Deferred)
+- **CAPSTONE-01**: Feature 7 Capstone Boss ("Cabaran Unggul") interactive challenge arenas on each celestial world.
+- **USAB-01**: Structured usability testing sessions with Malaysian primary educators and students.
+- **A11Y-01**: Dynamic in-app font size scale preference control.
 
 ## Out of Scope
-- Pre-rendered MP4/WebM video cutscenes (strictly code-driven Three.js overlay).
-- Static MP3/WAV audio files for sound effects (strictly native Web Audio API synthesis).
-- Real-time online multi-player or server-side user accounts.
-- Paid cloud TTS/LLM APIs requiring secret keys.
+- Backend player authentication or cloud database sync.
+- Real-time LLM API execution with live network costs.
+- Non-Solar System astronomical bodies.
 
-## Traceability
+---
 
-| Requirement | Phase | Status |
-|-------------|-------|--------|
-| WARP-01 | Phase 35 | Complete |
-| WARP-02 | Phase 35 | Complete |
-| WARP-03 | Phase 35 | Complete |
-| CURR-IN-01 | Phase 36 | Complete |
-| CURR-IN-02 | Phase 36 | Complete |
-| CURR-IN-03 | Phase 36 | Pending |
-| CURR-IN-04 | Phase 36 | Pending |
-| CURR-OUT-01 | Phase 37 | Pending |
-| CURR-OUT-02 | Phase 37 | Pending |
-| CURR-OUT-03 | Phase 37 | Pending |
-| CURR-OUT-04 | Phase 37 | Pending |
-| CURR-OUT-05 | Phase 36, Phase 37 | Pending |
-| NAV-01 | Phase 38 | Complete |
-| NAV-02 | Phase 38 | Complete |
-| VERIF-01 | Phase 39 | Complete |
-| VERIF-02 | Phase 39 | Complete |
+## Traceability Matrix
+*(To be populated by Roadmap)*
